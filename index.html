@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Öksüren Tanrıça</title>
+<meta name="claude:search" content="Öksüren Tanrıça, Cehennem'deki bir sigara salonunda dumanın iblisi Nikotina'ya karşı oynanan sıra tabanlı bir şans ve blöf oyunu. Oyuncu birbirinin aynısı görünen üç sigaradan birini seçer, hile kartları oynar ve kendi ciğeri dolmadan rakibini öksürtmeye çalışır. Koyu bordo ve kor turuncusu renklerde, gotik yazılı, çizimli bir tarayıcı oyunu; Rus ruleti tarzı roguelike düello oyunlarına benzer ve dört farklı sonu vardır.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Grenze+Gotisch:wght@600;800&family=Grenze:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a smoky hell-lounge duel, noir, flirty and a little silly
+   IDEA the smoking table of a bar in Hell: a silver cigarette case, matchbook trick cards, an ash gauge for each pair of lungs
+   PICTURE Nikotina, the smoke demon, drawn large beside her table; three identical cigarettes lie in her case
+   COLOUR oxblood-black ground, ash silver, ember orange accent, cigarette-paper white
+   TYPE Grenze Gotisch for names and titles + Grenze for text
+   LAYOUT laptop: demon column left, table, gauges and hand right; phone: title, demon with speech, table, gauges, hand */
+:root{color-scheme:dark;--bg:#130a0d;--ink:#f1e8e2;--dim:#b7a8a0;--kor:#ff6b2c;--kor2:#ffb45c;--cizgi:#4a2a31}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink)}
+body{font:17px/1.45 Grenze,Georgia,serif;overflow-x:clip;background:radial-gradient(110% 70% at 25% 0%,#3d1419 0%,#130a0d 62%) fixed,var(--bg)}
+h1,h2,h3,.gotik{font-family:"Grenze Gotisch",Georgia,serif;font-weight:800;line-height:1.05;letter-spacing:-.01em;margin:0}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--kor2);outline-offset:3px}
+.btn{min-height:44px;padding:8px 16px;border-radius:10px;border:1px solid #6a3a42;background:#24131a;cursor:pointer}
+.btn:hover{border-color:var(--kor)}
+.btn.ana{background:var(--kor);border-color:var(--kor);color:#1b0905;font-weight:600}
+.btn.kucuk{min-height:36px;padding:4px 12px;font-size:15px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="duman" aria-hidden="true"></canvas>
+
+<style>
+#duman{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
+.oyun{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:12px 16px 28px;display:grid;gap:14px;grid-template-columns:minmax(0,1fr);grid-template-areas:"ust" "sahne" "masa"}
+.ust{grid-area:ust;display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px}
+.ust h1{font-size:clamp(28px,5vw,40px);color:var(--kor2);margin-right:auto}
+.durum{display:flex;align-items:center;gap:12px}
+.cip{padding:4px 12px;border-radius:999px;border:1px solid var(--cizgi);background:#1e0f14;font-size:15px;white-space:nowrap}
+.ruhlar{display:flex;gap:5px}
+.ruhlar i{width:15px;height:19px;border-radius:8px 8px 3px 3px;border:1.5px solid #7d7086}
+.ruhlar i.var{background:#ece7f2;border-color:#fff;box-shadow:0 0 10px #fff8}
+.dugmeler{display:flex;gap:8px}
+</style>
+<main class="oyun">
+<header class="ust">
+  <h1>Öksüren Tanrıça</h1>
+  <div class="durum"><span class="cip" id="katAd">Külhane</span><span class="ruhlar" id="ruhlar" aria-label="Toplanan ruhlar"></span></div>
+  <div class="dugmeler"><button class="btn kucuk" id="kuralBtn">Kurallar</button><button class="btn kucuk" id="sesBtn" aria-pressed="true">Ses açık</button></div>
+</header>
+
+<style>
+.sahne{grid-area:sahne;display:grid;grid-template-columns:minmax(0,4fr) minmax(0,5fr);gap:12px;align-items:end}
+.iblis{height:220px;border-radius:18px;overflow:hidden;background:radial-gradient(70% 60% at 50% 45%,#6b1b22,#1a0a0e 75%);border:1px solid var(--cizgi)}
+.iblis svg{width:100%;height:100%;display:block}
+.konusma{background:#f3eae4;color:#1d0d11;border-radius:16px 16px 16px 4px;padding:12px 16px;box-shadow:0 10px 30px #0008;align-self:center}
+.konusma .isim{font-family:"Grenze Gotisch",Georgia,serif;font-weight:800;color:#a3261a;font-size:20px;line-height:1}
+.konusma p{margin:4px 0 0;font-size:17px;line-height:1.3;min-height:2.6em}
+@media(min-width:900px){
+ .oyun{grid-template-columns:minmax(0,5fr) minmax(0,7fr);grid-template-areas:"ust ust" "sahne masa";align-items:start}
+ .sahne{grid-template-columns:minmax(0,1fr);position:sticky;top:12px}
+ .iblis{height:clamp(320px,58vh,500px)}
+ .konusma{border-radius:4px 16px 16px 16px}
+}
+#nik .v{display:none}
+#nik[data-mood=idle] :is(.goz-acik,.kapak,.a-sirit),
+#nik[data-mood=smug] :is(.goz-acik,.kapak,.a-gul),
+#nik[data-mood=fluster] :is(.goz-acik,.allik,.ter,.a-dalga),
+#nik[data-mood=cough] :is(.goz-sikik,.allik,.a-o,.puf),
+#nik[data-mood=happy] :is(.goz-kapali,.allik,.a-gul){display:inline}
+#nik .tel{transform-box:fill-box;transform-origin:50% 100%;animation:tel 3.2s ease-out infinite;opacity:0}
+#nik .tel:nth-of-type(2){animation-delay:1.05s}
+#nik .tel:nth-of-type(3){animation-delay:2.1s}
+#nik .ucKor{animation:kor 1.6s ease-in-out infinite alternate}
+#nik[data-mood=cough] .govdeN{animation:sars .18s 6}
+@keyframes tel{0%{transform:translate(0,0) scale(.6);opacity:.75}100%{transform:translate(-16px,-80px) scale(2.2);opacity:0}}
+@keyframes kor{from{opacity:.65}to{opacity:1}}
+@keyframes sars{50%{transform:translate(3px,1px)}}
+</style>
+<section class="sahne" aria-label="Nikotina">
+  <div class="iblis">
+  <svg id="nik" viewBox="0 0 400 440" preserveAspectRatio="xMidYMax meet" data-mood="idle" role="img" aria-label="Nikotina: gümüş saçlı, boynuzlu, kor gözlü duman iblisi, elinde uzun bir sigara ağızlığı">
+    <defs>
+      <radialGradient id="hale" cx=".5" cy=".4" r=".55"><stop offset="0" stop-color="#ff6b2c" stop-opacity=".42"/><stop offset=".55" stop-color="#7a1a1f" stop-opacity=".25"/><stop offset="1" stop-color="#1a0a0e" stop-opacity="0"/></radialGradient>
+      <linearGradient id="sac" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eeeaf2"/><stop offset="1" stop-color="#a59cb0"/></linearGradient>
+      <linearGradient id="sacA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9b93a6"/><stop offset="1" stop-color="#3a3441"/></linearGradient>
+      <linearGradient id="ten" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6ece6"/><stop offset="1" stop-color="#dcc8c1"/></linearGradient>
+      <linearGradient id="boy" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#43303a"/><stop offset="1" stop-color="#120b0e"/></linearGradient>
+      <linearGradient id="elb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a141a"/><stop offset="1" stop-color="#0f0709"/></linearGradient>
+    </defs>
+    <rect width="400" height="440" fill="url(#hale)"/>
+    <g class="govdeN">
+    <path d="M200 46C122 46 84 104 82 184C80 262 66 336 44 440H356C334 336 320 262 318 184C316 104 278 46 200 46Z" fill="url(#sacA)"/>
+    <g fill="#4a4352" opacity=".9"><circle cx="56" cy="404" r="24"/><circle cx="80" cy="430" r="18"/><circle cx="344" cy="406" r="26"/><circle cx="320" cy="432" r="18"/><circle cx="66" cy="370" r="14"/><circle cx="336" cy="372" r="14"/></g>
+    <path d="M146 110C122 74 94 50 56 44C86 32 134 48 166 98Z" fill="url(#boy)"/>
+    <path d="M254 110C278 74 306 50 344 44C314 32 266 48 234 98Z" fill="url(#boy)"/>
+    <path d="M150 100C132 76 108 60 80 52M250 100C268 76 292 60 320 52" stroke="#ff6b2c" stroke-width="2" fill="none" stroke-linecap="round" opacity=".85"/>
+    <path d="M60 440C72 354 128 314 200 306C272 314 328 354 340 440Z" fill="url(#elb)"/>
+    <path d="M122 440C132 382 162 346 200 338C238 346 268 382 278 440Z" fill="#331820"/>
+    <path d="M200 338C176 346 150 372 138 410M200 338C224 346 250 372 262 410" stroke="#ff6b2c" stroke-width="1.6" fill="none" opacity=".7"/>
+    <path d="M180 236H220L226 312C210 324 190 324 174 312Z" fill="#d8c5be"/>
+    <path d="M176 286C192 294 208 294 224 286V297C208 305 192 305 176 297Z" fill="#160c0f"/>
+    <circle cx="200" cy="304" r="5.5" fill="#ff6b2c"/>
+    <path d="M150 154C150 112 174 92 200 92C226 92 250 112 250 154C250 204 230 242 200 254C170 242 150 204 150 154Z" fill="url(#ten)"/>
+    <path d="M152 150C168 142 232 142 248 150V162C232 154 168 154 152 162Z" fill="#cdb7b0" opacity=".55"/>
+    <path d="M152 132C138 180 142 236 126 290C152 256 160 206 162 158Z" fill="url(#sac)"/>
+    <path d="M248 132C262 180 258 236 274 290C248 256 240 206 238 158Z" fill="url(#sac)"/>
+    <path d="M138 166C134 112 164 78 200 76C240 76 268 108 262 166C256 146 248 130 236 120C234 136 226 146 218 152C218 134 212 120 202 112C198 130 188 144 172 150C176 136 174 124 170 116C158 128 146 144 138 166Z" fill="url(#sac)"/>
+    <path d="M166 150C174 145 184 145 190 148M210 148C216 145 226 145 234 150" stroke="#5c4d5a" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+    <g class="v goz-acik">
+      <path d="M164 172C170 163 186 163 192 171C186 177 170 177 164 172ZM208 171C214 163 230 163 236 172C230 177 214 177 208 171Z" fill="#1a0e10"/>
+      <circle cx="178" cy="170" r="5.5" fill="#ff6b2c"/><circle cx="222" cy="170" r="5.5" fill="#ff6b2c"/>
+      <ellipse cx="178" cy="170" rx="1.4" ry="4" fill="#1a0e10"/><ellipse cx="222" cy="170" rx="1.4" ry="4" fill="#1a0e10"/>
+      <circle cx="180" cy="167" r="1.5" fill="#fff"/><circle cx="224" cy="167" r="1.5" fill="#fff"/>
+      <path d="M161 170C169 159 188 159 195 168M205 168C212 159 231 159 239 170" stroke="#1a0e10" stroke-width="3" fill="none" stroke-linecap="round"/>
+    </g>
+    <g class="v kapak">
+      <path d="M158 156H197V170C188 165 170 165 158 171ZM203 156H242V171C230 165 212 165 203 170Z" fill="#f0e4de"/>
+      <path d="M160 170C170 164 186 164 195 168M205 168C214 164 230 164 240 170" stroke="#1a0e10" stroke-width="3" fill="none" stroke-linecap="round"/>
+    </g>
+    <path class="v goz-kapali" d="M164 170C172 177 184 177 192 170M208 170C216 177 228 177 236 170" stroke="#1a0e10" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <path class="v goz-sikik" d="M164 163L190 170L164 177M236 163L210 170L236 177" stroke="#1a0e10" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <g class="v allik" fill="#ff6f86" opacity=".45"><ellipse cx="170" cy="193" rx="11" ry="5"/><ellipse cx="230" cy="193" rx="11" ry="5"/></g>
+    <path class="v ter" d="M248 136C253 146 255 151 250 156C245 156 243 149 248 136Z" fill="#a8d8ff"/>
+    <path d="M200 186L197 197H202" stroke="#b39a93" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+    <path class="v a-sirit" d="M188 216C196 222 206 221 214 211" stroke="#7a1622" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+    <g class="v a-gul"><path d="M184 212C192 229 210 229 218 212Z" fill="#7a1622"/><path d="M190 213L193 220L196 213Z" fill="#fff"/></g>
+    <ellipse class="v a-o" cx="201" cy="219" rx="6" ry="8" fill="#7a1622"/>
+    <path class="v a-dalga" d="M186 218C190 214 194 222 198 218C202 214 206 222 210 218C213 215 215 218 216 219" stroke="#7a1622" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+    <g class="v puf" fill="#d6cfd4" opacity=".9"><circle cx="214" cy="228" r="11"/><circle cx="232" cy="218" r="14"/><circle cx="250" cy="230" r="10"/><circle cx="262" cy="214" r="8"/></g>
+    <path d="M300 332L352 254" stroke="#0c0708" stroke-width="5.5" stroke-linecap="round"/>
+    <path d="M334 281L340 272" stroke="#d6aa4e" stroke-width="7"/>
+    <path d="M352 254L362 239" stroke="#f7f2ec" stroke-width="7"/>
+    <circle class="ucKor" cx="363.5" cy="236.5" r="4.5" fill="#ff6b2c"/>
+    <path d="M282 356C276 334 290 316 306 318C320 320 324 336 318 350C312 362 292 368 282 356Z" fill="#e6d4cd"/>
+    <path d="M296 326C300 318 310 318 312 326M290 338C296 330 306 332 306 340" stroke="#c4aba3" stroke-width="2" fill="none" stroke-linecap="round"/>
+    </g>
+    <g fill="#d8d0d6"><circle class="tel" cx="364" cy="226" r="5"/><circle class="tel" cx="366" cy="226" r="6"/><circle class="tel" cx="362" cy="226" r="5"/></g>
+  </svg>
+  </div>
+  <div class="konusma" aria-live="polite"><span class="isim">Nikotina</span><p id="soz">Otur bakalım tatlım. Sigaralar hazır.</p></div>
+</section>
+
+<style>
+.masa{grid-area:masa;display:grid;gap:12px}
+.olcer{display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr) auto;align-items:center;gap:10px}
+.olcer .ad{font-size:15px;color:var(--dim);white-space:nowrap}
+.pipler{display:flex;gap:3px}
+.pipler i{flex:1;height:14px;border-radius:3px;background:#2c1f24;border:1px solid #47343a}
+.pipler i.d{background:linear-gradient(#e6dfe2,#9e9499);border-color:#d3cacd}
+.tehlike .pipler i.d{background:linear-gradient(#ffc070,#ff5a1f);border-color:#ff8a4a}
+.tehlike .sayi{color:var(--kor2)}
+.olcer .sayi{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap;font-size:18px}
+.tabaka{display:flex;justify-content:center;gap:clamp(10px,4vw,44px);padding:20px 12px 12px;border-radius:20px;background:linear-gradient(180deg,#4d4248,#2a2327 16%,#1c171a);box-shadow:inset 0 2px 0 #7b6c72,inset 0 -3px 0 #0b0708,0 16px 34px #0009}
+.sig{display:flex;flex-direction:column;align-items:center;gap:8px;width:clamp(84px,24vw,120px);background:none;border:0;padding:8px 4px;border-radius:14px;cursor:pointer;transition:transform .2s}
+.sig:not(:disabled):hover{transform:translateY(-6px)}
+.sig:disabled{cursor:default}
+.govde{height:clamp(150px,30vw,196px);display:flex;flex-direction:column;justify-content:flex-end;align-items:center;transition:transform .4s,filter .4s}
+.kag{position:relative;width:22px;height:calc(clamp(150px,30vw,196px)*.7);background:linear-gradient(90deg,#cfc8c2,#fffdf9 38%,#e6dfd8);border-radius:3px 3px 0 0;transition:height 1s ease-in}
+.kor{position:absolute;left:0;right:0;top:-3px;height:7px;border-radius:3px;background:#6b6163}
+.filtre{width:22px;height:calc(clamp(150px,30vw,196px)*.26);background:radial-gradient(circle at 30% 40%,#9c4c1b 1px,transparent 1.6px) 0 0/6px 7px,linear-gradient(90deg,#b8682a,#eaa65c 40%,#c27434);border-top:3px solid #d9b45a;border-radius:0 0 3px 3px}
+.sig.yaniyor .kag,.sig.icildi .kag{height:calc(clamp(150px,30vw,196px)*.12)}
+.sig.yaniyor .kor{background:var(--kor);box-shadow:0 0 14px 5px #ff6b2c99;animation:kor .35s infinite alternate}
+.sig.icildi .kor{background:#463e40}
+.sig.icildi{opacity:.72}
+.sig.out .govde{transform:rotate(16deg) translate(8px,6px);filter:grayscale(1) brightness(.55)}
+.sig.puro .kag{background:linear-gradient(90deg,#4e2c18,#8a5530 40%,#5a341f)}
+.sig.hedef{outline:2px dashed var(--kor2);outline-offset:2px;animation:nabiz 1s infinite}
+.etiket{display:grid;justify-items:center;text-align:center;min-height:56px;gap:2px}
+.etiket b{font-family:"Grenze Gotisch",Georgia,serif;font-weight:800;font-size:30px;line-height:1}
+.etiket small{font-size:13px;line-height:1.15;color:var(--dim)}
+.sig.icildi.d .etiket b{color:var(--kor2)}
+.sig.ozel .etiket b{font-size:19px;color:var(--kor2)}
+.sig.ozel.birak .kag{box-shadow:0 0 16px 3px #ffffff55}
+.sig.ozel.birak .etiket b{color:#fff}
+.sig.kilit{opacity:.45;cursor:not-allowed}
+.sig.kirik .govde{transform:rotate(-24deg);filter:brightness(1.4)}
+.istem{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;min-height:44px;margin:0;font-size:18px}
+.mod{font-size:14px;padding:2px 10px;border-radius:999px;background:#3a1a10;border:1px solid #8a4320;color:var(--kor2);white-space:nowrap}
+.elBas{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.elBas h3{font-size:22px}
+.elBas span{color:var(--dim);font-size:15px}
+.el{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:10px}
+.kart{width:auto;min-height:150px;display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:10px;text-align:left;border-radius:12px;border:1px solid #8a2a33;background:linear-gradient(160deg,#5e1621,#32090f);cursor:pointer;transition:transform .15s,border-color .15s}
+.kart svg{width:28px;height:28px;stroke:var(--kor2);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.kart b{font-family:"Grenze Gotisch",Georgia,serif;font-weight:800;font-size:19px;line-height:1.05;overflow-wrap:anywhere}
+.kart span{font-size:14px;line-height:1.2;color:#ead8d0}
+.kart:not(:disabled):hover{transform:translateY(-4px);border-color:var(--kor2)}
+.kart:disabled{opacity:.42;cursor:default}
+.kart.secili{border-color:var(--kor2);box-shadow:0 0 0 2px var(--kor2)}
+.bos{margin:0;color:var(--dim);font-size:15px}
+.yet{margin:0;font-size:15px;color:var(--dim)}
+.gunluk{margin:0;padding:10px 14px 10px 30px;border-radius:12px;background:#1a0d11;border:1px solid var(--cizgi);font-size:15px;color:#dccbc3;min-height:60px}
+.gunluk li:first-child{color:var(--ink)}
+@keyframes nabiz{50%{outline-color:transparent}}
+@media(max-width:420px){.olcer .ad{font-size:13px}.sahne{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr)}.iblis{height:190px}}
+</style>
+<section class="masa" aria-label="Masa">
+  <div class="olcer" id="olcD"><span class="ad">Nikotina'nın ciğeri</span><span class="pipler" id="pipD"></span><span class="sayi" id="sayD">0/9</span></div>
+  <div class="tabaka" id="tabaka" aria-label="Sigara tabakası"></div>
+  <p class="istem" id="istem">Bir sigara seç ve yak.</p>
+  <div class="olcer" id="olcP"><span class="ad">Senin ciğerin</span><span class="pipler" id="pipP"></span><span class="sayi" id="sayP">0/10</span></div>
+  <p class="yet" id="yet"></p>
+  <div class="elBas"><h3>Hile kartları</h3><span id="elSay">0/4</span></div>
+  <div class="el" id="el"></div>
+  <ol class="gunluk" id="gunluk" aria-label="Olaylar"></ol>
+</section>
+</main>
+
+<style>
+.perde{position:fixed;inset:0;z-index:20;display:flex;padding:16px;background:#0a0406d9;backdrop-filter:blur(3px);overflow-y:auto}
+.perde[hidden]{display:none}
+.pano{margin:auto;width:min(660px,100%);background:linear-gradient(180deg,#2b1117,#160a0d);border:1px solid #5d2b33;border-radius:20px;padding:clamp(20px,4vw,36px);box-shadow:0 24px 70px #000b}
+.pano h2{font-size:clamp(40px,9vw,72px);color:var(--kor2)}
+.pano h3{font-size:24px;margin-top:18px;color:var(--kor2)}
+.pano p{margin:10px 0}
+.alt{color:var(--dim);font-size:18px;margin-top:6px}
+.sira{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.sonlar{list-style:none;padding:0;margin:8px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13em),1fr));gap:8px}
+.sonlar li{padding:8px 12px;border-radius:10px;border:1px solid var(--cizgi);background:#1b0c10;font-size:15px}
+.sonlar li b{display:block;font-family:"Grenze Gotisch",Georgia,serif;font-size:18px}
+.sonlar li.yok{color:#7f6d70}
+.kural li{margin:6px 0}
+.tablo{width:100%;border-collapse:collapse;font-size:16px;margin-top:6px}
+.tablo td{padding:5px 6px;border-bottom:1px solid var(--cizgi)}
+.tablo td:last-child{text-align:right;font-weight:600;white-space:nowrap}
+.secim{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,11em),1fr));gap:10px;margin-top:16px}
+.secim .kart{width:auto;min-height:130px}
+.sonTur{font-size:15px;color:var(--kor);margin:0 0 6px}
+</style>
+<div class="perde" id="baslik">
+  <div class="pano">
+    <h2>Öksüren Tanrıça</h2>
+    <p class="alt">Cehennemin sigara salonu Külhane'de, dumanın iblisiyle bir düello.</p>
+    <p>Son hatırladığın şey bir çakmağın çıtırtısıydı. Gözlerini Külhane'de açıyorsun. Karşında gümüş saçlı, kor gözlü bir iblis oturuyor: <b>Nikotina</b>.</p>
+    <p>Kural basit. Masada birbirinin aynısı üç sigara var. Önce sen birini yakarsın, sonra o. Ciğerini önce dolduran ruhunu öksürür. O kaybederse yuttuğu ruhlardan birini öksürür; sen kaybedersen sonsuza dek onun masasında tüttürürsün.</p>
+    <div class="sira"><button class="btn ana" id="oturBtn">Masaya otur</button><button class="btn" id="kuralBtn2">Nasıl oynanır</button></div>
+    <h3>Bulunan sonlar</h3>
+    <ul class="sonlar" id="sonListe"></ul>
+  </div>
+</div>
+
+<div class="perde" id="kurallar" hidden>
+  <div class="pano">
+    <h2 style="font-size:44px">Nasıl oynanır</h2>
+    <ul class="kural">
+      <li>Her tur tabakaya birbirinin aynısı görünen üç sigara gelir. Güçleri gizlidir.</li>
+      <li>Önce sen birini seçip yakarsın, sonra Nikotina kalanlardan birini. Artan sigara çöpe gider ve gücü açılır.</li>
+      <li>İçtiğin sigaranın gücü ciğerine duman olarak eklenir. Dumanı sınıra ulaşan öksürür ve düelloyu kaybeder.</li>
+      <li>Her tur bir hile kartı çekersin. Dumanın yarıyı geçince başın döner ve kurallar gevşer: iki kart çekersin.</li>
+      <li>Dört kat var. Nikotina her katta daha dayanıklı ve daha kurnaz olur; 2. kattan sonra o da hile yapar.</li>
+      <li>Kazandığın her düellodan sonra bir yetenek seçersin. Dördüncü katın sonunda son sigarayı sen seçersin. Onu bırakabilmek için son düelloyu dumanın sınırın %60'ını aşmadan bitirmen gerekir.</li>
+    </ul>
+    <h3>Sigaralar</h3>
+    <table class="tablo"><tbody>
+      <tr><td>Mentol Hayalet</td><td>0</td></tr><tr><td>İnce Hafif</td><td>1</td></tr><tr><td>Kırmızı Paket</td><td>2</td></tr><tr><td>Ağır Sert</td><td>3</td></tr><tr><td>Filtresiz Sarma</td><td>4</td></tr><tr><td>Cehennem Purosu (3. kattan itibaren)</td><td>6</td></tr>
+    </tbody></table>
+    <h3>Hile kartları</h3>
+    <table class="tablo"><tbody id="kartTablo"></tbody></table>
+    <div class="sira"><button class="btn ana" id="kuralKapat">Anladım</button></div>
+  </div>
+</div>
+
+<div class="perde" id="odul" hidden>
+  <div class="pano">
+    <p class="sonTur" id="odulUst">Kat geçildi</p>
+    <h2 style="font-size:clamp(34px,7vw,52px)">Nikotina bir ruh öksürdü</h2>
+    <p>Bir sonraki kata inmeden önce bir yetenek seç. Yetenekler oyun boyunca kalır.</p>
+    <div class="secim" id="odulSec"></div>
+  </div>
+</div>
+
+<div class="perde" id="sonEkran" hidden>
+  <div class="pano">
+    <p class="sonTur" id="sonTur">Son</p>
+    <h2 id="sonAd" style="font-size:clamp(38px,8vw,60px)">Son</h2>
+    <p id="sonMetin"></p>
+    <p class="alt" id="sonOzet"></p>
+    <div class="sira"><button class="btn ana" id="yenidenBtn">Baştan başla</button></div>
+    <h3>Bulunan sonlar</h3>
+    <ul class="sonlar" id="sonListe2"></ul>
+  </div>
+</div>
+
+<script>
+{
+/*MOTOR*/
+const TIPS=[{ad:"Mentol Hayalet",v:0},{ad:"İnce Hafif",v:1},{ad:"Kırmızı Paket",v:2},{ad:"Ağır Sert",v:3},{ad:"Filtresiz Sarma",v:4},{ad:"Cehennem Purosu",v:6}];
+const KATLAR=[
+ {ad:"Lobi",maxD:8,his:.3,hile:0,w:[3,3,3,2,1,0]},
+ {ad:"Arka Oda",maxD:11,his:.5,hile:.25,w:[2,3,3,3,2,0]},
+ {ad:"Kazan Dairesi",maxD:13,his:.6,hile:.35,w:[2,2,3,3,2,1]},
+ {ad:"Kül Tahtı",maxD:15,his:.7,hile:.45,w:[1,2,3,3,3,2]}];
+const KART={
+ kokla:{ad:"Kokla",t:"Bir sigaranın gücünü gör.",hedef:1,w:22},
+ sondur:{ad:"Söndür",t:"Bir sigarayı masadan kaldır.",hedef:1,w:14},
+ pencere:{ad:"Pencere Aç",t:"Dumanın 3 azalır.",w:14},
+ nane:{ad:"Nane Şekeri",t:"Yakacağın sigaranın gücü yarıya iner.",w:12},
+ filtre:{ad:"Filtresiz İkram",t:"Nikotina'nın sıradaki sigarası +2.",w:13},
+ sen:{ad:"Hanımlar Önce",t:"Bu tur Nikotina önce seçer.",w:11},
+ zincir:{ad:"Zincirleme",t:"Nikotina artan sigarayı da içer.",w:6},
+ paket:{ad:"Yeni Paket",t:"Tabakadaki sigaraları yenile.",w:8}};
+const YETENEK={
+ demir:{ad:"Demir Ciğer",t:"Duman sınırın kalıcı olarak +2."},
+ burun:{ad:"Tazı Burnu",t:"Her tur sigaralardan birinin gücü kendiliğinden görünür."},
+ cep:{ad:"Derin Cep",t:"Elin 1 kart fazla tutar ve her düelloya fazladan 1 kartla başlarsın."},
+ nefes:{ad:"Nefes Egzersizi",t:"Dumanın 5 ve üstündeyken her tur sonunda 1 azalır."},
+ sis:{ad:"Sis Perdesi",t:"Nikotina'nın sezgisi bulanıklaşır; hafif sigarayı daha zor bulur."},
+ son:{ad:"Son Nefes",t:"Her düelloda bir kez, öksürecekken dişini sıkarsın: dumanın sınırın 2 altına iner."}};
+let R=Math.random;
+const agirlikli=w=>{const t=w.reduce((a,b)=>a+b,0);let x=R()*t;for(let i=0;i<w.length;i++){x-=w[i];if(x<0)return i}return w.length-1};
+const yeniOyun=()=>({faz:"baslik",kat:0,ruh:0,yet:[],maxP:10,p:0,d:0,el:[],sig:[],m:{},tur:0,sonKullan:false,dIcti:false,log:[],soz:"",mood:"idle",secenek:[],sonId:null,birakOk:false});
+const kat=S=>KATLAR[S.kat];
+const elMax=S=>4+(S.yet.includes("cep")?1:0);
+const kartCek=(S,n)=>{let c=0;const ids=Object.keys(KART);for(let i=0;i<n;i++){if(S.el.length>=elMax(S))break;S.el.push(ids[agirlikli(ids.map(k=>KART[k].w))]);c++}return c};
+const dagit=S=>{S.sig=[0,1,2].map(()=>({k:agirlikli(kat(S).w),acik:false,out:false,kim:null,deger:null}));S.dIcti=false;S.m={};if(S.yet.includes("burun"))S.sig[Math.floor(R()*3)].acik=true};
+const musait=S=>S.sig.map((c,i)=>i).filter(i=>!S.sig[i].out&&!S.sig[i].kim);
+const deger=c=>TIPS[c.k].v;
+const ort=S=>{const w=kat(S).w,t=w.reduce((a,b)=>a+b,0);return w.reduce((a,x,i)=>a+x*TIPS[i].v,0)/t};
+const nikSec=S=>{const a=musait(S);if(!a.length)return -1;const his=kat(S).his-(S.yet.includes("sis")?.2:0);
+ if(R()<his)return a.reduce((b,i)=>deger(S.sig[i])<deger(S.sig[b])?i:b,a[0]);
+ const tah=i=>S.sig[i].acik?deger(S.sig[i]):ort(S);const min=Math.min(...a.map(tah));const iyi=a.filter(i=>tah(i)<=min+.01);return iyi[Math.floor(R()*iyi.length)]};
+const ic=(S,kim,i)=>{const c=S.sig[i];let v=deger(c);if(kim==="p"&&S.m.nane){v=Math.floor(v/2);S.m.nane=false}if(kim==="d"&&S.m.filtre){v+=2;S.m.filtre=false}c.kim=kim;c.deger=v;c.acik=true;if(kim==="p")S.p+=v;else S.d+=v;return v};
+const pOksur=S=>{if(S.p<S.maxP)return 0;if(S.yet.includes("son")&&!S.sonKullan){S.sonKullan=true;S.p=S.maxP-2;return 2}return 1};
+const dOksur=S=>S.d>=kat(S).maxD;
+const nikHile=S=>{if(R()>=kat(S).hile)return null;const r=R();
+ if(r<.4){const a=musait(S).filter(i=>!S.sig[i].acik);const h=a.length?a:musait(S);const i=h[Math.floor(R()*h.length)];S.sig[i].k=5;S.sig[i].acik=false;return "puro"}
+ if(r<.7&&S.d>=2){S.d-=2;return "derin"}S.p+=1;return "ufle"};
+const oynanir=(S,k)=>{const a=musait(S);switch(k){
+ case "kokla":return a.some(i=>!S.sig[i].acik);
+ case "sondur":return a.length>=3;
+ case "pencere":return S.p>0;
+ case "nane":return !S.m.nane;
+ case "filtre":return !S.m.filtre&&!S.dIcti;
+ case "sen":return !S.dIcti;
+ case "zincir":return !S.m.zincir;
+ case "paket":return !S.dIcti}return false};
+/*MOTOR-SON*/
+
+const $=s=>document.querySelector(s);
+const AZ=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const sleep=ms=>new Promise(r=>setTimeout(r,AZ?ms*.4:ms));
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const rasgele=a=>a[Math.floor(Math.random()*a.length)];
+
+const GIRIS=["İlk gelişin mi? Ne tatlı. Hafiflerden başlayalım~","Arka odada kurallar biraz... esnektir. Gözünü kırpma, tatlım.","Kazan dairesinde duman hiç dağılmaz. Ciğerlerin dayanır mı bakalım?","Kimse buraya kadar gelmemişti. Seni artık bırakmam, biliyorsun değil mi?"];
+const SOZ={
+ pDusuk:["Şanslı ellerin var... sinir bozucu derecede.","Hıh. Hafif bir şeyle mi kurtardın kendini?"],
+ pOrta:["Güzel çektin. Yakışıyor sana~","Dumanı üflerken çok ciddi görünüyorsun."],
+ pYuksek:["Ahh, o sertti değil mi? Gözlerin sulandı~","Öksürme sakın. Daha yeni başlıyoruz."],
+ pYakin:["Öksürük geliyor mu? Gel, yaslan bana~","Ciğerin doldu dolacak... ne güzel ses çıkaracaksın."],
+ dDusuk:["Mmm, hafif. Teşekkürler tatlım.","Bu benim için su gibi."],
+ dOrta:["Fena değil. Sıra yine sende~","Duman tatlı bu gece."],
+ dYuksek:["Kh— kim koydu bunu buraya?!","Öhö... hiç de sert değildi. Hiç."],
+ dYakin:["Başım... dönüyor... ama bırakmam!","Bekle... dünya mı dönüyor, ben mi?"],
+ kokla:"Koklamak hile sayılır mı? ...Sayılmaz. Bu seferlik.",
+ sondur:"Hey! O benimdi belki de!",
+ pencere:"Pencereyi kapat! Dumanım kaçıyor!",
+ nane:"Nane şekeri mi? Çocuk musun sen?",
+ filtre:"Filtresini mi kopardın? Ne kaba... hoşuma gitti.",
+ sen:"Hanımlar önce mi? Ne centilmen~",
+ zincir:"İkisini birden mi? Beni boğmaya mı çalışıyorsun?!",
+ paket:"Yeni paket mi? Cömertsin.",
+ zincirIc:"Öhö... zincirleme... bu haksızlık...",
+ kazan:"Öhö— öhö! Lanet olsun... Al bakalım, bir ruh. Ama bir sonraki katta benimsin.",
+ kaybet:"Yakaladım seni. Artık hep benimle tüttüreceksin~",
+ final:"Dört ruh... bütün ruhlarım gitti. Son bir sigara kaldı tatlım. Hangisini yakacaksın?",
+ titrek:"Titreyen ellerle mi bırakacaksın? Dene istersen~ ...yapamazsın.",
+ sonNefes:"Hâlâ ayakta mısın? İnatçı şey..."};
+const HILE={puro:"Tabakaya bir Cehennem Purosu sıkıştırdım. Hangisi acaba~?",derin:"Bir saniye... derin bir nefes. Ahh, ciğerlerim yenilendi.",ufle:"Fuuu~ Yüzüne biraz duman üfledim. Kızmadın değil mi?"};
+const HILE_LOG={puro:"Nikotina hile yaptı: sigaralardan biri artık Cehennem Purosu (6).",derin:"Nikotina hile yaptı: kendi dumanı −2.",ufle:"Nikotina yüzüne duman üfledi: +1 duman."};
+const OZEL={daha:"Bir Tane Daha",kal:"Onunla Kal",birak:"Bırak"};
+const SONLAR={
+ ebedi:{tur:"Kötü son",ad:"Ebedi Tiryaki",t:"Ruhunu dumanla birlikte öksürdün. Nikotina onu bir sigara kâğıdına sardı ve kulağının arkasına sıkıştırdı. Artık Külhane'nin en arka masasında oturuyorsun; her gece aynı iblise ateş veriyor, her sabah aynı küle uyanıyorsun. Ölümsüzsün. Ve hiç geçmeyen bir öksürüğün var."},
+ dongu:{tur:"Son",ad:"Bir Tane Daha",t:"Çakmağı çaktın. Kor parladı, duman yükseldi ve Nikotina gülümsedi. Kapı arkandan kilitlendi. Ertesi gece yine birinci katta, yine aynı masada uyandın. Bir tane daha. Hep bir tane daha."},
+ efendi:{tur:"Son",ad:"Külhane'nin Efendisi",t:"Sigarayı yaktın ve onun ağızlığına uzattın. Nikotina ilk kez kızardı. Artık Külhane'yi birlikte yönetiyorsunuz: sen ateşi verirsin, o dumanı. Cehennemin en güzel çifti, en kötü ciğerleri."},
+ temiz:{tur:"Gerçek son",ad:"Temiz Hava",t:"Sigarayı ikiye kırdın. Külhane'nin duvarlarına sinmiş duman yüzyıllardır ilk kez dağıldı. Nikotina'nın gümüş saçlarının altından başka bir yüz göründü: kül olmadan önceki hali, ocakları koruyan eski bir tanrıça. “Kimse beni bırakmamıştı,” dedi. “Hep bir tane daha istediler.” Kapılar açıldı. Temiz havanın kokusu önce acıttı, sonra iyileştirdi."}};
+const KAT_EK=["1'de","2'de","3'te","4'te"];
+const IK={
+ kokla:'<path d="M12 3c-1 5-4.5 8.5-4.5 12a4.5 4.5 0 0 0 9 0"/><path d="M10 15.5h.01M14 15.5h.01"/><path d="M3 6c2-1 3 1 5 0M16 6c2-1 3 1 5 0"/>',
+ sondur:'<path d="M3 15h18l-2.5 5h-13z"/><path d="M7 15l7-7"/><path d="M15 7l1.5-1.5"/><path d="M17 4c1 1 2 0 3 1"/>',
+ pencere:'<rect x="5" y="3" width="14" height="18" rx="1"/><path d="M12 3v18M5 12h14"/>',
+ nane:'<circle cx="12" cy="12" r="4.5"/><path d="M7.5 12 3 9v6zM16.5 12 21 9v6z"/><path d="M10 10c1.5.5 2.5 2.5 4 2"/>',
+ filtre:'<rect x="2" y="10" width="10" height="4"/><rect x="16" y="10" width="6" height="4"/><path d="M14 5v14" stroke-dasharray="2 2"/>',
+ sen:'<path d="M4 18c3-6 8-8 14-8"/><path d="M14 6l4 4-4 4"/>',
+ zincir:'<rect x="2.5" y="9" width="10" height="6" rx="3"/><rect x="11.5" y="9" width="10" height="6" rx="3"/>',
+ paket:'<path d="M6 9h12v12H6z"/><path d="M8 9V4h2v5M11 9V3h2v6M14 9V4h2v5"/>'};
+
+let S=yeniOyun(),hedef=null,stabil=null,sesAcik=true,bulunan=[];
+try{bulunan=JSON.parse(localStorage.getItem("oksuren-sonlar")||"[]");if(!Array.isArray(bulunan))bulunan=[]}catch(e){bulunan=[]}
+try{if(localStorage.getItem("oksuren-ses")==="0")sesAcik=false}catch(e){}
+
+let AC=null;
+const ac=()=>{if(!sesAcik)return null;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==="suspended")AC.resume()}catch(e){AC=null}return AC};
+const gurultu=(dur,f,q,kaz,atak)=>{const a=ac();if(!a)return;const n=Math.floor(a.sampleRate*dur),b=a.createBuffer(1,n,a.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=Math.random()*2-1;
+ const s=a.createBufferSource();s.buffer=b;const fl=a.createBiquadFilter();fl.type="bandpass";fl.frequency.value=f;fl.Q.value=q;const g=a.createGain(),t=a.currentTime;
+ g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(kaz,t+atak);g.gain.exponentialRampToValueAtTime(.0001,t+dur);s.connect(fl);fl.connect(g);g.connect(a.destination);s.start(t);s.stop(t+dur+.05)};
+const ton=(f,dur,kaz,tip,gec)=>{const a=ac();if(!a)return;const o=a.createOscillator(),g=a.createGain(),t=a.currentTime+(gec||0);o.type=tip||"sine";o.frequency.value=f;
+ g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(kaz,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(g);g.connect(a.destination);o.start(t);o.stop(t+dur+.05)};
+const SFX={
+ cak:()=>{gurultu(.06,3200,1,.35,.002);gurultu(.3,1400,.8,.12,.01)},
+ cek:()=>gurultu(.9,650,.6,.16,.45),
+ oksur:()=>{[0,230,430].forEach(d=>setTimeout(()=>gurultu(.2,420,1.4,.5,.01),d))},
+ kart:()=>ton(700,.09,.05,"triangle"),
+ kazan:()=>[392,494,587,784].forEach((f,i)=>ton(f,.4,.07,"sine",i*.12)),
+ kaybet:()=>[330,277,233,196].forEach((f,i)=>ton(f,.55,.05,"triangle",i*.18))};
+
+const cv=$("#duman"),cx=cv.getContext("2d");let W=0,H=0,P=[];
+const boyut=()=>{const d=Math.min(window.devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=Math.round(W*d);cv.height=Math.round(H*d);cx.setTransform(d,0,0,d,0,0)};
+addEventListener("resize",boyut);boyut();
+const puf=(x,y,n,a)=>{if(AZ)return;for(let i=0;i<n;i++)P.push({x:x+(Math.random()-.5)*18,y,vx:(Math.random()-.5)*.8,vy:-(.5+Math.random()*1.2),r:6+Math.random()*10,a:(a||.22)*(.6+Math.random()*.4),g:1.016})};
+const kare=()=>{cx.clearRect(0,0,W,H);
+ if(P.length<28&&Math.random()<.08)P.push({x:Math.random()*W,y:H+40,vx:(Math.random()-.5)*.3,vy:-(.25+Math.random()*.4),r:40+Math.random()*50,a:.06,g:1.002});
+ for(const p of P){p.x+=p.vx;p.y+=p.vy;p.r*=p.g;p.a*=.991;const gr=cx.createRadialGradient(p.x,p.y,0,p.x,p.y,p.r);gr.addColorStop(0,`rgba(216,206,212,${p.a})`);gr.addColorStop(1,"rgba(216,206,212,0)");cx.fillStyle=gr;cx.beginPath();cx.arc(p.x,p.y,p.r,0,7);cx.fill()}
+ P=P.filter(p=>p.a>.004&&p.y+p.r>-60);requestAnimationFrame(kare)};
+if(!AZ)requestAnimationFrame(kare);
+
+const konus=(t,m)=>{S.soz=t;if(m)S.mood=m};
+const log=t=>{S.log.unshift(t);S.log=S.log.slice(0,4)};
+const kaydet=()=>{stabil=JSON.parse(JSON.stringify(S))};
+const goster=id=>{$(id).hidden=false;const b=$(id).querySelector("button");if(b)b.focus()};
+const gizle=id=>{$(id).hidden=true};
+
+const olcer=(id,v,max)=>{$("#pip"+id).innerHTML=Array.from({length:max},(_,i)=>`<i class="${i<v?"d":""}"></i>`).join("");$("#say"+id).textContent=`${v}/${max}`;$("#olc"+id).classList.toggle("tehlike",v>=max*.7)};
+const hedefGecerli=i=>{if(hedef===null)return true;const k=S.el[hedef],c=S.sig[i];if(!c||c.out||c.kim)return false;if(k==="kokla")return !c.acik;if(k==="sondur")return musait(S).length>=3;return false};
+const sigCiz=()=>{
+ $("#tabaka").innerHTML=S.sig.map((c,i)=>{
+  const govde='<span class="govde"><span class="kag"><span class="kor"></span></span><span class="filtre"></span></span>';
+  if(c.oz){const kilit=c.oz==="birak"&&!S.birakOk;return `<button class="sig ozel ${c.oz} ${kilit?"kilit":""}" data-i="${i}" ${S.faz==="final"?"":"disabled"} aria-label="${OZEL[c.oz]}${kilit?", ellerin titriyor":""}">${govde}<span class="etiket"><b>${OZEL[c.oz]}</b>${kilit?"<small>Ellerin titriyor</small>":""}</span></button>`}
+  let lab="<b>?</b><small>Gizli</small>",al="gizli";
+  if(c.out){lab=c.acik?`<b>${deger(c)}</b><small>Söndürüldü · ${TIPS[c.k].ad}</small>`:"<b>×</b><small>Söndürüldü</small>";al="söndürüldü"}
+  else if(c.kim){lab=`<b>+${c.deger}</b><small>${c.kim==="p"?"Sen":"Nikotina"} · ${TIPS[c.k].ad}</small>`;al=`${c.kim==="p"?"sen içtin":"Nikotina içti"}, +${c.deger}`}
+  else if(c.acik){lab=`<b>${deger(c)}</b><small>${TIPS[c.k].ad}</small>`;al=`${TIPS[c.k].ad}, güç ${deger(c)}`}
+  const gec=hedefGecerli(i);
+  const cls=["sig",c.acik?"acik":"",c.out?"out":"",c.kim?"icildi "+c.kim:"",hedef!==null&&gec?"hedef":"",c.k===5&&c.acik?"puro":""].join(" ");
+  const pasif=S.faz!=="sec"||c.out||c.kim||(hedef!==null&&!gec);
+  return `<button class="${cls}" data-i="${i}" ${pasif?"disabled":""} aria-label="Sigara ${i+1}: ${al}">${govde}<span class="etiket">${lab}</span></button>`}).join("")};
+const elCiz=()=>{
+ $("#el").innerHTML=S.el.length?S.el.map((k,i)=>{const ok=S.faz==="sec"&&oynanir(S,k)&&(hedef===null||hedef===i);return `<button class="kart ${hedef===i?"secili":""}" data-k="${i}" ${ok?"":"disabled"}><svg viewBox="0 0 24 24" aria-hidden="true">${IK[k]}</svg><b>${KART[k].ad}</b><span>${KART[k].t}</span></button>`}).join(""):'<p class="bos">Elinde hile kartı yok. Her tur bir kart çekersin.</p>';
+ $("#elSay").textContent=`${S.el.length}/${elMax(S)}`};
+const istemCiz=()=>{let t="";
+ if(S.faz==="sec")t=hedef!==null?(S.el[hedef]==="kokla"?"Koklamak için bir sigara seç.":"Söndürmek için bir sigara seç."):(S.dIcti?"Nikotina seçti. Kalanlardan birini yak.":"Bir sigara seç ve yak.");
+ else if(S.faz==="final")t=S.birakOk?"Son sigara. Hangisini seçeceksin?":"Son sigara. Ciğerin bırakmak için fazla dolu (sınırın %60\'ını aştın); diğer ikisinden birini seç.";
+ else if(S.faz==="mesgul")t="Duman yükseliyor…";
+ else t="Masaya otur ve ilk sigarayı bekle.";
+ const mods=[];if(S.m.nane)mods.push("Nane Şekeri ağzında");if(S.m.filtre)mods.push("Filtresiz İkram hazır");if(S.m.zincir)mods.push("Zincirleme hazır");
+ $("#istem").innerHTML=`<span>${esc(t)}</span>${hedef!==null&&S.faz==="sec"?'<button class="btn kucuk" id="vazgec">Vazgeç</button>':""}${mods.map(m=>`<span class="mod">${esc(m)}</span>`).join("")}`};
+const render=()=>{
+ const K=kat(S);
+ $("#katAd").textContent=S.faz==="baslik"?"Külhane":`Kat ${S.kat+1} · ${K.ad}`;
+ $("#ruhlar").innerHTML=[0,1,2,3].map(i=>`<i class="${i<S.ruh?"var":""}"></i>`).join("");
+ $("#ruhlar").setAttribute("aria-label",`Toplanan ruhlar: ${S.ruh}/4`);
+ olcer("D",S.d,K.maxD);olcer("P",S.p,S.maxP);
+ $("#soz").textContent=S.soz;$("#nik").dataset.mood=S.mood||"idle";
+ sigCiz();elCiz();istemCiz();
+ $("#yet").textContent=S.yet.length?"Yeteneklerin: "+S.yet.map(k=>YETENEK[k].ad).join(", "):"";
+ $("#gunluk").innerHTML=S.log.map(t=>`<li>${esc(t)}</li>`).join("")};
+const sonListe=()=>{const h=Object.keys(SONLAR).map(k=>bulunan.includes(k)?`<li><b>${esc(SONLAR[k].ad)}</b>${esc(SONLAR[k].tur)}</li>`:`<li class="yok"><b>???</b>${esc(SONLAR[k].tur)}</li>`).join("");$("#sonListe").innerHTML=h;$("#sonListe2").innerHTML=h};
+
+const tepkiP=v=>{if(S.p>=S.maxP*.7)konus(rasgele(SOZ.pYakin),"smug");else if(v>=4)konus(rasgele(SOZ.pYuksek),"smug");else if(v<=1)konus(rasgele(SOZ.pDusuk),"fluster");else konus(rasgele(SOZ.pOrta),"idle")};
+const tepkiD=v=>{if(S.d>=kat(S).maxD*.75)konus(rasgele(SOZ.dYakin),"fluster");else if(v>=4)konus(rasgele(SOZ.dYuksek),"fluster");else if(v<=1)konus(rasgele(SOZ.dDusuk),"happy");else konus(rasgele(SOZ.dOrta),"idle")};
+
+const icAnim=async(kim,i)=>{const el=$(`.sig[data-i="${i}"]`);SFX.cak();
+ if(el){el.classList.add("yaniyor");const r=el.getBoundingClientRect();puf(r.left+r.width/2,r.top+16,14)}
+ await sleep(260);SFX.cek();await sleep(760);
+ if(kim==="d"){const n=$(".iblis").getBoundingClientRect();puf(n.left+n.width*.6,n.top+n.height*.5,10,.18)}
+ return ic(S,kim,i)};
+const nikIc=async()=>{const j=nikSec(S);if(j<0)return false;await sleep(300);const f=S.m.filtre;const v=await icAnim("d",j);S.dIcti=true;
+ log(`Nikotina ${TIPS[S.sig[j].k].ad} içti: +${v}${f?" (filtresiz)":""}.`);tepkiD(v);render();
+ if(dOksur(S)){await kazan();return true}return false};
+
+const turBasla=async()=>{
+ S.tur++;dagit(S);hedef=null;
+ const n=S.p>=S.maxP/2?2:1,c=kartCek(S,n);
+ if(n===2)log(c?`Başın dönüyor, kurallar gevşiyor: ${c} kart çektin.`:"Başın dönüyor ama elin dolu.");else log(c?`${S.tur}. tur: bir hile kartı çektin.`:`${S.tur}. tur: elin dolu, kart çekemedin.`);
+ S.faz="mesgul";render();SFX.kart();
+ if(S.kat>=1){const h=nikHile(S);if(h){await sleep(500);konus(HILE[h],h==="derin"?"idle":"smug");log(HILE_LOG[h]);render();await sleep(900);
+  if(h==="ufle"){const o=pOksur(S);if(o===1){await kaybet();return}if(o===2){log("Son Nefes! Dişini sıktın, öksürüğü bastırdın.");konus(SOZ.sonNefes,"fluster")}}}}
+ S.faz="sec";render();kaydet()};
+
+const duelBasla=async()=>{
+ S.p=0;S.d=0;S.tur=0;S.sonKullan=false;S.log=[];
+ kartCek(S,2+(S.yet.includes("cep")?1:0));
+ konus(GIRIS[S.kat],"smug");log(`Kat ${S.kat+1}, ${kat(S).ad}: Nikotina'nın sınırı ${kat(S).maxD}, seninki ${S.maxP}.`);
+ await turBasla()};
+
+const kazan=async()=>{
+ S.faz="mesgul";S.ruh++;konus(SOZ.kazan,"cough");SFX.oksur();log(`Nikotina öksürdü ve bir ruh tükürdü! (${S.ruh}/4)`);render();
+ const n=$(".iblis").getBoundingClientRect();puf(n.left+n.width*.55,n.top+n.height*.5,30,.3);
+ await sleep(2000);SFX.kazan();
+ if(S.kat>=3){finalBasla();return}
+ const hv=Object.keys(YETENEK).filter(k=>!S.yet.includes(k)).sort(()=>Math.random()-.5);
+ S.secenek=hv.slice(0,3);S.faz="odul";render();odulGoster();kaydet()};
+const odulGoster=()=>{$("#odulUst").textContent=`Kat ${S.kat+1} geçildi · Ruhlar ${S.ruh}/4`;
+ $("#odulSec").innerHTML=S.secenek.map(k=>`<button class="kart" data-y="${k}"><b>${esc(YETENEK[k].ad)}</b><span>${esc(YETENEK[k].t)}</span></button>`).join("");goster("#odul")};
+const odulSec=async k=>{if(S.faz!=="odul"||!S.secenek.includes(k))return;SFX.kart();S.yet.push(k);if(k==="demir")S.maxP+=2;gizle("#odul");S.kat++;S.faz="mesgul";await duelBasla()};
+
+const kaybet=async()=>{S.faz="mesgul";SFX.oksur();konus(SOZ.kaybet,"happy");log("Öksürdün. Ruhun dumanla birlikte çıktı.");render();await sleep(2000);SFX.kaybet();bitir("ebedi")};
+const finalBasla=()=>{S.birakOk=S.p<=Math.floor(S.maxP*.6);S.sig=[{oz:"daha"},{oz:"kal"},{oz:"birak"}];S.faz="final";konus(SOZ.final,"fluster");
+ log(S.birakOk?"Dördüncü kat geçildi. Ciğerin bırakacak kadar temiz.":"Dördüncü kat geçildi. Ama ciğerin fazla dolu, ellerin titriyor.");render();kaydet()};
+const finalSec=async i=>{const c=S.sig[i];if(!c||!c.oz)return;
+ if(c.oz==="birak"&&!S.birakOk){konus(SOZ.titrek,"smug");render();return}
+ S.faz="mesgul";render();const el=$(`.sig[data-i="${i}"]`);
+ if(c.oz==="birak"){if(el)el.classList.add("kirik");konus("Ne... ne yapıyorsun? Bırakamazsın... değil mi?","fluster")}
+ else{if(el)el.classList.add("yaniyor");SFX.cak();konus(c.oz==="kal"?"Benim için mi yaktın? ...aptal.":"Bir tane daha. Hep bir tane daha~",c.oz==="kal"?"fluster":"smug")}
+ $("#soz").textContent=S.soz;$("#nik").dataset.mood=S.mood;await sleep(1800);bitir({daha:"dongu",kal:"efendi",birak:"temiz"}[c.oz])};
+const bitir=id=>{S.faz="son";S.sonId=id;if(!bulunan.includes(id)){bulunan.push(id);try{localStorage.setItem("oksuren-sonlar",JSON.stringify(bulunan))}catch(e){}}sonGoster();kaydet()};
+const sonGoster=()=>{const s=SONLAR[S.sonId];if(!s)return;$("#sonTur").textContent=s.tur;$("#sonAd").textContent=s.ad;$("#sonMetin").textContent=s.t;
+ $("#sonOzet").textContent=S.sonId==="ebedi"?`Kat ${KAT_EK[S.kat]} düştün. Ruhlar: ${S.ruh}/4.`:`Dört katı da geçtin. Ruhlar: ${S.ruh}/4.`;render();sonListe();goster("#sonEkran")};
+
+const sigTik=async i=>{
+ if(S.faz==="final"){await finalSec(i);return}
+ if(S.faz!=="sec")return;const c=S.sig[i];if(!c||c.out||c.kim)return;
+ if(hedef!==null){if(hedefGecerli(i))hedefUygula(i);return}
+ S.faz="mesgul";render();const nn=S.m.nane;
+ const v=await icAnim("p",i);log(`${TIPS[S.sig[i].k].ad} yaktın: +${v} duman${nn?" (nane şekeri)":""}.`);tepkiP(v);render();
+ const o=pOksur(S);if(o===1){await kaybet();return}if(o===2){log("Son Nefes! Dişini sıktın, öksürüğü bastırdın.");konus(SOZ.sonNefes,"fluster");render()}
+ await sleep(650);
+ if(!S.dIcti&&await nikIc())return;
+ if(S.m.zincir){S.m.zincir=false;const a=musait(S);if(a.length){await sleep(400);const v2=await icAnim("d",a[0]);log(`Zincirleme! Nikotina artanı da içti: +${v2}.`);konus(SOZ.zincirIc,"fluster");render();if(dOksur(S)){await kazan();return}}}
+ const art=S.sig.find(x=>!x.kim&&!x.out);if(art)log(`Artan sigara: ${TIPS[art.k].ad} (${deger(art)}).`);
+ S.sig.forEach(x=>{if(!x.kim)x.acik=true});
+ if(S.yet.includes("nefes")&&S.p>=5){S.p-=1;log("Nefes egzersizi: duman −1.")}
+ render();await sleep(1400);await turBasla()};
+const hedefUygula=i=>{const k=S.el[hedef],c=S.sig[i];S.el.splice(hedef,1);hedef=null;SFX.kart();
+ if(k==="kokla"){c.acik=true;log(`Kokladın: Sigara ${i+1} bir ${TIPS[c.k].ad} (${deger(c)}).`);konus(SOZ.kokla,"fluster")}
+ else{c.out=true;log(`Sigara ${i+1} söndürüldü.`);konus(SOZ.sondur,"fluster")}
+ render();kaydet()};
+const kartOyna=async ix=>{
+ if(S.faz!=="sec")return;const k=S.el[ix];if(!k)return;
+ if(hedef!==null){if(hedef===ix){hedef=null;render()}return}
+ if(!oynanir(S,k))return;SFX.kart();
+ if(KART[k].hedef){hedef=ix;render();return}
+ S.el.splice(ix,1);konus(SOZ[k],k==="pencere"||k==="filtre"||k==="zincir"?"fluster":"smug");
+ if(k==="pencere"){const once=S.p;S.p=Math.max(0,S.p-3);log(`Pencereyi açtın: duman −${once-S.p}.`)}
+ else if(k==="nane"){S.m.nane=true;log("Nane şekeri: yakacağın sigaranın gücü yarıya inecek.")}
+ else if(k==="filtre"){S.m.filtre=true;log("Filtresiz İkram: Nikotina'nın sıradaki sigarası +2.")}
+ else if(k==="zincir"){S.m.zincir=true;log("Zincirleme: Nikotina artan sigarayı da içecek.")}
+ else if(k==="paket"){const m=S.m;dagit(S);S.m=m;log("Yeni paket açtın: tabaka yenilendi.")}
+ else if(k==="sen"){log("Hanımlar önce: bu tur Nikotina önce seçiyor.");S.faz="mesgul";render();await sleep(500);if(await nikIc())return;S.faz="sec"}
+ render();kaydet()};
+
+const oyunBasla=()=>{gizle("#baslik");gizle("#sonEkran");gizle("#odul");ac();SFX.kart();S=yeniOyun();S.faz="mesgul";hedef=null;duelBasla()};
+const demo=()=>{S=yeniOyun();R=Math.random;dagit(S);S.sig[1].acik=true;S.sig[1].k=3;S.p=3;S.d=4;S.el=["kokla","pencere","sen"];S.soz="Otur bakalım tatlım. Sigaralar hazır.";S.mood="smug";S.log=["Örnek masa: oyun başlayınca her şey sıfırlanır."];S.faz="baslik"};
+
+document.addEventListener("click",e=>{const t=e.target;
+ const s=t.closest(".sig");if(s&&!s.disabled){sigTik(+s.dataset.i);return}
+ const y=t.closest("[data-y]");if(y){odulSec(y.dataset.y);return}
+ const k=t.closest(".kart[data-k]");if(k&&!k.disabled){kartOyna(+k.dataset.k);return}
+ if(t.closest("#vazgec")){hedef=null;render()}});
+document.addEventListener("keydown",e=>{if(e.key!=="Escape")return;if(!$("#kurallar").hidden){gizle("#kurallar");return}if(hedef!==null){hedef=null;render()}});
+$("#oturBtn").addEventListener("click",oyunBasla);
+$("#yenidenBtn").addEventListener("click",oyunBasla);
+$("#kuralBtn").addEventListener("click",()=>goster("#kurallar"));
+$("#kuralBtn2").addEventListener("click",()=>goster("#kurallar"));
+$("#kuralKapat").addEventListener("click",()=>gizle("#kurallar"));
+const sesYaz=()=>{$("#sesBtn").textContent=sesAcik?"Ses açık":"Ses kapalı";$("#sesBtn").setAttribute("aria-pressed",String(sesAcik))};
+$("#sesBtn").addEventListener("click",()=>{sesAcik=!sesAcik;try{localStorage.setItem("oksuren-ses",sesAcik?"1":"0")}catch(e){}sesYaz();if(sesAcik){ac();SFX.kart()}});
+$("#kartTablo").innerHTML=Object.keys(KART).map(k=>`<tr><td><b>${esc(KART[k].ad)}</b></td><td style="text-align:left;font-weight:400">${esc(KART[k].t)}</td></tr>`).join("");
+
+const basla=d=>{const v=d&&d.S;
+ if(v&&typeof v==="object"&&["sec","odul","final","son"].includes(v.faz)&&Array.isArray(v.sig)&&KATLAR[v.kat]){S=Object.assign(yeniOyun(),v);gizle("#baslik");kaydet();
+  if(S.faz==="odul")odulGoster();else if(S.faz==="son")sonGoster()}
+ else demo();
+ sesYaz();sonListe();render()};
+try{window.claude?.hot?.snapshot?.(()=>({S:stabil}))}catch(e){}
+window.claude?.hot?.ready?window.claude.hot.ready(basla):basla(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
