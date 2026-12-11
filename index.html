@@ -5,6 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Öksüren Tanrıça</title>
 <meta name="claude:search" content="Öksüren Tanrıça, Art Nouveau ve tarot kartı tarzında bir tarayıcı oyunu: oyuncu, desteden çıkmış XV. kart Şeytan'ın sahibi duman sukkubusu Nikotina'ya karşı sigara düellosu yapar. Gücü bir an gösterilip karıştırılan üç sigaradan birini seçer, tarot biçimli hile kartları oynar ve kendi ciğeri dolmadan rakibini öksürtmeye çalışır. Ana menü, kaldığın yerden devam, ayarlar ve her sonun bir tarot kartı olduğu galeri var. Roguelite yapıdadır: katlar arası yetenek ve kapı seçimi, kalıcı geliştirmeler için kül, zorluk seviyeleri ve on son. Absent yeşili, altın, krem ve bakır kızılı renkler; Mucha posterlerini anımsatan hale, vitray kanatlar ve tütün çiçekleri.">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0b1614">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="Tanrıça">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Lancelot&family=Marcellus&display=swap" rel="stylesheet">
@@ -1120,6 +1128,11 @@ const basla=d=>{const v=d&&d.S;azGuncelle();
  anaCiz();render();kadraj()};
 try{window.claude?.hot?.snapshot?.(()=>({S:stabil}))}catch(e){}
 window.claude?.hot?.ready?window.claude.hot.ready(basla):basla(window.claude?.hot?.data??{});
+}
+</script>
+<script>
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+  addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
 }
 </script>
 </body>
