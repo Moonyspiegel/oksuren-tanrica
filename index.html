@@ -159,7 +159,7 @@ body.tehlike::after{content:"";position:fixed;inset:0;pointer-events:none;z-inde
 .sonOlay{display:none;margin:0;padding:10px 14px 10px 30px;border-radius:10px;background:#0b1614cc;border:1px solid #9b7a3a55;font-size:15px;color:#cfc4a8}
 .sonOlay li:first-child{color:var(--ink)}
 @media(min-width:960px) and (min-aspect-ratio:5/4) and (min-height:700px){.sonOlay{display:block}}
-@media(max-height:700px) and (max-width:959px){.masa{--sh:clamp(56px,10svh,86px);gap:5px}.tabaka{padding:8px 8px 2px}.etiket{min-height:34px}.istem{min-height:34px;padding:4px 12px}}
+@media(max-height:740px) and (max-width:959px){.masa{--sh:clamp(56px,10svh,86px);gap:5px}.tabaka{padding:8px 8px 2px}.etiket{min-height:34px}.istem{min-height:34px;padding:4px 12px}}
 .tabaka{position:relative;display:flex;justify-content:center;gap:clamp(12px,5vw,48px);padding:16px 10px 6px;border-radius:14px;border:1px solid var(--altin);background:radial-gradient(120% 100% at 50% 0%,#2a4d42,#12241f 72%);box-shadow:inset 0 0 0 4px #0f1f1a,inset 0 0 0 5px #9b7a3a99,0 10px 26px #000a}
 .tabaka::before{content:"";position:absolute;left:50%;top:-1px;width:64px;height:10px;transform:translateX(-50%);border-radius:0 0 40px 40px;background:var(--altin);clip-path:polygon(0 0,100% 0,50% 100%)}
 .sig{display:flex;flex-direction:column;align-items:center;gap:4px;width:clamp(74px,22vw,112px);background:none;border:0;padding:4px 2px;border-radius:10px;cursor:pointer;touch-action:manipulation}
@@ -222,7 +222,7 @@ body.tehlike::after{content:"";position:fixed;inset:0;pointer-events:none;z-inde
 .kart.secili{box-shadow:inset 0 0 0 3px #f6ecd4,inset 0 0 0 4px #c9a24c,0 0 0 3px var(--altinA),0 0 22px #d2ab5a99;transform:translateY(-4px)}
 .bos{margin:0;color:var(--dim);font-size:15px;padding:16px 4px}
 @media(min-width:960px) and (min-aspect-ratio:5/4){.el{flex-wrap:wrap;overflow:visible}.el .kart{flex:0 0 calc(25% - 6px);min-height:138px}}
-@media(max-height:700px) and (max-width:959px){.elBas{display:none}.kart{min-height:92px;padding:7px 6px 5px;gap:2px}.kart .mad{width:26px;height:26px;margin-top:1px}.kart svg{width:16px;height:16px}.kart b{font-size:13px}.kart span{font-size:12px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;line-clamp:4;overflow:hidden}.diyalog{left:8px;right:8px;bottom:8px;min-height:54px;padding:14px 10px 6px}.diyalog p{font-size:14.5px;min-height:2.6em}.diyalog .isim{font-size:16px;top:-12px;padding:1px 12px}.sahne .olcer{top:6px;padding:2px 10px}.olcer .ad{font-size:15px}.olcer .sayi{font-size:17px}}
+@media(max-height:740px) and (max-width:959px){.elBas{display:none}.kart{min-height:92px;padding:7px 6px 5px;gap:2px}.kart .mad{width:26px;height:26px;margin-top:1px}.kart svg{width:16px;height:16px}.kart b{font-size:13px}.kart span{font-size:12px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;line-clamp:4;overflow:hidden}.diyalog{left:8px;right:8px;bottom:8px;min-height:54px;padding:14px 10px 6px}.diyalog p{font-size:14.5px;min-height:2.6em}.diyalog .isim{font-size:16px;top:-12px;padding:1px 12px}.sahne .olcer{top:6px;padding:2px 10px}.olcer .ad{font-size:15px}.olcer .sayi{font-size:17px}}
 </style>
 <section class="elAlan" aria-label="Hile kartları">
   <div class="elBas"><b>Hile kartları</b><span id="elSay">0/4</span></div>
@@ -249,7 +249,7 @@ body.anaMenu .oyun{grid-template-rows:minmax(0,1fr) auto;grid-template-areas:"sa
 .anaPano>:nth-child(2){animation-delay:.08s}.anaPano>:nth-child(3){animation-delay:.16s}.anaPano>:nth-child(4){animation-delay:.24s}
 @keyframes giris{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 @media(max-height:600px) and (max-width:959px) and (min-aspect-ratio:4/3){body.anaMenu .oyun{height:100svh;grid-template-columns:minmax(0,1fr) minmax(280px,1fr);grid-template-rows:minmax(0,1fr);grid-template-areas:"sahne ana"}}
-@media(max-height:700px) and (max-width:959px){.anaPano{gap:6px}.anaPano h1{font-size:clamp(34px,9vw,52px)}.anaSec{gap:6px}.anaSec .btn{min-height:44px}.ikili .btn{min-height:42px}.anaAlt{display:none}}
+@media(max-height:740px) and (max-width:959px){.anaPano{gap:6px}.anaPano h1{font-size:clamp(34px,9vw,52px)}.anaSec{gap:6px}.anaSec .btn{min-height:44px}.ikili .btn{min-height:42px}.anaAlt{display:none}}
 </style>
 <nav class="anaPano" id="anaPano" aria-label="Ana menü">
   <h1>Öksüren Tanrıça</h1>
@@ -752,12 +752,15 @@ let vb=[0,0,809,1024];
 const FX=412,AGIZ=[433,268],UC=[744,262];
 /* frame the figure so her face sits between the top meter and the dialogue box, whatever the stage size */
 const kadraj=()=>{const r=$(".iblis").getBoundingClientRect(),n=$("#nik");if(!r.height||!r.width)return;
- const menu=document.body.classList.contains("anaMenu");let ust,alt,b;
- if(menu){ust=42;alt=r.height-4;b=[0,1024]}
- else{const o=$("#olcD").getBoundingClientRect();ust=Math.max(0,o.bottom-r.top+4);const mh=parseFloat(getComputedStyle($("#diyalog")).minHeight)||80;alt=r.height-mh-(r.height<300?18:40);
-  const bt=alt-ust;b=bt>=420?[0,840]:bt>=250?[0,560]:bt>=140?[30,330]:[150,300]}
- const s=Math.max(50,alt-ust)/(b[1]-b[0]),vh=r.height/s,vw=r.width/s;
- vb=[FX-vw/2,b[0]-ust/s,vw,vh];n.style.left=(-vb[0]*s).toFixed(1)+"px";n.style.top=(-vb[1]*s).toFixed(1)+"px";n.style.width=(809*s).toFixed(1)+"px"};
+ const menu=document.body.classList.contains("anaMenu");let s,y0;
+ if(menu){s=(r.height-46)/1024;y0=-42/s}
+ else{/* continuous: horn tips pinned under the stage top, chin (y 330) at the dialogue's top edge; zoom is capped so she never turns into a close-up.
+   Only when the band is too short for that does the face (forehead y 145 to chin) squeeze between the meter and the dialogue. */
+  const o=$("#olcD").getBoundingClientRect(),ust=Math.max(0,o.bottom-r.top+4),mh=parseFloat(getComputedStyle($("#diyalog")).minHeight)||80,alt=r.height-mh-(r.height<300?18:40);
+  s=Math.max(alt/840,Math.min(alt/330,.62));y0=-2/s;
+  if(145*s+2<ust){s=Math.max(.2,(alt-ust)/185);y0=145-ust/s}}
+ const vh=r.height/s,vw=r.width/s;
+ vb=[FX-vw/2,y0,vw,vh];n.style.left=(-vb[0]*s).toFixed(1)+"px";n.style.top=(-vb[1]*s).toFixed(1)+"px";n.style.width=(809*s).toFixed(1)+"px"};
 const spriteNokta=(x,y)=>{const r=$(".iblis").getBoundingClientRect(),s=r.width/vb[2];return [r.left+(x-vb[0])*s,r.top+(y-vb[1])*s]};
 const roS=new ResizeObserver(kadraj);roS.observe($(".sahne"));kadraj();
 const cv=$("#duman"),cx=cv.getContext("2d");let W=0,H=0,P=[],K2=[];
