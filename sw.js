@@ -1,5 +1,5 @@
 /* Öksüren Tanrıça: çevrimdışı çalışma için service worker */
-const SURUM = 'oksuren-4c0a4ac586';
+const SURUM = 'oksuren-1ccc4dfe04';
 const CEKIRDEK = [
   './',
   './manifest.webmanifest',
@@ -33,7 +33,8 @@ async function fontlariSakla(cache) {
 self.addEventListener('install', e => {
   e.waitUntil((async () => {
     const cache = await caches.open(SURUM);
-    await cache.addAll(CEKIRDEK);
+    /* cache:'reload' so a new version never precaches the browser's stale copy of the page */
+    await cache.addAll(CEKIRDEK.map(u => new Request(u, { cache: 'reload' })));
     await fontlariSakla(cache);
     await self.skipWaiting();
   })());
@@ -48,14 +49,15 @@ self.addEventListener('activate', e => {
   })());
 });
 
-/* Sayfa: önce internetten dene (yeni sürüm gelsin), 4 sn'de cevap yoksa ya da çevrimdışıysa kayıtlı kopyayı aç */
+/* Sayfa: önce internetten dene (yeni sürüm gelsin), 5 sn'de cevap yoksa ya da çevrimdışıysa kayıtlı kopyayı aç */
 async function sayfa(istek) {
   const cache = await caches.open(SURUM);
-  const ag = fetch(istek).then(r => {
+  /* no-cache: always ask GitHub whether the page changed (a cheap 304 when it hasn't) */
+  const ag = fetch(new Request(istek.url, { cache: 'no-cache', credentials: 'same-origin' })).then(r => {
     if (r.ok) cache.put('./', r.clone());
     return r;
   });
-  const zaman = new Promise(res => setTimeout(() => res(null), 4000));
+  const zaman = new Promise(res => setTimeout(() => res(null), 5000));
   try {
     const r = await Promise.race([ag, zaman]);
     if (r) return r;
