@@ -2,78 +2,98 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Öksüren Tanrıça</title>
-<meta name="claude:search" content="Öksüren Tanrıça, Cehennem'deki bir sigara salonunda duman sukkubusu Nikotina'ya karşı oynanan sıra tabanlı bir şans ve blöf oyunu. Oyuncu birbirinin aynısı görünen üç sigaradan birini seçer, hile kartları oynar ve kendi ciğeri dolmadan rakibini öksürtmeye çalışır. Roguelite yapıdadır: katlar arası yetenek ve kapı seçimi, kalıcı geliştirmeler için kül, zorluk seviyeleri ve on farklı son. Mürekkep konturlu, cel-shade çizgi roman tarzında, koyu bordo ve kor turuncusu renklerde bir tarayıcı oyunu.">
+<meta name="claude:search" content="Öksüren Tanrıça, 1920'ler Art Deco caz kulübünde geçen, anime görsel roman tarzında bir tarayıcı oyunu: oyuncu duman sukkubusu Nikotina'ya karşı sigara düellosu yapar. Gücü bir an gösterilip karıştırılan üç sigaradan birini seçer, hile kartları oynar ve kendi ciğeri dolmadan rakibini öksürtmeye çalışır. Roguelite yapıdadır: katlar arası yetenek ve kapı seçimi, kalıcı geliştirmeler için kül, zorluk seviyeleri ve on farklı son. Siyah, altın ve bordo renkler, altın ışınlı kemerler ve harf harf yazılan diyalog kutusu.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Grenze+Gotisch:wght@600;800&family=Grenze:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Limelight&family=Josefin+Sans:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-/* VOICE occasion: a smoky hell-lounge duel with a succubus, noir comic, flirty and a little silly
-   IDEA a cel-shaded pulp comic of a bar in Hell: ink outlines, flat colour with one hard shadow tone, halftone print dots, speech balloons
-   PICTURE Nikotina, the smoke succubus, inked and cel-shaded beside her table; three identical cigarettes lie in her case
-   COLOUR oxblood-black ground, ash silver, ember orange accent, cigarette-paper white
-   TYPE Grenze Gotisch for names and titles + Grenze for text
-   LAYOUT laptop: succubus column left, table, gauges and hand right; phone: title, succubus with speech, table, gauges, hand */
-:root{color-scheme:dark;--bg:#160709;--ink:#f1e8e2;--dim:#b7a8a0;--kor:#ff6b2c;--kor2:#ffb45c;--cizgi:#4a2a31;--mk:#0b0406}
+/* VOICE occasion: a 1920s jazz-club card duel with a succubus, glamorous, flirty and a little sinister
+   IDEA an Art Deco visual novel: the club stage is the picture, a gold-framed dialogue box speaks for her, the table sits in front like a gambling layout
+   PICTURE Nikotina as an anime sprite before a gold sunburst arch between velvet curtains; three cigarettes stand in a gold case on the table
+   COLOUR lacquer black, gold leaf, ivory cards, burgundy velvet, ember for danger
+   TYPE Limelight for titles, names and numbers + Josefin Sans for text
+   LAYOUT one screen: phone stacks HUD, stage with dialogue, table, card rail; landscape puts the stage left and table plus cards right */
+:root{color-scheme:dark;--bg:#0c0a0b;--lake:#151013;--ink:#f3e9d6;--dim:#bfae93;--altin:#e3bb5c;--altin2:#a87b2c;--fil:#f4ead6;--bordo:#5a1224;--kor:#ff6b2c;--kor2:#ffb45c}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;height:100%;background:var(--bg);color:var(--ink)}
-body{font:17px/1.45 Grenze,Georgia,serif;overflow-x:clip;background:radial-gradient(circle,#ff6b2c1f 1.3px,transparent 1.8px) 0 0/11px 11px fixed,radial-gradient(110% 70% at 25% 0%,#3d1419 0%,#160709 62%) fixed,var(--bg)}
-h1,h2,h3{font-family:"Grenze Gotisch",Georgia,serif;font-weight:800;line-height:1.05;letter-spacing:-.01em;margin:0}
+body{font:16px/1.4 "Josefin Sans",system-ui,sans-serif;overflow-x:clip;background:repeating-linear-gradient(135deg,transparent 0 22px,#e3bb5c0a 22px 23px),repeating-linear-gradient(45deg,transparent 0 22px,#e3bb5c0a 22px 23px),radial-gradient(90% 60% at 50% 0%,#2a1219,#0c0a0b 70%) fixed,var(--bg)}
+h1,h2,h3,.deco{font-family:Limelight,Georgia,serif;font-weight:400;line-height:1.05;margin:0}
 button{font:inherit;color:inherit}
-:focus-visible{outline:2px solid var(--kor2);outline-offset:3px}
-.btn{min-height:44px;padding:8px 16px;border-radius:10px;border:2px solid var(--mk);background:#33161e;cursor:pointer;box-shadow:3px 3px 0 var(--mk);transition:transform .1s,box-shadow .1s}
-.btn:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--mk)}
-.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--mk)}
+:focus-visible{outline:2px solid var(--altin);outline-offset:3px}
+.btn{min-height:44px;padding:8px 18px;border-radius:4px;border:1px solid var(--altin);background:#140f11;color:var(--ink);cursor:pointer;box-shadow:inset 0 0 0 3px #140f11,inset 0 0 0 4px #a87b2c88;font-weight:600;transition:background .15s,color .15s}
+.btn:hover{background:#2a1f12}
 .btn:disabled{opacity:.45;cursor:default}
-.btn.ana{background:var(--kor);color:#1b0905;font-weight:600}
-.btn.kucuk{min-height:36px;padding:4px 12px;font-size:15px}
+.btn.ana{background:linear-gradient(#f3d685,#c99a3e);color:#1a1206;box-shadow:inset 0 0 0 3px #f3d68500,0 0 18px #e3bb5c40}
+.btn.kucuk{min-height:38px;padding:4px 14px;font-size:15px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <canvas id="duman" aria-hidden="true"></canvas>
 <div id="flas" aria-hidden="true"></div>
+<div id="ucan" aria-hidden="true"></div>
 
 <style>
 #duman{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
 #flas{position:fixed;inset:0;pointer-events:none;z-index:6;opacity:0;background:radial-gradient(ellipse at center,transparent 35%,#b3001d99 100%)}
 #flas.on{animation:flas .7s ease-out}
+#ucan{position:fixed;inset:0;pointer-events:none;z-index:16;overflow:hidden}
+.ucanS{position:absolute;transform:translate(-50%,0);font-family:Limelight,Georgia,serif;font-size:clamp(28px,6vw,40px);line-height:1;color:#ffe08a;-webkit-text-stroke:1.5px #1a0d08;text-shadow:0 0 14px #ff8a3d,0 2px 0 #1a0d08;white-space:nowrap;animation:ucS 1.2s ease-out forwards}
+.ucanS.sen{color:#ffb07a}
+.ucanS.iyi{color:#c9f2d6;text-shadow:0 0 14px #5fd39a,0 2px 0 #1a0d08}
+.ucanS.kart{font-size:clamp(18px,4vw,24px);color:var(--fil);text-shadow:0 0 12px #e3bb5c}
+.bant{position:absolute;left:50%;top:38%;transform:translate(-50%,-50%);padding:10px 34px;font-family:Limelight,Georgia,serif;font-size:clamp(34px,8vw,64px);color:#ffe08a;white-space:nowrap;background:linear-gradient(90deg,transparent,#0c0a0bdd 18%,#0c0a0bdd 82%,transparent);border-top:2px solid var(--altin);border-bottom:2px solid var(--altin);text-shadow:0 0 18px #ff8a3d;animation:bantA 1.7s ease-out forwards}
+.bant.kan{color:#ff8a8a;text-shadow:0 0 18px #b3001d}
+.bant.kat{font-size:clamp(26px,6vw,44px)}
+body.tehlike::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:6;box-shadow:inset 0 0 90px 24px #b3001d88;animation:tehlike 1.1s ease-in-out infinite alternate}
 .oyun.sars{animation:sarsB .35s}
 @keyframes flas{15%{opacity:1}100%{opacity:0}}
 @keyframes sarsB{20%{transform:translate(-6px,2px)}40%{transform:translate(5px,-3px)}60%{transform:translate(-3px,1px)}80%{transform:translate(2px,0)}}
-.oyun{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:12px 16px 28px;display:grid;gap:14px;grid-template-columns:minmax(0,1fr);grid-template-areas:"ust" "sahne" "masa"}
-.ust{grid-area:ust;display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px}
-.ust h1{font-size:clamp(28px,5vw,40px);color:var(--kor2);margin-right:auto;text-shadow:3px 3px 0 var(--mk)}
-.durum{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
-.cip{padding:4px 12px;border-radius:999px;border:2px solid var(--mk);background:#2a1017;font-size:15px;white-space:nowrap;box-shadow:2px 2px 0 var(--mk)}
-.cip.kul{color:var(--kor2)}
+@keyframes ucS{0%{transform:translate(-50%,10px) scale(.6);opacity:0}15%{transform:translate(-50%,0) scale(1.15);opacity:1}100%{transform:translate(-50%,-80px) scale(1);opacity:0}}
+@keyframes bantA{0%{transform:translate(-50%,-50%) scale(.7);opacity:0}15%{transform:translate(-50%,-50%) scale(1.05);opacity:1}75%{opacity:1}100%{transform:translate(-50%,-50%) scale(1);opacity:0}}
+@keyframes tehlike{from{opacity:.55}to{opacity:1}}
+.oyun{position:relative;z-index:1;height:100svh;max-width:1240px;margin:0 auto;display:grid;gap:8px;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto auto;grid-template-areas:"hud" "sahne" "masa" "el";padding:max(8px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left))}
+@media(min-width:960px) and (min-aspect-ratio:5/4){.oyun{grid-template-columns:minmax(0,1.1fr) minmax(400px,1fr);grid-template-rows:auto minmax(0,1fr) auto;grid-template-areas:"hud hud" "sahne masa" "sahne el";gap:12px 18px;padding:14px 22px 16px}}
+@media(max-height:600px) and (max-width:959px){.oyun{height:auto;min-height:100svh;grid-template-rows:auto 300px auto auto}}
+.hud{grid-area:hud;display:flex;align-items:center;gap:10px}
+.plaka{font-family:Limelight,Georgia,serif;font-size:clamp(15px,3.6vw,19px);color:var(--altin);padding:6px 14px;border:1px solid var(--altin2);border-radius:3px;background:#120d10;box-shadow:inset 0 0 0 3px #120d10,inset 0 0 0 4px #a87b2c66;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-right:auto}
 .ruhlar{display:flex;gap:5px}
-.ruhlar i{width:15px;height:19px;border-radius:8px 8px 3px 3px;border:2px solid var(--mk);background:#3a3046}
-.ruhlar i.var{background:#f3eef8;box-shadow:0 0 10px #fff8}
-.dugmeler{display:flex;gap:8px}
+.ruhlar i{width:14px;height:18px;border-radius:7px 7px 3px 3px;border:1.5px solid var(--altin2);background:#1a1216}
+.ruhlar i.var{background:var(--fil);border-color:#fff;box-shadow:0 0 10px #fff9}
+.kul{font-family:Limelight,Georgia,serif;color:var(--altin);font-size:16px;white-space:nowrap}
+.ikonBtn{width:44px;height:44px;display:grid;place-items:center;padding:0;border-radius:4px;border:1px solid var(--altin2);background:#140f11;cursor:pointer}
+.ikonBtn svg{width:22px;height:22px;stroke:var(--altin);stroke-width:2;fill:none;stroke-linecap:round}
 </style>
 <main class="oyun">
-<header class="ust">
-  <h1>Öksüren Tanrıça</h1>
-  <div class="durum"><span class="cip" id="katAd">Külhane</span><span class="ruhlar" id="ruhlar" aria-label="Toplanan ruhlar"></span><span class="cip kul" id="kulCip">0 kül</span></div>
-  <div class="dugmeler"><button class="btn kucuk" id="kuralBtn">Kurallar</button><button class="btn kucuk" id="sesBtn" aria-pressed="true">Ses açık</button></div>
+<header class="hud">
+  <div class="plaka" id="katAd">Külhane</div>
+  <div class="ruhlar" id="ruhlar" aria-label="Toplanan ruhlar"></div>
+  <span class="kul" id="kulCip">0 kül</span>
+  <button class="ikonBtn" id="menuBtn" aria-label="Menü"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
 </header>
 
 <style>
-.sahne{grid-area:sahne;display:grid;grid-template-columns:minmax(0,4fr) minmax(0,5fr);gap:12px;align-items:end}
-.iblis{aspect-ratio:232/300;border-radius:18px;overflow:hidden;background:#24090f;border:3px solid var(--mk);box-shadow:6px 6px 0 #000}
+.sahne{grid-area:sahne;position:relative;overflow:hidden;border-radius:6px;border:1px solid var(--altin2);box-shadow:inset 0 0 0 4px #0c0a0b,inset 0 0 0 5px #a87b2c66;background:#140b10;min-height:180px}
+.kulup{position:absolute;inset:0;width:100%;height:100%;display:block}
+.iblis{position:absolute;inset:6px 6px 0}
 .iblis svg{width:100%;height:100%;display:block}
-.konusma{position:relative;background:#fff7f2;color:#1d0d11;border-radius:18px;padding:12px 16px;border:3px solid var(--mk);box-shadow:5px 5px 0 #000;align-self:center}
-.konusma::before{content:"";position:absolute;width:16px;height:16px;background:#fff7f2;border-left:3px solid var(--mk);border-bottom:3px solid var(--mk);left:-11px;top:26px;transform:rotate(45deg)}
-.konusma .isim{font-family:"Grenze Gotisch",Georgia,serif;font-weight:800;color:#a3261a;font-size:20px;line-height:1}
-.konusma p{margin:4px 0 0;font-size:17px;line-height:1.3;min-height:2.6em}
-@media(min-width:900px){
- .oyun{grid-template-columns:minmax(0,5fr) minmax(0,7fr);grid-template-areas:"ust ust" "sahne masa";align-items:start}
- .sahne{grid-template-columns:minmax(0,1fr);position:sticky;top:12px}
- .iblis{aspect-ratio:auto;height:clamp(380px,66vh,620px)}
- .konusma::before{left:36px;top:-11px;border-bottom:0;border-top:3px solid var(--mk)}
-}
+.olcer{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:8px}
+.olcer .ad{font-family:Limelight,Georgia,serif;font-size:15px;color:var(--altin);white-space:nowrap}
+.olcer .sayi{font-family:Limelight,Georgia,serif;font-size:18px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.pipler{display:flex;gap:2px;padding:3px;border:1px solid var(--altin2);border-radius:3px;background:#0c0a0b}
+.pipler i{flex:1;height:12px;background:#2a2024}
+.pipler i.d{background:linear-gradient(#f6ecd9 0 55%,#c9b99a 55%)}
+.tehlike .pipler i.d{background:linear-gradient(#ffb55a 0 55%,#ff5a1f 55%)}
+.olcer.tehlike .sayi{color:var(--kor2)}
+.sahne .olcer{position:absolute;left:12px;right:12px;top:10px;padding:5px 10px;border-radius:4px;background:#0c0a0bcc;border:1px solid #a87b2c66;backdrop-filter:blur(2px)}
+.diyalog{position:absolute;left:10px;right:10px;bottom:10px;min-height:78px;padding:20px 16px 12px;background:#0d0a0ce8;border:1px solid var(--altin);border-radius:4px;box-shadow:inset 0 0 0 3px #0d0a0c,inset 0 0 0 4px #a87b2c88,0 8px 30px #000a;cursor:pointer}
+.diyalog .isim{position:absolute;top:-15px;left:16px;padding:3px 16px;font-family:Limelight,Georgia,serif;font-size:17px;color:#1a1206;background:linear-gradient(#f3d685,#c99a3e);border-radius:2px;clip-path:polygon(8px 0,calc(100% - 8px) 0,100% 50%,calc(100% - 8px) 100%,8px 100%,0 50%)}
+.diyalog p{margin:0;font-size:clamp(15px,3.8vw,17px);line-height:1.35;min-height:2.7em}
+.diyalog .devam{position:absolute;right:12px;bottom:8px;width:0;height:0;border:6px solid transparent;border-top:8px solid var(--altin);opacity:0}
+.diyalog.bitti .devam{opacity:1;animation:devam 1s ease-in-out infinite}
+@keyframes devam{50%{transform:translateY(3px)}}
 #nik .v{display:none}
 #nik[data-mood=idle] :is(.yariL,.yariR,.kas,.a-sirit),
 #nik[data-mood=smug] :is(.kirp,.gozR,.kas,.a-gul),
@@ -84,7 +104,7 @@ button{font:inherit;color:inherit}
 #nik .tel:nth-of-type(2){animation-delay:1.05s}
 #nik .tel:nth-of-type(3){animation-delay:2.1s}
 #nik .ucKor{animation:kor 1.6s ease-in-out infinite alternate}
-#nik :is(.figur,.sarsil,.zipla,.kanatL,.kanatR,.bas,.govdeG,.kuyruk,.tutamL,.tutamR,.kupe,.bulutL,.bulutR){transform-box:view-box}
+#nik :is(.figur,.sarsil,.zipla,.kanatL,.kanatR,.bas,.govdeG,.kuyruk,.tutamL,.tutamR,.kupe){transform-box:view-box}
 #nik .figur{animation:suzul 4.2s ease-in-out infinite alternate}
 #nik .kanatL{transform-origin:136px 300px;animation:kanatL 2.4s ease-in-out infinite alternate}
 #nik .kanatR{transform-origin:264px 300px;animation:kanatR 2.4s ease-in-out infinite alternate}
@@ -97,17 +117,12 @@ button{font:inherit;color:inherit}
 #nik .kuyruk{transform-origin:270px 548px;animation:kuyruk 3s ease-in-out infinite alternate}
 #nik .tutamL{transform-origin:90px 310px;animation:tutamL 3.6s ease-in-out infinite alternate}
 #nik .tutamR{transform-origin:310px 310px;animation:tutamR 3.6s ease-in-out infinite alternate}
-#nik .kupe{transform-origin:252px 178px;animation:kupe 1.7s ease-in-out infinite alternate}
-#nik .bulutL{animation:bulutL 7s ease-in-out infinite alternate}
-#nik .bulutR{animation:bulutR 7s ease-in-out infinite alternate}
+#nik .kupe{transform-origin:254px 184px;animation:kupe 1.7s ease-in-out infinite alternate}
 #nik :is(.gozL,.gozR,.yariL,.yariR){transform-box:fill-box;transform-origin:50% 55%;animation:kirpis 5s infinite}
 #nik[data-mood=smug] .gozR{animation:none}
 #nik.konus :is(.a-sirit,.a-gul,.a-dalga){transform-box:fill-box;transform-origin:50% 40%;animation:agiz .14s ease-in-out infinite alternate}
 #nik .zipla.pop{transform-origin:200px 560px;animation:pop .38s ease-out}
 #nik[data-mood=cough] .sarsil{animation:sars .16s 8}
-#nik .kiv{transform-box:fill-box;transform-origin:center;animation:kiv 2.4s ease-in-out infinite}
-#nik .kiv:nth-child(2n){animation-delay:-.8s}
-#nik .kiv:nth-child(3n){animation-delay:-1.6s}
 #nik .puf circle{transform-box:fill-box;transform-origin:center;animation:pufA .8s ease-out infinite}
 #nik .ter{animation:terA 1.4s ease-in infinite}
 @keyframes tel{0%{transform:translate(0,0) scale(.6);opacity:.75}100%{transform:translate(-16px,-80px) scale(2.2);opacity:0}}
@@ -126,33 +141,79 @@ button{font:inherit;color:inherit}
 @keyframes tutamL{from{transform:rotate(-2deg)}to{transform:rotate(2deg)}}
 @keyframes tutamR{from{transform:rotate(2deg)}to{transform:rotate(-2deg)}}
 @keyframes kupe{from{transform:rotate(-12deg)}to{transform:rotate(12deg)}}
-@keyframes bulutL{from{transform:translateX(0)}to{transform:translateX(-6px)}}
-@keyframes bulutR{from{transform:translateX(0)}to{transform:translateX(6px)}}
 @keyframes kirpis{0%,93%,100%{transform:scaleY(1)}95.5%{transform:scaleY(.08)}}
 @keyframes agiz{from{transform:scaleY(1)}to{transform:scaleY(.55)}}
 @keyframes pop{0%{transform:scale(1)}40%{transform:translateY(-5px) scale(1.02)}100%{transform:scale(1)}}
-@keyframes kiv{0%,100%{transform:scale(.55);opacity:.45}50%{transform:scale(1.15);opacity:1}}
 @keyframes pufA{from{transform:scale(.5);opacity:1}to{transform:translate(8px,-8px) scale(1.25);opacity:.25}}
 @keyframes terA{0%{transform:translateY(-3px);opacity:0}30%{opacity:1}100%{transform:translateY(7px);opacity:0}}
-@media(max-width:420px){.sahne{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr)}}
 </style>
 <section class="sahne" aria-label="Nikotina">
+  <svg class="kulup" viewBox="0 0 800 600" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <defs>
+        <linearGradient id="kDuvar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d1016"/><stop offset="1" stop-color="#0a0608"/></linearGradient>
+        <radialGradient id="kSpot" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffd38a" stop-opacity=".32"/><stop offset=".55" stop-color="#ff6b2c" stop-opacity=".1"/><stop offset="1" stop-color="#ff6b2c" stop-opacity="0"/></radialGradient>
+        <pattern id="kKat" width="36" height="600" patternUnits="userSpaceOnUse"><rect width="36" height="600" fill="#4c1020"/><rect x="21" width="13" height="600" fill="#2a0711"/><rect x="5" width="6" height="600" fill="#73203a"/></pattern>
+        <linearGradient id="kAltin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbe7a0"/><stop offset=".5" stop-color="#d4a640"/><stop offset="1" stop-color="#8a6320"/></linearGradient>
+        <radialGradient id="kLamba" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffd38a" stop-opacity=".7"/><stop offset="1" stop-color="#ffd38a" stop-opacity="0"/></radialGradient>
+        <clipPath id="kKemer"><path d="M262 600V266H286V226H312V192Q400 120 488 192V226H514V266H538V600Z"/></clipPath>
+      </defs>
+      <rect width="800" height="600" fill="url(#kDuvar)"/>
+      <g stroke="#c9962f" stroke-opacity=".1" stroke-width="2">
+        <path d="M40 0V600M80 0V600M120 0V600M680 0V600M720 0V600M760 0V600"/>
+      </g>
+      <path d="M232 600V250H260V210H290V174Q400 92 510 174V210H540V250H568V600Z" fill="#140b10" stroke="#c9962f" stroke-width="4"/>
+      <g clip-path="url(#kKemer)">
+        <rect x="200" y="100" width="400" height="500" fill="#1d0d14"/>
+        <g stroke="#e6c062" stroke-opacity=".28" stroke-width="2.5">
+          <path d="M400 600L130 330M400 600L170 260M400 600L215 205M400 600L265 165M400 600L320 135M400 600L400 120M400 600L480 135M400 600L535 165M400 600L585 205M400 600L630 260M400 600L670 330"/>
+        </g>
+        <g fill="none" stroke="#e6c062" stroke-opacity=".22" stroke-width="2"><circle cx="400" cy="600" r="150"/><circle cx="400" cy="600" r="230"/><circle cx="400" cy="600" r="310"/></g>
+        <circle cx="400" cy="360" r="230" fill="url(#kSpot)"/>
+      </g>
+      <path d="M262 600V266H286V226H312V192Q400 120 488 192V226H514V266H538V600" fill="none" stroke="#f0cf78" stroke-width="2"/>
+      <path d="M380 118L400 98L420 118L400 138Z" fill="url(#kAltin)" stroke="#120a0e" stroke-width="2"/>
+      <g>
+        <rect x="182" y="150" width="30" height="450" fill="#1a1216" stroke="#c9962f" stroke-width="2"/>
+        <path d="M190 172V590M197 172V590M204 172V590" stroke="#c9962f" stroke-opacity=".45" stroke-width="1.5"/>
+        <path d="M174 150H220V138H212V128H182V138H174Z" fill="url(#kAltin)" stroke="#120a0e" stroke-width="1.5"/>
+        <rect x="588" y="150" width="30" height="450" fill="#1a1216" stroke="#c9962f" stroke-width="2"/>
+        <path d="M596 172V590M603 172V590M610 172V590" stroke="#c9962f" stroke-opacity=".45" stroke-width="1.5"/>
+        <path d="M580 150H626V138H618V128H588V138H580Z" fill="url(#kAltin)" stroke="#120a0e" stroke-width="1.5"/>
+      </g>
+      <g>
+        <circle cx="197" cy="270" r="60" fill="url(#kLamba)"/><circle cx="603" cy="270" r="60" fill="url(#kLamba)"/>
+        <path d="M177 282L197 250L217 282Z" fill="#ffe3a6" stroke="#8a6320" stroke-width="2"/><path d="M183 282H211V290H183Z" fill="url(#kAltin)"/>
+        <path d="M583 282L603 250L623 282Z" fill="#ffe3a6" stroke="#8a6320" stroke-width="2"/><path d="M589 282H617V290H589Z" fill="url(#kAltin)"/>
+        <path d="M197 250V262M190 268L204 268M603 250V262M596 268L610 268" stroke="#c9962f" stroke-width="1.5"/>
+      </g>
+      <path d="M0 0H172C160 120 150 260 166 420C150 470 120 530 96 600H0Z" fill="url(#kKat)"/>
+      <path d="M800 0H628C640 120 650 260 634 420C650 470 680 530 704 600H800Z" fill="url(#kKat)"/>
+      <path d="M172 0C160 120 150 260 166 420C150 470 120 530 96 600M628 0C640 120 650 260 634 420C650 470 680 530 704 600" fill="none" stroke="#c9962f" stroke-width="2.5"/>
+      <g fill="url(#kAltin)" stroke="#120a0e" stroke-width="1.5"><ellipse cx="160" cy="420" rx="16" ry="9"/><ellipse cx="640" cy="420" rx="16" ry="9"/><path d="M154 428L160 456L166 428Z"/><path d="M634 428L640 456L646 428Z"/></g>
+      <path d="M0 0H800V40C775 62 745 62 720 40C695 62 665 62 640 40C615 62 585 62 560 40C535 62 505 62 480 40C455 62 425 62 400 40C375 62 345 62 320 40C295 62 265 62 240 40C215 62 185 62 160 40C135 62 105 62 80 40C55 62 25 62 0 40Z" fill="#3a0c18" stroke="#c9962f" stroke-width="2.5"/>
+      <path d="M0 30H800" stroke="#c9962f" stroke-opacity=".5" stroke-width="1.5"/>
+    </svg>
   <div class="iblis">
   <svg id="nik" viewBox="0 24 400 536" preserveAspectRatio="xMidYMax meet" data-mood="idle" role="img" aria-label="Nikotina, canlandırılmış cel-shade çizim: gümüş saçlı, boynuzlu, yarasa kanatlı, kor gözlü duman sukkubusu; omzu açık siyah kadife elbise ve uzun eldivenlerle havada süzülüyor, elinde uzun bir sigara ağızlığı">
     <defs>
-      <pattern id="ht" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="4.5" cy="4.5" r="1.8" fill="#ff6b2c"/></pattern>
-      <radialGradient id="htG" cx=".5" cy=".36" r=".62"><stop offset="0" stop-color="#fff" stop-opacity=".6"/><stop offset=".7" stop-color="#fff" stop-opacity=".12"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
-      <mask id="htM"><rect x="0" y="0" width="400" height="560" fill="url(#htG)"/></mask>
-      <path id="fYuz" d="M154 150C154 112 176 94 200 94C224 94 246 112 246 150C246 178 238 204 224 220C214 231 206 236 200 236C194 236 186 231 176 220C162 204 154 178 154 150Z"/>
+      <linearGradient id="gIris" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a0c06"/><stop offset=".45" stop-color="#e2461a"/><stop offset="1" stop-color="#ffcf7a"/></linearGradient>
+      <linearGradient id="gYuz" gradientUnits="userSpaceOnUse" x1="200" y1="100" x2="200" y2="240"><stop offset="0" stop-color="#efd3cc"/><stop offset=".35" stop-color="#fae9e3"/><stop offset="1" stop-color="#f6e0d9"/></linearGradient>
+      <linearGradient id="gSacOn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7f4fb"/><stop offset="1" stop-color="#c3b9d8"/></linearGradient>
+      <linearGradient id="gSacArka" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b2a8c8"/><stop offset="1" stop-color="#5f5679"/></linearGradient>
+      <linearGradient id="gElb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a161d"/><stop offset="1" stop-color="#0d090b"/></linearGradient>
+      <linearGradient id="gAltin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbe9a4"/><stop offset=".5" stop-color="#d4a640"/><stop offset="1" stop-color="#8a6320"/></linearGradient>
+      <linearGradient id="gDudak" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d8204a"/><stop offset="1" stop-color="#8e0c28"/></linearGradient>
+      <radialGradient id="gYanak" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ff8aa0" stop-opacity=".55"/><stop offset="1" stop-color="#ff8aa0" stop-opacity="0"/></radialGradient>
+      <path id="fYuz" d="M152 148C152 108 175 90 200 90C225 90 248 108 248 148C248 178 244 198 234 213C224 229 211 241 200 247C189 241 176 229 166 213C156 198 152 178 152 148Z"/>
       <path id="fGog" d="M180 266C162 280 130 284 110 294C96 302 90 318 92 342H308C310 318 304 302 290 294C270 284 238 280 220 266Z"/>
-      <path id="fBoy" d="M184 220C186 242 184 258 178 272C192 280 208 280 222 272C216 258 214 242 216 220Z"/>
+      <path id="fBoy" d="M186 226C188 246 186 260 181 272C194 279 206 279 219 272C214 260 212 246 214 226Z"/>
       <path id="fElb" d="M94 338C108 318 150 316 176 336C186 344 194 346 200 340C206 346 214 344 224 336C250 316 292 318 306 338C310 384 282 424 252 452C270 482 284 520 288 560H112C116 520 130 482 148 452C118 424 90 384 94 338Z"/>
       <path id="fSac" d="M200 50C116 50 78 112 76 196C74 280 50 370 58 470C62 510 74 540 84 560H316C326 540 338 510 342 470C350 370 326 280 324 196C322 112 284 50 200 50Z"/>
-      <path id="fKak" d="M148 172C140 118 168 80 206 78C248 78 266 116 256 170C250 148 240 130 226 118C220 138 206 146 186 150C196 140 200 126 198 114C182 132 162 146 148 172Z"/>
-      <path id="fGozL" d="M162 168C166 158 186 155 195 163C192 172 180 177 170 175C166 174 163 171 162 168Z"/>
-      <path id="fGozR" d="M238 168C234 158 214 155 205 163C208 172 220 177 230 175C234 174 237 171 238 168Z"/>
-      <path id="fYarL" d="M162 168C170 161 188 159 196 164C192 172 180 177 170 175C166 174 163 171 162 168Z"/>
-      <path id="fYarR" d="M238 168C230 161 212 159 204 164C208 172 220 177 230 175C234 174 237 171 238 168Z"/>
+      <path id="fKak" d="M148 178C142 124 168 86 204 84C242 84 266 118 254 174Q251 156 246 142Q245 156 240 166Q236 146 229 134Q225 150 216 160Q214 142 208 128Q205 146 199 162Q196 142 190 128Q186 146 178 158Q176 140 170 134Q166 152 160 170Q158 154 154 146Q151 162 148 178Z"/>
+      <path id="fGozL" d="M157 176C163 165 182 162 192 170C191 178 186 184 178 186C169 187 161 184 157 176Z"/>
+      <path id="fGozR" d="M243 176C237 165 218 162 208 170C209 178 214 184 222 186C231 187 239 184 243 176Z"/>
+      <path id="fYarL" d="M157 177C165 171 182 169 192 173C191 179 186 184 178 186C169 187 161 184 157 177Z"/>
+      <path id="fYarR" d="M243 177C235 171 218 169 208 173C209 179 214 184 222 186C231 187 239 184 243 177Z"/>
       <clipPath id="cGozL"><use href="#fGozL"/></clipPath><clipPath id="cGozR"><use href="#fGozR"/></clipPath>
       <clipPath id="cYarL"><use href="#fYarL"/></clipPath><clipPath id="cYarR"><use href="#fYarR"/></clipPath>
       <clipPath id="cYuz"><use href="#fYuz"/></clipPath>
@@ -162,60 +223,56 @@ button{font:inherit;color:inherit}
       <clipPath id="cSac"><use href="#fSac"/></clipPath>
       <clipPath id="cKak"><use href="#fKak"/></clipPath>
     </defs>
-    <rect x="0" y="0" width="400" height="560" fill="#24090f"/>
-    <circle cx="200" cy="200" r="168" fill="#4a1322"/>
-    <rect x="0" y="0" width="400" height="560" fill="url(#ht)" mask="url(#htM)" opacity=".6"/>
-    <g fill="#ffb45c" stroke="#1a0b10" stroke-width="1.2"><path class="kiv" d="M58 80L60.0 86.0L66 88L60.0 90.0L58 96L56.0 90.0L50 88L56.0 86.0Z"/><path class="kiv" d="M346 87L347.75 92.25L353 94L347.75 95.75L346 101L344.25 95.75L339 94L344.25 92.25Z"/><path class="kiv" d="M30 294L31.5 298.5L36 300L31.5 301.5L30 306L28.5 301.5L24 300L28.5 298.5Z"/><path class="kiv" d="M374 319L375.75 324.25L381 326L375.75 327.75L374 333L372.25 327.75L367 326L372.25 324.25Z"/><path class="kiv" d="M118 53L119.25 56.75L123 58L119.25 59.25L118 63L116.75 59.25L113 58L116.75 56.75Z"/><path class="kiv" d="M286 50L287.5 54.5L292 56L287.5 57.5L286 62L284.5 57.5L280 56L284.5 54.5Z"/><path class="kiv" d="M22 185L23.25 188.75L27 190L23.25 191.25L22 195L20.75 191.25L17 190L20.75 188.75Z"/><path class="kiv" d="M380 185L381.25 188.75L385 190L381.25 191.25L380 195L378.75 191.25L375 190L378.75 188.75Z"/></g>
     <g class="figur"><g class="sarsil"><g class="zipla" stroke-linejoin="round" stroke-linecap="round">
     <g class="kanatL">
       <path d="M136 300C112 240 66 160 8 112C30 160 34 196 22 226C50 214 70 232 62 262C88 250 106 266 104 294C116 290 128 294 136 300Z" fill="#8f2c52"/>
       <path d="M136 300L22 226C50 214 70 232 62 262C88 250 106 266 104 294C116 290 128 294 136 300Z" fill="#521634"/>
-      <path d="M136 300C112 240 66 160 8 112C30 160 34 196 22 226C50 214 70 232 62 262C88 250 106 266 104 294C116 290 128 294 136 300Z" fill="none" stroke="#1a0b10" stroke-width="3"/>
-      <path d="M136 300L22 226M136 300L62 262" stroke="#1a0b10" stroke-width="2" fill="none"/>
+      <path d="M136 300C112 240 66 160 8 112C30 160 34 196 22 226C50 214 70 232 62 262C88 250 106 266 104 294C116 290 128 294 136 300Z" fill="none" stroke="#2a1420" stroke-width="2.4"/>
+      <path d="M136 300L22 226M136 300L62 262" stroke="#2a1420" stroke-width="2" fill="none"/>
       <path d="M120 260C100 220 70 178 40 150" stroke="#c44a78" stroke-width="2" fill="none"/>
-      <path d="M136 300C112 240 66 160 8 112" stroke="#1a0b10" stroke-width="5" fill="none"/>
-      <path d="M10 114L3 99L18 108Z" fill="#d8cfc2" stroke="#1a0b10" stroke-width="1.5"/>
+      <path d="M136 300C112 240 66 160 8 112" stroke="#2a1420" stroke-width="5" fill="none"/>
+      <path d="M10 114L3 99L18 108Z" fill="#d8cfc2" stroke="#2a1420" stroke-width="1.5"/>
     </g>
     <g class="kanatR">
       <path d="M264 300C288 240 334 160 392 112C370 160 366 196 378 226C350 214 330 232 338 262C312 250 294 266 296 294C284 290 272 294 264 300Z" fill="#8f2c52"/>
       <path d="M264 300L378 226C350 214 330 232 338 262C312 250 294 266 296 294C284 290 272 294 264 300Z" fill="#521634"/>
-      <path d="M264 300C288 240 334 160 392 112C370 160 366 196 378 226C350 214 330 232 338 262C312 250 294 266 296 294C284 290 272 294 264 300Z" fill="none" stroke="#1a0b10" stroke-width="3"/>
-      <path d="M264 300L378 226M264 300L338 262" stroke="#1a0b10" stroke-width="2" fill="none"/>
+      <path d="M264 300C288 240 334 160 392 112C370 160 366 196 378 226C350 214 330 232 338 262C312 250 294 266 296 294C284 290 272 294 264 300Z" fill="none" stroke="#2a1420" stroke-width="2.4"/>
+      <path d="M264 300L378 226M264 300L338 262" stroke="#2a1420" stroke-width="2" fill="none"/>
       <path d="M280 260C300 220 330 178 360 150" stroke="#c44a78" stroke-width="2" fill="none"/>
-      <path d="M264 300C288 240 334 160 392 112" stroke="#1a0b10" stroke-width="5" fill="none"/>
-      <path d="M390 114L397 99L382 108Z" fill="#d8cfc2" stroke="#1a0b10" stroke-width="1.5"/>
+      <path d="M264 300C288 240 334 160 392 112" stroke="#2a1420" stroke-width="5" fill="none"/>
+      <path d="M390 114L397 99L382 108Z" fill="#d8cfc2" stroke="#2a1420" stroke-width="1.5"/>
     </g>
     <g class="bas basArka">
-      <use href="#fSac" fill="#9e94b5"/>
+      <use href="#fSac" fill="url(#gSacArka)"/>
       <g clip-path="url(#cSac)">
         <path d="M112 140C104 172 100 204 98 236C106 204 114 172 124 146Z" fill="#c4bbd6"/>
         <path d="M100 300C96 360 88 420 74 480C94 440 108 400 116 340Z" fill="#867c9e"/>
         <g fill="#6f6589"><path d="M290 110C318 190 322 300 344 470V560H292C306 460 304 300 278 130Z"/><path d="M150 214C150 250 160 284 176 300H224C240 284 250 250 250 214C240 230 220 240 200 240C180 240 160 230 150 214Z"/></g>
         <path d="M300 300C304 360 312 420 326 480C306 440 292 400 284 340Z" fill="#5d5476"/>
       </g>
-      <path d="M108 120C92 200 92 300 78 420M128 100C112 180 112 300 104 400M292 120C308 200 308 300 322 420M272 100C288 180 288 300 296 400" stroke="#1a0b10" stroke-width="1.5" fill="none" opacity=".55"/>
+      <path d="M108 120C92 200 92 300 78 420M128 100C112 180 112 300 104 400M292 120C308 200 308 300 322 420M272 100C288 180 288 300 296 400" stroke="#2a1420" stroke-width="1.5" fill="none" opacity=".55"/>
       <path d="M318 210C322 270 330 330 334 390" stroke="#ff8a3d" stroke-width="2.5" fill="none"/>
-      <use href="#fSac" fill="none" stroke="#1a0b10" stroke-width="3"/>
-      <g class="tutamL" stroke="#1a0b10" stroke-width="2.5" fill="#9e94b5"><path d="M84 300C70 350 60 400 40 452C66 420 80 390 94 350Z"/><path d="M76 420C68 460 58 500 42 540C70 512 84 482 90 440Z"/></g>
-      <g class="tutamR" stroke="#1a0b10" stroke-width="2.5" fill="#6f6589"><path d="M316 300C330 350 340 400 360 452C334 420 320 390 306 350Z"/><path d="M324 420C332 460 342 500 358 540C330 512 316 482 310 440Z"/></g>
+      <use href="#fSac" fill="none" stroke="#3d2d55" stroke-width="2.2"/>
+      <g class="tutamL" stroke="#3d2d55" stroke-width="2" fill="url(#gSacArka)"><path d="M84 300C70 350 60 400 40 452C66 420 80 390 94 350Z"/><path d="M76 420C68 460 58 500 42 540C70 512 84 482 90 440Z"/></g>
+      <g class="tutamR" stroke="#3d2d55" stroke-width="2" fill="#5f5679"><path d="M316 300C330 350 340 400 360 452C334 420 320 390 306 350Z"/><path d="M324 420C332 460 342 500 358 540C330 512 316 482 310 440Z"/></g>
       <path d="M160 108C140 72 112 48 74 42C96 34 124 38 146 54C164 68 174 88 180 102Z" fill="#3b2a33"/>
       <path d="M240 108C260 72 288 48 326 42C304 34 276 38 254 54C236 68 226 88 220 102Z" fill="#3b2a33"/>
       <path d="M150 60C136 50 116 44 96 41M250 60C264 50 284 44 304 41" stroke="#7a6070" stroke-width="3" fill="none"/>
       <path d="M163 96C148 72 124 56 94 48M237 96C252 72 276 56 306 48" stroke="#ff6b2c" stroke-width="1.6" fill="none"/>
-      <path d="M160 108C140 72 112 48 74 42C96 34 124 38 146 54C164 68 174 88 180 102ZM240 108C260 72 288 48 326 42C304 34 276 38 254 54C236 68 226 88 220 102Z" fill="none" stroke="#1a0b10" stroke-width="3"/>
-      <path d="M145 84C152 78 160 76 166 78M124 64C126 56 128 50 129 45M101 50C102 46 102 42 102 38M255 84C248 78 240 76 234 78M276 64C274 56 272 50 271 45M299 50C298 46 298 42 298 38" stroke="#1a0b10" stroke-width="1.8" fill="none"/>
+      <path d="M160 108C140 72 112 48 74 42C96 34 124 38 146 54C164 68 174 88 180 102ZM240 108C260 72 288 48 326 42C304 34 276 38 254 54C236 68 226 88 220 102Z" fill="none" stroke="#2a1420" stroke-width="2.4"/>
+      <path d="M145 84C152 78 160 76 166 78M124 64C126 56 128 50 129 45M101 50C102 46 102 42 102 38M255 84C248 78 240 76 234 78M276 64C274 56 272 50 271 45M299 50C298 46 298 42 298 38" stroke="#2a1420" stroke-width="1.8" fill="none"/>
     </g>
     <g class="kuyruk">
-      <path d="M262 548C320 552 356 520 356 486C356 468 344 460 330 458" stroke="#1a0b10" stroke-width="9" fill="none"/>
+      <path d="M262 548C320 552 356 520 356 486C356 468 344 460 330 458" stroke="#2a1420" stroke-width="9" fill="none"/>
       <path d="M262 548C320 552 356 520 356 486C356 468 344 460 330 458" stroke="#521634" stroke-width="4" fill="none"/>
       <path d="M330 458C317 448 309 438 317 430C323 424 330 428 330 434C330 428 337 424 343 430C351 438 343 448 330 458Z" fill="#c8264e"/>
       <path d="M330 434C330 428 337 424 343 430C351 438 343 448 330 458Z" fill="#7a1530"/>
-      <path d="M330 458C317 448 309 438 317 430C323 424 330 428 330 434C330 428 337 424 343 430C351 438 343 448 330 458Z" fill="none" stroke="#1a0b10" stroke-width="3"/>
+      <path d="M330 458C317 448 309 438 317 430C323 424 330 428 330 434C330 428 337 424 343 430C351 438 343 448 330 458Z" fill="none" stroke="#2a1420" stroke-width="2.4"/>
       <path d="M321 434C322 431 325 430 327 432" stroke="#ff8aa0" stroke-width="2" fill="none"/>
     </g>
     <g class="govdeG">
-      <use href="#fGog" fill="#f4e2db"/>
-      <g clip-path="url(#cGog)" fill="#d8a6a6">
+      <use href="#fGog" fill="#f7e6df"/>
+      <g clip-path="url(#cGog)" fill="#e2b2b0">
         <path d="M170 262C178 282 222 282 230 262V292C210 300 190 300 170 292Z"/>
         <path d="M270 292C284 304 284 326 280 342H320V280Z"/>
         <path d="M160 250C160 290 156 320 152 342H172C174 316 172 290 168 250Z"/>
@@ -223,301 +280,320 @@ button{font:inherit;color:inherit}
       </g>
       <path d="M140 300C160 304 180 302 194 310M206 310C220 302 240 304 260 300" stroke="#a8706f" stroke-width="2" fill="none"/>
       <path d="M292 298C302 306 306 318 306 332" stroke="#ff8a3d" stroke-width="2.5" fill="none"/>
-      <use href="#fGog" fill="none" stroke="#1a0b10" stroke-width="3"/>
-      <use href="#fBoy" fill="#f4e2db"/>
-      <g clip-path="url(#cBoy)" fill="#d8a6a6"><path d="M176 216H224V244C210 254 190 254 176 244Z"/><path d="M207 216H226V282H212Z"/></g>
-      <use href="#fBoy" fill="none" stroke="#1a0b10" stroke-width="2.5"/>
-      <path d="M181 252C193 258 207 258 219 252V262C207 268 193 268 181 262Z" fill="#120709" stroke="#1a0b10" stroke-width="1.5"/>
-      <path d="M200 285C194 280 190 276 193 272C195 269 200 270 200 273C200 270 205 269 207 272C210 276 206 280 200 285Z" fill="#ff4a5e" stroke="#1a0b10" stroke-width="1.5"/>
+      <use href="#fGog" fill="none" stroke="#7a4048" stroke-width="2"/>
+      <use href="#fBoy" fill="#f7e6df"/>
+      <g clip-path="url(#cBoy)" fill="#e2b2b0"><path d="M176 216H224V244C210 254 190 254 176 244Z"/><path d="M207 216H226V282H212Z"/></g>
+      <use href="#fBoy" fill="none" stroke="#7a4048" stroke-width="1.8"/>
+      <path d="M184 252C194 257 206 257 216 252V261C206 266 194 266 184 261Z" fill="#120709" stroke="#2a1420" stroke-width="1.5"/>
+      <path d="M200 285C194 280 190 276 193 272C195 269 200 270 200 273C200 270 205 269 207 272C210 276 206 280 200 285Z" fill="#e8304e" stroke="#e6c062" stroke-width="1.8"/>
       <circle cx="196.5" cy="274.5" r="1.2" fill="#fff"/>
-      <use href="#fElb" fill="#3c1322"/>
+      <use href="#fElb" fill="url(#gElb)"/>
       <g clip-path="url(#cElb)">
         <path d="M236 300H320V560H246C252 500 246 470 238 452C266 420 272 370 236 300Z" fill="#1e080f"/>
         <path d="M108 378C128 398 170 402 196 390C172 414 126 412 108 378Z" fill="#1e080f"/>
         <path d="M292 378C272 398 230 402 204 390C228 414 274 412 292 378Z" fill="#12040a"/>
-        <path d="M118 352C130 340 150 336 166 340C150 344 134 350 122 362Z" fill="#7d3049"/>
-        <path d="M236 340C244 337 254 337 262 340C254 342 246 345 240 350Z" fill="#5a2034"/>
-        <path d="M150 452C170 470 180 520 178 560H162C166 520 160 480 150 452Z" fill="#561a2e"/>
-        <path d="M196 480C200 510 200 540 198 560H190C192 540 192 510 196 480Z" fill="#4a1626"/>
+        <path d="M118 352C130 340 150 336 166 340C150 344 134 350 122 362Z" fill="#4a2a36"/>
+        <path d="M236 340C244 337 254 337 262 340C254 342 246 345 240 350Z" fill="#35202a"/>
+        <g stroke="#e6c062" fill="none" opacity=".6"><path d="M200 470L110 350M200 470L140 338M200 470L170 340M200 470L230 340M200 470L260 338M200 470L290 350" stroke-width="1.3"/><path d="M146 470A54 54 0 0 1 254 470M162 470A38 38 0 0 1 238 470" stroke-width="1.6"/><path d="M146 500L200 528L254 500M154 520L200 546L246 520" stroke-width="1.4"/></g>
       </g>
-      <path d="M118 396C134 418 128 438 148 452M282 396C266 418 272 438 252 452" stroke="#ff6b2c" stroke-width="1.4" fill="none" opacity=".75"/>
-      <use href="#fElb" fill="none" stroke="#1a0b10" stroke-width="3"/>
-      <path d="M100 346C114 328 150 326 176 344C186 351 194 353 200 347C206 353 214 351 224 344C250 326 286 328 300 346" stroke="#ff6b2c" stroke-width="2" fill="none"/>
-      <path d="M200 362C194 357 190 353 192 349C194 346 200 347 200 350C200 347 206 346 208 349C210 353 206 357 200 362Z" fill="#ff4a5e" stroke="#1a0b10" stroke-width="1.6"/><circle cx="196.5" cy="350.5" r="1.1" fill="#fff"/>
-      <path d="M241 560C244 532 248 510 252 492C256 512 259 536 261 560Z" fill="#f4e2db"/>
-      <path d="M252 492C256 512 259 536 261 560H253C253 536 253 512 252 492Z" fill="#d8a6a6"/>
-      <path d="M241 560C244 532 248 510 252 492C256 512 259 536 261 560" fill="none" stroke="#1a0b10" stroke-width="2.5"/>
-      <path d="M148 440C182 450 218 450 252 440L256 470C220 480 180 480 144 470Z" fill="#26090f" stroke="#1a0b10" stroke-width="2.5"/>
-      <path d="M150 446C182 455 218 455 250 446" stroke="#5a2034" stroke-width="2" fill="none"/>
-      <path d="M174 449L190 475M190 449L174 475M210 449L226 475M226 449L210 475" stroke="#ff6b2c" stroke-width="1.6" fill="none"/>
-      <path d="M110 294C92 304 84 336 84 372C84 392 92 402 104 400C108 372 114 340 126 312Z" fill="#f4e2db"/>
-      <path d="M126 312C114 340 108 372 104 400C100 401 98 398 98 394C102 366 108 336 118 306Z" fill="#d8a6a6"/>
-      <path d="M110 294C92 304 84 336 84 372C84 392 92 402 104 400C108 372 114 340 126 312" fill="none" stroke="#1a0b10" stroke-width="3"/>
-      <path d="M85 358C95 354 105 354 114 352L106 398C102 406 90 406 86 398C84 386 84 372 85 358Z" fill="#2a1a20" stroke="#1a0b10" stroke-width="2.5"/>
-      <path d="M86.5 362C96 358 104 358 112.5 356" stroke="#ff6b2c" stroke-width="2" fill="none"/>
-      <path d="M89 364C88 376 88 388 91 396" stroke="#6a5462" stroke-width="3" fill="none"/>
-      <path d="M88 396C98 428 118 452 142 468C150 462 150 452 142 446C126 432 114 414 106 396Z" fill="#2a1a20" stroke="#1a0b10" stroke-width="2.5"/>
-      <path d="M95 406C104 428 120 446 136 458" stroke="#6a5462" stroke-width="2.5" fill="none"/>
-      <path d="M100 414C104 416 108 415 110 412M112 432C116 434 120 433 122 430" stroke="#1a0b10" stroke-width="1.5" fill="none"/>
-      <path d="M136 448C146 440 160 444 166 454C170 460 172 468 170 474C168 478 164 478 162 474L160 466C160 472 158 480 154 480C150 480 150 476 150 472L150 464C148 470 146 476 142 476C138 476 138 472 139 468L141 460C136 460 132 454 136 448Z" fill="#2a1a20" stroke="#1a0b10" stroke-width="2.5"/>
-      <path d="M144 452C150 448 158 450 162 456" stroke="#6a5462" stroke-width="2" fill="none"/>
-      <path d="M290 294C308 304 318 336 320 372C320 388 312 396 302 392C298 364 292 336 278 312Z" fill="#f4e2db"/>
-      <path d="M298 300C310 312 318 336 320 372C320 380 318 386 314 390C312 360 306 330 292 306Z" fill="#d8a6a6"/>
+      <use href="#fElb" fill="none" stroke="#2a1420" stroke-width="2.4"/>
+      <path d="M100 346C114 328 150 326 176 344C186 351 194 353 200 347C206 353 214 351 224 344C250 326 286 328 300 346" stroke="#e6c062" stroke-width="2.4" fill="none"/><path d="M104 353C118 336 150 334 175 351C186 358 194 360 200 354C206 360 214 358 225 351C250 334 282 336 296 353" stroke="#9a6e24" stroke-width="1.2" fill="none"/>
+      <path d="M200 362C194 357 190 353 192 349C194 346 200 347 200 350C200 347 206 346 208 349C210 353 206 357 200 362Z" fill="#e8304e" stroke="#e6c062" stroke-width="1.8"/><circle cx="196.5" cy="350.5" r="1.1" fill="#fff"/>
+      <g fill="#f6efe6" stroke="#2a1420" stroke-width=".8"><circle cx="180.7" cy="276.5" r="2.6"/><circle cx="179.2" cy="291.0" r="2.6"/><circle cx="178.5" cy="305.1" r="2.6"/><circle cx="178.6" cy="318.8" r="2.6"/><circle cx="179.2" cy="332.0" r="2.6"/><circle cx="180.5" cy="344.5" r="2.6"/><circle cx="182.1" cy="356.2" r="2.6"/><circle cx="184.2" cy="367.0" r="2.6"/><circle cx="186.5" cy="376.7" r="2.6"/><circle cx="189.1" cy="385.1" r="2.6"/><circle cx="191.8" cy="392.2" r="2.6"/><circle cx="194.6" cy="397.8" r="2.6"/><circle cx="197.4" cy="401.8" r="2.6"/><circle cx="200.0" cy="404.0" r="2.6"/><circle cx="219.3" cy="276.5" r="2.6"/><circle cx="220.8" cy="291.0" r="2.6"/><circle cx="221.5" cy="305.1" r="2.6"/><circle cx="221.4" cy="318.8" r="2.6"/><circle cx="220.8" cy="332.0" r="2.6"/><circle cx="219.5" cy="344.5" r="2.6"/><circle cx="217.9" cy="356.2" r="2.6"/><circle cx="215.8" cy="367.0" r="2.6"/><circle cx="213.5" cy="376.7" r="2.6"/><circle cx="210.9" cy="385.1" r="2.6"/><circle cx="208.2" cy="392.2" r="2.6"/><circle cx="205.4" cy="397.8" r="2.6"/><circle cx="202.6" cy="401.8" r="2.6"/><circle cx="200.0" cy="404.0" r="2.6"/></g>
+      <path d="M241 560C244 532 248 510 252 492C256 512 259 536 261 560Z" fill="#f7e6df"/>
+      <path d="M252 492C256 512 259 536 261 560H253C253 536 253 512 252 492Z" fill="#e2b2b0"/>
+      <path d="M241 560C244 532 248 510 252 492C256 512 259 536 261 560" fill="none" stroke="#2a1420" stroke-width="2"/>
+      <g clip-path="url(#cElb)"><path d="M116 498V552M123 498V556M130 498V552M137 498V556M144 498V552M151 498V556M158 498V552M165 498V556M172 498V552M179 498V556M186 498V552M193 498V556M200 498V552M207 498V556M214 498V552M221 498V556M228 498V552M235 498V556M242 498V552M249 498V556M256 498V552M263 498V556M270 498V552M277 498V556M284 498V552" stroke="#e6c062" stroke-width="1.6" stroke-linecap="round"/></g>
+      <path d="M148 440C182 450 218 450 252 440L256 470C220 480 180 480 144 470Z" fill="#120b0e" stroke="#2a1420" stroke-width="2"/>
+      <path d="M150 445C182 455 218 455 250 445M146 466C180 476 220 476 254 466" stroke="#e6c062" stroke-width="1.8" fill="none"/>
+      <path d="M184 472A16 16 0 0 1 216 472Z" fill="url(#gAltin)" stroke="#2a1420" stroke-width="1.5"/><path d="M200 472L190 461M200 472L200 457M200 472L210 461" stroke="#9a6e24" stroke-width="1.3"/>
+      <path d="M110 294C92 304 84 336 84 372C84 392 92 402 104 400C108 372 114 340 126 312Z" fill="#f7e6df"/>
+      <path d="M126 312C114 340 108 372 104 400C100 401 98 398 98 394C102 366 108 336 118 306Z" fill="#e2b2b0"/>
+      <path d="M110 294C92 304 84 336 84 372C84 392 92 402 104 400C108 372 114 340 126 312" fill="none" stroke="#2a1420" stroke-width="2.4"/>
+      <path d="M85 358C95 354 105 354 114 352L106 398C102 406 90 406 86 398C84 386 84 372 85 358Z" fill="#1e1418" stroke="#2a1420" stroke-width="2"/>
+      <path d="M86.5 362C96 358 104 358 112.5 356" stroke="#e6c062" stroke-width="2.6" fill="none"/>
+      <path d="M89 364C88 376 88 388 91 396" stroke="#5e4856" stroke-width="3" fill="none"/>
+      <path d="M88 396C98 428 118 452 142 468C150 462 150 452 142 446C126 432 114 414 106 396Z" fill="#1e1418" stroke="#2a1420" stroke-width="2"/>
+      <path d="M95 406C104 428 120 446 136 458" stroke="#5e4856" stroke-width="2.5" fill="none"/>
+      <path d="M100 414C104 416 108 415 110 412M112 432C116 434 120 433 122 430" stroke="#2a1420" stroke-width="1.5" fill="none"/>
+      <path d="M136 448C146 440 160 444 166 454C170 460 172 468 170 474C168 478 164 478 162 474L160 466C160 472 158 480 154 480C150 480 150 476 150 472L150 464C148 470 146 476 142 476C138 476 138 472 139 468L141 460C136 460 132 454 136 448Z" fill="#1e1418" stroke="#2a1420" stroke-width="2"/>
+      <path d="M144 452C150 448 158 450 162 456" stroke="#5e4856" stroke-width="2" fill="none"/>
+      <path d="M131 446C137 439 146 439 150 445" stroke="#e6c062" stroke-width="3" fill="none"/>
+      <path d="M290 294C308 304 318 336 320 372C320 388 312 396 302 392C298 364 292 336 278 312Z" fill="#f7e6df"/>
+      <path d="M298 300C310 312 318 336 320 372C320 380 318 386 314 390C312 360 306 330 292 306Z" fill="#e2b2b0"/>
       <path d="M306 304C314 316 318 336 319 356" stroke="#ff8a3d" stroke-width="2.5" fill="none"/>
-      <path d="M290 294C308 304 318 336 320 372C320 388 312 396 302 392C298 364 292 336 278 312" fill="none" stroke="#1a0b10" stroke-width="3"/>
-      <path d="M292 352C300 350 310 352 319 354C321 372 320 386 312 394C306 398 300 396 298 388Z" fill="#2a1a20" stroke="#1a0b10" stroke-width="2.5"/>
-      <path d="M293.5 356C301 354.5 310 356 318.5 358" stroke="#ff6b2c" stroke-width="2" fill="none"/>
-      <path d="M318 384C328 356 330 328 322 302C316 294 304 296 304 306C310 330 308 360 298 388Z" fill="#2a1a20" stroke="#1a0b10" stroke-width="2.5"/>
-      <path d="M308 312C312 334 310 358 303 380" stroke="#6a5462" stroke-width="2.5" fill="none"/>
-      <path d="M306 340C310 342 314 341 316 338M304 362C308 364 312 363 314 360" stroke="#1a0b10" stroke-width="1.5" fill="none"/>
-      <path d="M326 282L370 222" stroke="#1a0b10" stroke-width="6"/>
-      <path d="M350 251L355 244" stroke="#1a0b10" stroke-width="10"/><path d="M350 251L355 244" stroke="#e0b45a" stroke-width="6"/>
-      <path d="M370 222L378 210" stroke="#1a0b10" stroke-width="10"/><path d="M370 222L378 210" stroke="#fffaf4" stroke-width="6"/>
-      <circle class="ucKor" cx="379" cy="208" r="4.5" fill="#ff6b2c" stroke="#1a0b10" stroke-width="2"/>
-      <path d="M300 306C296 294 302 282 314 280C322 279 328 284 330 292C332 300 326 310 316 312C308 313 302 311 300 306Z" fill="#2a1a20" stroke="#1a0b10" stroke-width="2.5"/>
-      <path d="M310 284C312 277 318 272 325 273C324 278 320 283 315 287Z" fill="#2a1a20" stroke="#1a0b10" stroke-width="2"/>
-      <path d="M318 286C324 278 332 273 338 271C341 272 340 276 336 279C330 283 326 288 323 292Z" fill="#2a1a20" stroke="#1a0b10" stroke-width="2"/>
-      <path d="M304 300C308 304 314 306 320 305" stroke="#6a5462" stroke-width="2" fill="none"/>
+      <path d="M290 294C308 304 318 336 320 372C320 388 312 396 302 392C298 364 292 336 278 312" fill="none" stroke="#2a1420" stroke-width="2.4"/>
+      <path d="M292 352C300 350 310 352 319 354C321 372 320 386 312 394C306 398 300 396 298 388Z" fill="#1e1418" stroke="#2a1420" stroke-width="2"/>
+      <path d="M293.5 356C301 354.5 310 356 318.5 358" stroke="#e6c062" stroke-width="2.6" fill="none"/>
+      <path d="M318 384C328 356 330 328 322 302C316 294 304 296 304 306C310 330 308 360 298 388Z" fill="#1e1418" stroke="#2a1420" stroke-width="2"/>
+      <path d="M308 312C312 334 310 358 303 380" stroke="#5e4856" stroke-width="2.5" fill="none"/>
+      <path d="M306 340C310 342 314 341 316 338M304 362C308 364 312 363 314 360" stroke="#2a1420" stroke-width="1.5" fill="none"/>
+      <path d="M326 282L370 222" stroke="#2a1420" stroke-width="6"/>
+      <path d="M350 251L355 244" stroke="#2a1420" stroke-width="10"/><path d="M350 251L355 244" stroke="#e0b45a" stroke-width="6"/>
+      <path d="M370 222L378 210" stroke="#2a1420" stroke-width="10"/><path d="M370 222L378 210" stroke="#fffaf4" stroke-width="6"/>
+      <circle class="ucKor" cx="379" cy="208" r="4.5" fill="#ff6b2c" stroke="#2a1420" stroke-width="2"/>
+      <path d="M300 306C296 294 302 282 314 280C322 279 328 284 330 292C332 300 326 310 316 312C308 313 302 311 300 306Z" fill="#1e1418" stroke="#2a1420" stroke-width="2"/>
+      <path d="M310 284C312 277 318 272 325 273C324 278 320 283 315 287Z" fill="#1e1418" stroke="#2a1420" stroke-width="2"/>
+      <path d="M318 286C324 278 332 273 338 271C341 272 340 276 336 279C330 283 326 288 323 292Z" fill="#1e1418" stroke="#2a1420" stroke-width="2"/>
+      <path d="M304 300C308 304 314 306 320 305" stroke="#5e4856" stroke-width="2" fill="none"/>
+      <path d="M303 309C309 314 316 314 321 311" stroke="#e6c062" stroke-width="3" fill="none"/>
     </g>
     <g class="bas basOn">
-      <path d="M152 150C140 204 146 262 130 320C126 342 130 362 140 374C146 344 154 304 158 250C160 212 160 182 158 160Z" fill="#e7e2f0"/>
+      <path d="M152 150C140 204 146 262 130 320C126 342 130 362 140 374C146 344 154 304 158 250C160 212 160 182 158 160Z" fill="url(#gSacOn)"/>
       <path d="M158 200C158 240 156 280 150 320C148 340 144 356 140 372C146 344 154 304 158 250Z" fill="#aea4c6"/>
-      <path d="M152 150C140 204 146 262 130 320C126 342 130 362 140 374C146 344 154 304 158 250C160 212 160 182 158 160Z" fill="none" stroke="#1a0b10" stroke-width="2.5"/>
-      <path d="M244 134C258 170 260 200 268 228C256 212 248 188 240 160Z" fill="#c9c1db" stroke="#1a0b10" stroke-width="2.5"/>
-      <use href="#fYuz" fill="#f4e2db"/>
-      <g clip-path="url(#cYuz)" fill="#d8a6a6">
-        <path d="M226 110C242 132 246 166 238 196C232 214 220 228 202 238H262V100Z"/>
-        <path d="M150 186C162 152 182 138 198 121C200 133 196 147 186 157C206 153 220 145 226 125C240 137 250 155 256 177L262 100H146Z"/>
-        <path d="M201 185L205 195L201 197Z"/>
-        <path d="M190 223C196 228 206 228 212 223C206 226 196 226 190 223Z"/>
+      <path d="M152 150C140 204 146 262 130 320C126 342 130 362 140 374C146 344 154 304 158 250C160 212 160 182 158 160Z" fill="none" stroke="#3d2d55" stroke-width="2"/>
+      <path d="M244 134C258 170 260 200 268 228C256 212 248 188 240 160Z" fill="#c9c1db" stroke="#3d2d55" stroke-width="2"/>
+      <use href="#fYuz" fill="url(#gYuz)"/>
+      <g clip-path="url(#cYuz)" fill="#e2b2b0">
+        <path d="M232 118C246 140 250 168 244 196C238 214 224 232 204 248H262V100Z" opacity=".85"/>
+        <path d="M148 185Q151 169 154 153Q158 161 160 177Q166 159 170 141Q176 147 178 165Q186 153 190 135Q196 149 199 169Q205 153 208 135Q214 149 216 167Q225 157 229 141Q236 153 240 173Q245 163 246 149Q251 163 254 181L262 100H140Z"/>
+        <path d="M201 203L203.5 208L200 209Z"/>
+        <path d="M194 232C198 234 203 234 207 232C203 233 198 233 194 232Z"/>
+        <g fill="#7a2a56" opacity=".17"><ellipse cx="175" cy="167" rx="18" ry="5"/><ellipse cx="225" cy="167" rx="18" ry="5"/></g>
       </g>
-      <path d="M241 176C238 198 228 216 210 230" stroke="#ff8a3d" stroke-width="2.5" fill="none"/>
-      <use href="#fYuz" fill="none" stroke="#1a0b10" stroke-width="3"/>
-      <path d="M245 160C256 152 268 140 276 130C272 152 262 170 246 178Z" fill="#f4e2db" stroke="#1a0b10" stroke-width="2.5"/>
-      <path d="M250 164C258 158 264 150 268 144" stroke="#d8a6a6" stroke-width="3" fill="none"/>
-      <g class="kupe"><path d="M252 178V184" stroke="#1a0b10" stroke-width="1.5"/><path d="M252 184L248 191L252 199L256 191Z" fill="#ff6b2c" stroke="#1a0b10" stroke-width="1.5"/></g>
-      <use href="#fKak" fill="#e7e2f0"/>
+      <path d="M244 182C240 204 228 222 212 236" stroke="#ff8a3d" stroke-width="2.2" fill="none"/>
+      <use href="#fYuz" fill="none" stroke="#7a4048" stroke-width="2"/>
+      <path d="M246 166C258 156 270 142 278 132C274 156 264 174 248 184Z" fill="#f7e6df" stroke="#7a4048" stroke-width="1.8"/>
+      <path d="M251 170C259 164 265 156 270 149" stroke="#e2b2b0" stroke-width="3" fill="none"/>
+      <g class="kupe"><path d="M254 184V190" stroke="#1d0c14" stroke-width="1.5"/><path d="M254 190L250 197L254 205L258 197Z" fill="#ff6b2c" stroke="#1d0c14" stroke-width="1.3"/></g>
+      <use href="#fKak" fill="url(#gSacOn)"/>
       <g clip-path="url(#cKak)">
-        <path d="M226 118C240 130 250 148 256 170L270 80H228Z" fill="#aea4c6"/>
-        <path d="M168 106C182 94 214 92 236 104C226 100 188 100 172 112Z" fill="#fff"/>
+        <path d="M226 120C240 132 250 150 256 172L270 80H228Z" fill="#aea4c6"/>
+        <path d="M164 108C176 98 186 102 194 98C204 94 212 100 222 96C230 94 236 100 242 104L240 110C232 106 226 102 220 104C212 108 204 102 196 106C188 110 178 106 168 114Z" fill="#fff" opacity=".85"/>
       </g>
-      <path d="M198 114C196 100 200 88 206 80M226 118C224 104 220 92 214 84M172 134C176 118 186 104 196 94" stroke="#1a0b10" stroke-width="1.5" fill="none"/>
-      <use href="#fKak" fill="none" stroke="#1a0b10" stroke-width="3"/>
-      <path d="M200 80C202 66 212 56 224 56C214 62 208 70 206 80Z" fill="#e7e2f0" stroke="#1a0b10" stroke-width="2"/>
-      <path class="v kas" d="M163 147C172 140 186 139 195 144M205 144C214 139 228 140 237 147" stroke="#4a3a48" stroke-width="2.4" fill="none"/>
-      <path class="v kasE" d="M163 146C172 145 184 142 194 137M206 137C216 142 228 145 237 146" stroke="#4a3a48" stroke-width="2.4" fill="none"/>
+      <path d="M204 86Q202 124 199 160M190 90Q186 124 178 156M220 90Q224 124 216 158M176 96Q168 130 160 168M234 96Q240 130 240 164" stroke="#8a80a8" stroke-width="1.1" fill="none"/>
+      <use href="#fKak" fill="none" stroke="#3d2d55" stroke-width="2"/>
+      <path d="M200 84C202 70 212 60 224 60C214 66 208 74 206 84Z" fill="url(#gSacOn)" stroke="#3d2d55" stroke-width="1.8"/>
+      <path d="M152 122C172 98 228 96 250 118" stroke="#2a1420" stroke-width="6" fill="none"/><path d="M152 122C172 98 228 96 250 118" stroke="url(#gAltin)" stroke-width="3.4" fill="none"/>
+      <path d="M161 104C150 86 140 70 124 50C142 58 156 74 166 98Z" fill="#5a1630" stroke="#2a1420" stroke-width="1.5"/><path d="M161 101C151 84 140 70 127 54" stroke="#e6c062" stroke-width="1.3" fill="none"/><path d="M150 86L141 84M146 78L137 77M155 93L147 92M153 84L158 78M148 76L152 70" stroke="#b0587a" stroke-width="1.1" fill="none"/>
+      <circle cx="164" cy="108" r="7" fill="url(#gAltin)" stroke="#2a1420" stroke-width="1.5"/><path d="M164 108L159 102M164 108L164 100.5M164 108L169 102" stroke="#9a6e24" stroke-width="1.2"/><circle cx="164" cy="111" r="2" fill="#e8304e"/>
+      <path class="v kas" d="M161 155C169 146 182 144 191 149M209 149C218 144 231 146 239 155" stroke="#5a3a4a" stroke-width="1.8" fill="none"/>
+      <path class="v kasE" d="M161 154C171 152 183 149 191 143M209 143C217 149 229 152 239 154" stroke="#5a3a4a" stroke-width="1.8" fill="none"/>
       <g class="v gozL">
-        <use href="#fGozL" fill="#fbf4f1"/>
-        <g clip-path="url(#cGozL)"><path d="M160 150H198V163C188 158.5 170 159.5 160 168Z" fill="#e8d4d8"/></g>
+        <use href="#fGozL" fill="#fdf6f4"/>
+        <g clip-path="url(#cGozL)"><path d="M150 150H200V169C190 165 168 166 156 172Z" fill="#ead2da"/></g>
         <g clip-path="url(#cGozL)">
-        <ellipse cx="180" cy="167" rx="7.2" ry="8.4" fill="#8a1f0c"/><ellipse cx="180" cy="167" rx="5.9" ry="7.1" fill="#ff7a2e"/>
-        <path d="M173.67 163A7.2 8.4 0 0 1 186.33 163C184 161.5 176 161.5 173.67 163Z" fill="#b8351a"/>
-        <path d="M174.5 170.5C176 174 184 174 185.5 170.5C183 172.5 177 172.5 174.5 170.5Z" fill="#ffc062"/>
-        <ellipse cx="180" cy="167" rx="1.6" ry="5.6" fill="#1a0b10"/><circle cx="177" cy="163.5" r="2.3" fill="#fff"/><circle cx="182.5" cy="171" r="1" fill="#fff"/>
+        <ellipse cx="178" cy="175" rx="8.6" ry="10" fill="#4a0a06"/>
+        <ellipse cx="178" cy="175.4" rx="7.4" ry="8.8" fill="url(#gIris)"/>
+        <path d="M171.5 180.5C174.5 184 181.5 184 184.5 180.5C181.5 182.5 174.5 182.5 171.5 180.5Z" fill="#ffe3a6" opacity=".85"/>
+        <ellipse cx="178" cy="175" rx="1.7" ry="6.4" fill="#1d0c14"/>
+        <path d="M168 160H188V170C183 167 173 167 168 170Z" fill="#2a0604" opacity=".5"/>
+        <ellipse cx="174.6" cy="171" rx="2.8" ry="2.2" fill="#fff"/>
+        <circle cx="181.2" cy="179" r="1.1" fill="#fff" opacity=".9"/>
       </g>
-        <path d="M158 166C163 152 186 148 197 160L196.5 164.5C186 156 168 157 161.5 168.5Z" fill="#1a0b10"/><path d="M159 165L148 157L162 161Z" fill="#1a0b10"/>
-        <path d="M168 175C176 178.5 186 176.5 192 170.5" stroke="#1a0b10" stroke-width="1.3" fill="none"/>
-        <path d="M164 155C172 149 186 149 193 154" stroke="#a8706f" stroke-width="1.3" fill="none"/>
-      </g>
-      <g class="v gozR">
-        <use href="#fGozR" fill="#fbf4f1"/>
-        <g clip-path="url(#cGozR)"><path d="M240 150H202V163C212 158.5 230 159.5 240 168Z" fill="#e8d4d8"/></g>
-        <g clip-path="url(#cGozR)">
-        <ellipse cx="220" cy="167" rx="7.2" ry="8.4" fill="#8a1f0c"/><ellipse cx="220" cy="167" rx="5.9" ry="7.1" fill="#ff7a2e"/>
-        <path d="M213.67 163A7.2 8.4 0 0 1 226.33 163C224 161.5 216 161.5 213.67 163Z" fill="#b8351a"/>
-        <path d="M214.5 170.5C216 174 224 174 225.5 170.5C223 172.5 217 172.5 214.5 170.5Z" fill="#ffc062"/>
-        <ellipse cx="220" cy="167" rx="1.6" ry="5.6" fill="#1a0b10"/><circle cx="217" cy="163.5" r="2.3" fill="#fff"/><circle cx="222.5" cy="171" r="1" fill="#fff"/>
-      </g>
-        <path d="M242 166C237 152 214 148 203 160L203.5 164.5C214 156 232 157 238.5 168.5Z" fill="#1a0b10"/><path d="M241 165L252 157L238 161Z" fill="#1a0b10"/>
-        <path d="M232 175C224 178.5 214 176.5 208 170.5" stroke="#1a0b10" stroke-width="1.3" fill="none"/>
-        <path d="M236 155C228 149 214 149 207 154" stroke="#a8706f" stroke-width="1.3" fill="none"/>
+        <path d="M152 176C158 161 182 156 195 168L194 172C182 162 164 166 157 179Z" fill="#1d0c14"/><path d="M155 173L141 165L158 169Z" fill="#1d0c14"/>
+        <path d="M162 184C170 188 181 188 188 183" stroke="#1d0c14" stroke-width="1.3" fill="none"/><path d="M166 187L165 190" stroke="#1d0c14" stroke-width="1"/>
+        <path d="M161 163C170 157 184 157 191 162" stroke="#c98d8d" stroke-width="1.2" fill="none"/>
       </g>
       <g class="v yariL">
-        <use href="#fYarL" fill="#fbf4f1"/>
+        <use href="#fYarL" fill="#fdf6f4"/>
         <g clip-path="url(#cYarL)">
-        <ellipse cx="180" cy="167" rx="7.2" ry="8.4" fill="#8a1f0c"/><ellipse cx="180" cy="167" rx="5.9" ry="7.1" fill="#ff7a2e"/>
-        <path d="M173.67 163A7.2 8.4 0 0 1 186.33 163C184 161.5 176 161.5 173.67 163Z" fill="#b8351a"/>
-        <path d="M174.5 170.5C176 174 184 174 185.5 170.5C183 172.5 177 172.5 174.5 170.5Z" fill="#ffc062"/>
-        <ellipse cx="180" cy="167" rx="1.6" ry="5.6" fill="#1a0b10"/><circle cx="177" cy="163.5" r="2.3" fill="#fff"/><circle cx="182.5" cy="171" r="1" fill="#fff"/>
+        <ellipse cx="178" cy="175" rx="8.6" ry="10" fill="#4a0a06"/>
+        <ellipse cx="178" cy="175.4" rx="7.4" ry="8.8" fill="url(#gIris)"/>
+        <path d="M171.5 180.5C174.5 184 181.5 184 184.5 180.5C181.5 182.5 174.5 182.5 171.5 180.5Z" fill="#ffe3a6" opacity=".85"/>
+        <ellipse cx="178" cy="175" rx="1.7" ry="6.4" fill="#1d0c14"/>
+        <path d="M168 160H188V170C183 167 173 167 168 170Z" fill="#2a0604" opacity=".5"/>
+        <ellipse cx="174.6" cy="171" rx="2.8" ry="2.2" fill="#fff"/>
+        <circle cx="181.2" cy="179" r="1.1" fill="#fff" opacity=".9"/>
       </g>
-        <path d="M158 168.5C166 157 188 155 198 162L197 165C188 159.5 170 161 161.5 169.5Z" fill="#1a0b10"/><path d="M159 167.5L148 161L162 164Z" fill="#1a0b10"/>
-        <path d="M168 175C176 178.5 186 176.5 192 170.5" stroke="#1a0b10" stroke-width="1.3" fill="none"/>
-        <path d="M163 158C172 153 186 152 195 157" stroke="#a8706f" stroke-width="1.3" fill="none"/>
+        <path d="M152 178C160 167 184 164 195 171L194 175C183 169 166 171 157 181Z" fill="#1d0c14"/><path d="M155 176L141 171L158 173Z" fill="#1d0c14"/>
+        <path d="M162 184C170 188 181 188 188 183" stroke="#1d0c14" stroke-width="1.3" fill="none"/>
+        <path d="M161 167C170 163 184 163 192 166" stroke="#c98d8d" stroke-width="1.2" fill="none"/>
+      </g>
+      <g class="v gozR">
+        <use href="#fGozR" fill="#fdf6f4"/>
+        <g clip-path="url(#cGozR)"><path d="M250 150H200V169C210 165 232 166 244 172Z" fill="#ead2da"/></g>
+        <g clip-path="url(#cGozR)">
+        <ellipse cx="222" cy="175" rx="8.6" ry="10" fill="#4a0a06"/>
+        <ellipse cx="222" cy="175.4" rx="7.4" ry="8.8" fill="url(#gIris)"/>
+        <path d="M215.5 180.5C218.5 184 225.5 184 228.5 180.5C225.5 182.5 218.5 182.5 215.5 180.5Z" fill="#ffe3a6" opacity=".85"/>
+        <ellipse cx="222" cy="175" rx="1.7" ry="6.4" fill="#1d0c14"/>
+        <path d="M212 160H232V170C227 167 217 167 212 170Z" fill="#2a0604" opacity=".5"/>
+        <ellipse cx="218.6" cy="171" rx="2.8" ry="2.2" fill="#fff"/>
+        <circle cx="225.2" cy="179" r="1.1" fill="#fff" opacity=".9"/>
+      </g>
+        <path d="M248 176C242 161 218 156 205 168L206 172C218 162 236 166 243 179Z" fill="#1d0c14"/><path d="M245 173L259 165L242 169Z" fill="#1d0c14"/>
+        <path d="M238 184C230 188 219 188 212 183" stroke="#1d0c14" stroke-width="1.3" fill="none"/><path d="M234 187L235 190" stroke="#1d0c14" stroke-width="1"/>
+        <path d="M239 163C230 157 216 157 209 162" stroke="#c98d8d" stroke-width="1.2" fill="none"/>
       </g>
       <g class="v yariR">
-        <use href="#fYarR" fill="#fbf4f1"/>
+        <use href="#fYarR" fill="#fdf6f4"/>
         <g clip-path="url(#cYarR)">
-        <ellipse cx="220" cy="167" rx="7.2" ry="8.4" fill="#8a1f0c"/><ellipse cx="220" cy="167" rx="5.9" ry="7.1" fill="#ff7a2e"/>
-        <path d="M213.67 163A7.2 8.4 0 0 1 226.33 163C224 161.5 216 161.5 213.67 163Z" fill="#b8351a"/>
-        <path d="M214.5 170.5C216 174 224 174 225.5 170.5C223 172.5 217 172.5 214.5 170.5Z" fill="#ffc062"/>
-        <ellipse cx="220" cy="167" rx="1.6" ry="5.6" fill="#1a0b10"/><circle cx="217" cy="163.5" r="2.3" fill="#fff"/><circle cx="222.5" cy="171" r="1" fill="#fff"/>
+        <ellipse cx="222" cy="175" rx="8.6" ry="10" fill="#4a0a06"/>
+        <ellipse cx="222" cy="175.4" rx="7.4" ry="8.8" fill="url(#gIris)"/>
+        <path d="M215.5 180.5C218.5 184 225.5 184 228.5 180.5C225.5 182.5 218.5 182.5 215.5 180.5Z" fill="#ffe3a6" opacity=".85"/>
+        <ellipse cx="222" cy="175" rx="1.7" ry="6.4" fill="#1d0c14"/>
+        <path d="M212 160H232V170C227 167 217 167 212 170Z" fill="#2a0604" opacity=".5"/>
+        <ellipse cx="218.6" cy="171" rx="2.8" ry="2.2" fill="#fff"/>
+        <circle cx="225.2" cy="179" r="1.1" fill="#fff" opacity=".9"/>
       </g>
-        <path d="M242 168.5C234 157 212 155 202 162L203 165C212 159.5 230 161 238.5 169.5Z" fill="#1a0b10"/><path d="M241 167.5L252 161L238 164Z" fill="#1a0b10"/>
-        <path d="M232 175C224 178.5 214 176.5 208 170.5" stroke="#1a0b10" stroke-width="1.3" fill="none"/>
-        <path d="M237 158C228 153 214 152 205 157" stroke="#a8706f" stroke-width="1.3" fill="none"/>
+        <path d="M248 178C240 167 216 164 205 171L206 175C217 169 234 171 243 181Z" fill="#1d0c14"/><path d="M245 176L259 171L242 173Z" fill="#1d0c14"/>
+        <path d="M238 184C230 188 219 188 212 183" stroke="#1d0c14" stroke-width="1.3" fill="none"/>
+        <path d="M239 167C230 163 216 163 208 166" stroke="#c98d8d" stroke-width="1.2" fill="none"/>
       </g>
-      <g class="v kirp" stroke="#1a0b10" fill="none"><path d="M161 167C170 175 186 175 196 166" stroke-width="3.4"/><path d="M161 167L151 162" stroke-width="2.6"/><path d="M170 173L168 178M178 175L177 180M186 174L187 179" stroke-width="1.6"/></g>
-      <g class="v goz-kapali" stroke="#1a0b10" fill="none"><path d="M162 170C170 160 188 160 196 168M204 168C212 160 230 160 238 170" stroke-width="3.4"/><path d="M162 170L153 166M238 170L247 166" stroke-width="2.6"/></g>
-      <path class="v goz-sikik" d="M164 158L193 166L164 174M236 158L207 166L236 174" stroke="#1a0b10" stroke-width="3.4" fill="none"/>
-      <g fill="#b56a86" opacity=".28"><ellipse cx="178" cy="153.5" rx="16" ry="4"/><ellipse cx="222" cy="153.5" rx="16" ry="4"/></g>
-      <g fill="#ff9aa8" opacity=".18"><ellipse cx="168" cy="191" rx="11" ry="5"/><ellipse cx="232" cy="191" rx="11" ry="5"/></g>
-      <circle cx="234" cy="186" r="1.7" fill="#3a2028"/>
-      <path d="M201 178C200 186 197 192 196 196C198 198 202 198 205 196" stroke="#a8706f" stroke-width="1.6" fill="none"/>
+      <g class="v kirp" stroke="#1d0c14" fill="none"><path d="M157 178C166 186 184 186 193 176" stroke-width="3"/><path d="M157 178L144 171" stroke-width="2.4"/><path d="M168 184L167 188M176 185L176 189M184 184L185 188" stroke-width="1.3"/></g>
+      <g class="v goz-kapali" stroke="#1d0c14" fill="none"><path d="M157 180C166 170 185 170 193 179M207 179C215 170 234 170 243 180" stroke-width="3"/><path d="M157 180L145 175M243 180L255 175" stroke-width="2.2"/></g>
+      <path class="v goz-sikik" d="M161 167L191 175L161 183M239 167L209 175L239 183" stroke="#1d0c14" stroke-width="3" fill="none"/>
+      <ellipse cx="166" cy="200" rx="14" ry="7" fill="url(#gYanak)"/><ellipse cx="234" cy="200" rx="14" ry="7" fill="url(#gYanak)"/>
+      <circle cx="238" cy="199" r="1.6" fill="#3a2028"/>
+      <path d="M201 198C200.5 203 199 207 197 209" stroke="#c48a86" stroke-width="1.4" fill="none"/>
       <g class="v a-sirit">
-        <path d="M184 211C190 207 196 206 200 208C204 206 211 205 219 207C213 212 206 214 200 214C194 214 189 213 184 211Z" fill="#a8102c"/>
-        <path d="M186 213C192 221 210 220 217 210C208 215 194 215 186 213Z" fill="#d81c42"/>
-        <path d="M184 211C192 214 208 214 219 207" stroke="#1a0b10" stroke-width="1.4" fill="none"/>
-        <path d="M201 217C204 218 207 217 209 215" stroke="#fff" stroke-width="1.6" fill="none"/>
+        <path d="M188 222C193 218 197 218 200 220C203 218 207 218 212 221.5C207 225 203 226 200 226C197 226 192 225 188 222Z" fill="#a8102c"/>
+        <path d="M190 224C195 231 206 231 210.5 223C205 227 196 227 190 224Z" fill="url(#gDudak)"/>
+        <path d="M188 222C194 224.5 206 224.5 212 221.5L214.5 219.6" stroke="#4a0a18" stroke-width="1.1" fill="none"/>
+        <path d="M201 228.5C203.5 229 205.5 228.4 206.5 227.4" stroke="#fff" stroke-width="1.3" fill="none"/>
       </g>
+      <g transform="translate(0 3)">
       <g class="v a-gul">
-        <path d="M182 209C192 212 208 212 220 206C216 224 188 228 182 209Z" fill="#c4163a" stroke="#1a0b10" stroke-width="1.4"/>
-        <path d="M186 211C195 214 208 213 216 209C211 220 192 222 186 211Z" fill="#3a0a10"/>
-        <path d="M187 211C195 214 208 213 215 209L214 212C206 215 195 216 188 214Z" fill="#fff"/>
-        <path d="M193 213.5L195 219L197 214Z" fill="#fff"/>
+        <path d="M188 218C195 221 205 221 213 216C210 230 192 232 188 218Z" fill="#c4163a" stroke="#4a0a18" stroke-width="1.2"/>
+        <path d="M191 220C197 222 205 222 210 218.5C207 227 194 228 191 220Z" fill="#3a0a10"/>
+        <path d="M191.5 220C197 222 205 222 209.5 218.5L209 221C204 223.5 197 223.5 192 222Z" fill="#fff"/>
+        <path d="M195 222L196.8 226.5L198.6 222.4Z" fill="#fff"/>
       </g>
-      <g class="v a-o"><ellipse cx="200" cy="215" rx="7" ry="8.5" fill="#c4163a" stroke="#1a0b10" stroke-width="1.4"/><ellipse cx="200" cy="215.5" rx="4" ry="5.5" fill="#3a0a10"/></g>
-      <path class="v a-dalga" d="M186 214C190 210 194 218 198 214C202 210 206 218 210 214C213 211 215 213 216 214" stroke="#b3122e" stroke-width="3" fill="none"/>
-      <g class="v allik"><g fill="#ff7a90" opacity=".3"><ellipse cx="168" cy="192" rx="12" ry="5"/><ellipse cx="232" cy="192" rx="12" ry="5"/></g><path d="M160 196L164 188M166 197L170 189M172 198L176 190M226 196L230 188M232 197L236 189M238 198L242 190" stroke="#e8455f" stroke-width="1.6" fill="none"/></g>
-      <path class="v ter" d="M254 122C259 132 261 137 256 142C251 142 249 135 254 122Z" fill="#bfe6ff" stroke="#1a0b10" stroke-width="1.5"/>
-      <g class="v puf" fill="#e3dce1" stroke="#1a0b10" stroke-width="2"><circle cx="212" cy="226" r="11"/><circle cx="230" cy="216" r="14"/><circle cx="248" cy="228" r="10"/><circle cx="262" cy="212" r="8"/></g>
+      <g class="v a-o"><ellipse cx="200" cy="225" rx="5" ry="6.5" fill="#c4163a" stroke="#4a0a18" stroke-width="1.2"/><ellipse cx="200" cy="225.5" rx="3" ry="4.2" fill="#3a0a10"/></g>
+      <path class="v a-dalga" d="M190 224C193 221 196 227 199 224C202 221 205 227 208 224C210 222 211 223 212 224" stroke="#b3122e" stroke-width="2.4" fill="none"/>
+      </g>
+      <g class="v allik"><g fill="#ff7a90" opacity=".3"><ellipse cx="166" cy="200" rx="12" ry="5"/><ellipse cx="234" cy="200" rx="12" ry="5"/></g><path d="M158 204L162 196M164 205L168 197M170 206L174 198M226 204L230 196M232 205L236 197M238 206L242 198" stroke="#e8455f" stroke-width="1.5" fill="none"/></g>
+      <path class="v ter" d="M256 140C261 150 263 155 258 160C253 160 251 153 256 140Z" fill="#bfe6ff" stroke="#1d0c14" stroke-width="1.3"/>
+      <g class="v puf" fill="#e3dce1" stroke="#1d0c14" stroke-width="1.8"><circle cx="211" cy="234" r="10"/><circle cx="228" cy="226" r="13"/><circle cx="246" cy="236" r="9"/><circle cx="260" cy="222" r="7"/></g>
     </g>
-    <g fill="#e3dce1" stroke="#1a0b10" stroke-width="1.5"><circle class="tel" cx="380" cy="198" r="5"/><circle class="tel" cx="382" cy="198" r="6"/><circle class="tel" cx="378" cy="198" r="5"/></g>
+    <g fill="#e3dce1" stroke="#2a1420" stroke-width="1.5"><circle class="tel" cx="380" cy="198" r="5"/><circle class="tel" cx="382" cy="198" r="6"/><circle class="tel" cx="378" cy="198" r="5"/></g>
     </g></g></g>
-    <g class="bulutL" stroke-linejoin="round" stroke-linecap="round">
-      <path d="M18 560C14 538 32 522 50 530C54 508 84 502 96 520C108 508 132 514 132 534C146 536 150 552 146 560Z" fill="#4a3f52" stroke="#1a0b10" stroke-width="2.5"/>
-      <path d="M38 534C44 524 56 524 60 532M78 516C86 510 96 512 100 520" stroke="#7a6e86" stroke-width="2.5" fill="none"/>
-    </g>
-    <g class="bulutR" stroke-linejoin="round" stroke-linecap="round">
-      <path d="M382 560C386 538 368 522 350 530C346 508 316 502 304 520C292 508 268 514 268 534C254 536 250 552 254 560Z" fill="#4a3f52" stroke="#1a0b10" stroke-width="2.5"/>
-      <path d="M362 534C356 524 344 524 340 532M322 516C314 510 304 512 300 520" stroke="#7a6e86" stroke-width="2.5" fill="none"/>
-    </g>
   </svg>
   </div>
-  <div class="konusma" aria-live="polite"><span class="isim">Nikotina</span><p id="soz">Otur bakalım tatlım. Sigaralar hazır.</p></div>
+  <div class="olcer" id="olcD"><span class="ad">Nikotina</span><span class="pipler" id="pipD"></span><span class="sayi" id="sayD">0/15</span></div>
+  <div class="diyalog bitti" id="diyalog" aria-live="polite"><span class="isim">Nikotina</span><p id="soz">Otur. Sigaralar hazır, gece genç, ruhun da öyle.</p><i class="devam"></i></div>
 </section>
 
 <style>
-.masa{grid-area:masa;display:grid;gap:12px}
-.olcer{display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr) auto;align-items:center;gap:10px}
-.olcer .ad{font-size:15px;color:var(--dim);white-space:nowrap}
-.pipler{display:flex;gap:3px}
-.pipler i{flex:1;height:15px;border-radius:3px;background:#2c1f24;border:2px solid var(--mk)}
-.pipler i.d{background:linear-gradient(#f1ebee 0 58%,#b9aeb4 58%)}
-.tehlike .pipler i.d{background:linear-gradient(#ffb55a 0 58%,#ff5a1f 58%)}
-.tehlike .sayi{color:var(--kor2)}
-.olcer .sayi{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap;font-size:18px}
-.tabaka{display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(10px,4vw,44px);padding:20px 12px 12px;border-radius:20px;background:linear-gradient(180deg,#6d5f66 0 10px,#3a3136 10px 26px,#2a2327 26px);border:3px solid var(--mk);box-shadow:6px 6px 0 #000}
-.sig{display:flex;flex-direction:column;align-items:center;gap:8px;width:clamp(78px,23vw,120px);background:none;border:0;padding:8px 4px;border-radius:14px;cursor:pointer}
+.masa{grid-area:masa;display:grid;gap:6px;align-content:center;--sh:clamp(92px,15svh,176px)}
+@media(min-width:960px) and (min-aspect-ratio:5/4){.masa{--sh:clamp(140px,27svh,250px);gap:12px;align-content:start}}
+.sonOlay{display:none;margin:0;padding:10px 14px 10px 30px;border-radius:4px;background:#0c0a0bcc;border:1px solid #a87b2c55;font-size:15px;color:#cdbb9f}
+.sonOlay li:first-child{color:var(--ink)}
+@media(min-width:960px) and (min-aspect-ratio:5/4) and (min-height:700px){.sonOlay{display:block}}
+@media(max-height:700px) and (max-width:959px){.masa{--sh:clamp(56px,10svh,86px);gap:5px}.tabaka{padding:8px 8px 2px}.etiket{min-height:34px}.istem{min-height:34px;padding:4px 12px}}
+.tabaka{display:flex;justify-content:center;gap:clamp(12px,5vw,48px);padding:14px 10px 6px;border-radius:6px;border:1px solid var(--altin);background:radial-gradient(120% 90% at 50% 0%,#5a1426,#2a0812 70%);box-shadow:inset 0 0 0 4px #1a0a10,inset 0 0 0 5px #a87b2c88,0 10px 26px #000a}
+.sig{display:flex;flex-direction:column;align-items:center;gap:4px;width:clamp(74px,22vw,112px);background:none;border:0;padding:4px 2px;border-radius:8px;cursor:pointer;touch-action:manipulation}
 .sig:disabled{cursor:default}
-.govde{height:clamp(150px,30vw,196px);display:flex;flex-direction:column;justify-content:flex-end;align-items:center;transition:transform .2s,filter .4s}
+.govde{height:var(--sh);display:flex;flex-direction:column;justify-content:flex-end;align-items:center;transition:transform .2s,filter .4s}
 .sig:not(:disabled):hover .govde{transform:translateY(-6px)}
-.kag{position:relative;width:24px;height:calc(clamp(150px,30vw,196px)*.7);background:linear-gradient(90deg,#fffdf9 0 60%,#d6ccc5 60%);border:2.5px solid var(--mk);border-bottom:0;border-radius:3px 3px 0 0;transition:height 1s ease-in}
-.kag::after{content:"";position:absolute;left:0;right:0;top:14px;height:3px;background:#c8264e}
-.kor{position:absolute;left:-2.5px;right:-2.5px;top:-6px;height:9px;border-radius:3px;background:#6b6163;border:2.5px solid var(--mk)}
-.filtre{width:24px;height:calc(clamp(150px,30vw,196px)*.26);background:radial-gradient(circle at 30% 40%,#8a4318 1.1px,transparent 1.7px) 0 0/6px 7px,linear-gradient(90deg,#f2ab5c 0 56%,#c4722f 56%);border:2.5px solid var(--mk);box-shadow:inset 0 4px 0 #e6bb5e;border-radius:0 0 3px 3px}
-.sig.yaniyor .kag,.sig.icildi .kag{height:calc(clamp(150px,30vw,196px)*.12)}
+.kag{position:relative;width:22px;height:calc(var(--sh)*.7);background:linear-gradient(90deg,#fffdf7 0 58%,#e4d8c6 58%);border:1.5px solid #2a1420;border-bottom:0;border-radius:3px 3px 0 0;transition:height 1s ease-in}
+.kag::after{content:"";position:absolute;left:0;right:0;top:12px;height:3px;background:linear-gradient(90deg,#f0cf78,#b8892f)}
+.kor{position:absolute;left:-1.5px;right:-1.5px;top:-5px;height:8px;border-radius:3px;background:#6b6163;border:1.5px solid #2a1420}
+.filtre{width:22px;height:calc(var(--sh)*.26);background:radial-gradient(circle at 30% 40%,#8a4318 1.1px,transparent 1.7px) 0 0/6px 7px,linear-gradient(90deg,#f2ab5c 0 56%,#c4722f 56%);border:1.5px solid #2a1420;box-shadow:inset 0 3px 0 #e6bb5e;border-radius:0 0 3px 3px}
+.sig.yaniyor .kag,.sig.icildi .kag{height:calc(var(--sh)*.12)}
 .sig.yaniyor .kor{background:var(--kor);box-shadow:0 0 14px 5px #ff6b2c99;animation:kor .35s infinite alternate}
-.sig.icildi .filtre{box-shadow:inset 0 4px 0 #8a6a3a}
 .sig.icildi .kor{background:#463e40}
-.sig.icildi{opacity:.72}
+.sig.icildi{opacity:.7}
 .sig.out .govde{transform:rotate(16deg) translate(8px,6px);filter:grayscale(1) brightness(.55)}
 .sig.puro .kag{background:linear-gradient(90deg,#8a5530 0 60%,#5a341f 60%)}
-.sig.hedef{outline:2px dashed var(--kor2);outline-offset:2px;animation:nabiz 1s infinite}
-.etiket{display:grid;justify-items:center;text-align:center;min-height:56px;gap:2px}
-.etiket b{font-family:"Grenze Gotisch",Georgia,serif;font-weight:800;font-size:30px;line-height:1;text-shadow:2px 2px 0 var(--mk)}
-.etiket small{font-size:13px;line-height:1.15;color:var(--dim)}
+.sig.hedef{outline:2px dashed var(--altin);outline-offset:2px;animation:nabiz 1s infinite}
+.sig.onizleme .etiket b{color:var(--altin)}
+.sig.takas{outline:3px solid var(--altin);outline-offset:3px}
+.etiket{display:grid;justify-items:center;text-align:center;min-height:44px;gap:0}
+.etiket b{font-family:Limelight,Georgia,serif;font-weight:400;font-size:clamp(24px,5.5vw,32px);line-height:1;color:var(--fil);text-shadow:0 2px 0 #1a0a10}
+.etiket small{font-size:13px;line-height:1.1;color:#e9d9bf}
 .sig.icildi.d .etiket b{color:var(--kor2)}
-.sig.ozel .etiket b{font-size:19px;color:var(--kor2)}
+.sig.ozel .etiket b{font-size:clamp(14px,3.6vw,18px);color:var(--altin)}
 .tabaka:has(.kalp){gap:clamp(6px,2vw,32px)}
-.tabaka:has(.kalp) .sig{width:clamp(66px,19vw,120px)}
-@media(max-width:600px){.sig.ozel .etiket b{font-size:16px}}
-.sig.ozel.birak .kag{box-shadow:0 0 16px 3px #ffffff55}
+.tabaka:has(.kalp) .sig{width:clamp(66px,19vw,112px)}
+.sig.ozel.birak .kag{box-shadow:0 0 16px 3px #ffffff66}
 .sig.ozel.birak .etiket b{color:#fff}
 .sig.ozel.kalp .kag{box-shadow:0 0 16px 3px #ff4a5e88}
-.sig.ozel.kalp .etiket b{color:#ff8a9a}
+.sig.ozel.kalp .etiket b{color:#ff9aaa}
 .sig.kilit{opacity:.45;cursor:not-allowed}
 .sig.kirik .govde{transform:rotate(-24deg);filter:brightness(1.4)}
-.istem{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;min-height:44px;margin:0;font-size:18px}
-.mod{font-size:14px;padding:2px 10px;border-radius:999px;background:#3a1a10;border:2px solid var(--mk);color:var(--kor2);white-space:nowrap}
-.elBas{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
-.elBas h3{font-size:22px;text-shadow:2px 2px 0 var(--mk)}
-.elBas span{color:var(--dim);font-size:15px}
-.el{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:10px}
-.kart{min-height:150px;display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:10px;text-align:left;border-radius:12px;border:2.5px solid var(--mk);background:linear-gradient(155deg,#8a2232 0 26%,#5e1520 26%);box-shadow:4px 4px 0 #000;cursor:pointer;transition:transform .15s,box-shadow .15s}
-.kart svg{width:28px;height:28px;stroke:var(--kor2);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-.kart b{font-family:"Grenze Gotisch",Georgia,serif;font-weight:800;font-size:19px;line-height:1.05;overflow-wrap:anywhere}
-.kart span{font-size:14px;line-height:1.2;color:#ead8d0}
-.kart:not(:disabled):hover{transform:translate(-2px,-4px);box-shadow:6px 8px 0 #000}
-.kart:disabled{opacity:.42;cursor:default}
-.kart.secili{box-shadow:0 0 0 3px var(--kor2),4px 4px 0 #000}
-.bos{margin:0;color:var(--dim);font-size:15px}
-.yet{margin:0;font-size:15px;color:var(--dim)}
-.gunluk{margin:0;padding:10px 14px 10px 30px;border-radius:12px;background:#22101a;border:2.5px solid var(--mk);box-shadow:4px 4px 0 #000;font-size:15px;color:#dccbc3;min-height:60px}
-.gunluk li:first-child{color:var(--ink)}
+.istem{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px 10px;min-height:38px;margin:0;padding:6px 14px;border:1px solid #a87b2c88;border-radius:999px;background:#120d10;text-align:center;font-weight:600;font-size:clamp(14px,3.6vw,16px);color:var(--dim)}
+.istem.sen{background:linear-gradient(#f3d685,#c99a3e);border-color:#f6dc8e;color:#1a1206;box-shadow:0 0 18px #e3bb5c55}
+.istem .btn{min-height:30px;padding:2px 12px;font-size:14px}
+.mod{font-size:13px;padding:1px 10px;border-radius:999px;background:#1a1206;border:1px solid var(--altin2);color:var(--altin);white-space:nowrap}
+.istem.sen .mod{background:#1a1206cc}
 @keyframes nabiz{50%{outline-color:transparent}}
-@media(max-width:420px){.olcer .ad{font-size:13px}}
 </style>
 <section class="masa" aria-label="Masa">
-  <div class="olcer" id="olcD"><span class="ad">Nikotina'nın ciğeri</span><span class="pipler" id="pipD"></span><span class="sayi" id="sayD">0/11</span></div>
   <div class="tabaka" id="tabaka" aria-label="Sigara tabakası"></div>
-  <p class="istem" id="istem">Bir sigara seç ve yak.</p>
-  <div class="olcer" id="olcP"><span class="ad">Senin ciğerin</span><span class="pipler" id="pipP"></span><span class="sayi" id="sayP">0/10</span></div>
-  <p class="yet" id="yet"></p>
-  <div class="elBas"><h3>Hile kartları</h3><span id="elSay">0/4</span></div>
+  <p class="istem" id="istem">Masaya otur.</p>
+  <div class="olcer" id="olcP"><span class="ad">Sen</span><span class="pipler" id="pipP"></span><span class="sayi" id="sayP">0/10</span></div>
+  <ol class="sonOlay" id="sonOlay" aria-label="Son olaylar"></ol>
+</section>
+
+<style>
+.elAlan{grid-area:el;display:grid;gap:4px}
+.elBas{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:14px;color:var(--dim)}
+.elBas b{font-family:Limelight,Georgia,serif;font-weight:400;color:var(--altin);font-size:16px}
+.el{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 8px;scrollbar-width:thin;scrollbar-color:#a87b2c #0c0a0b}
+.kart{flex:0 0 clamp(108px,30vw,132px);scroll-snap-align:start;min-height:122px;display:flex;flex-direction:column;align-items:flex-start;gap:3px;padding:9px 9px 8px;text-align:left;border-radius:6px;border:1px solid #2a1a10;background:var(--fil);color:#2a1a10;box-shadow:inset 0 0 0 3px var(--fil),inset 0 0 0 4px #b8892f,0 4px 0 #0008;cursor:pointer;transition:transform .15s,box-shadow .15s;touch-action:manipulation}
+.kart svg{width:24px;height:24px;stroke:#8a1a2e;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.kart b{font-family:Limelight,Georgia,serif;font-weight:400;font-size:16px;line-height:1.05;color:#1a1206}
+.kart span{font-size:13px;line-height:1.2;color:#4a3626}
+.kart:not(:disabled):hover{transform:translateY(-4px)}
+.kart:disabled{opacity:.4;cursor:default}
+.kart.secili{box-shadow:inset 0 0 0 3px var(--fil),inset 0 0 0 4px #b8892f,0 0 0 3px var(--altin),0 0 22px #e3bb5c88;transform:translateY(-4px)}
+.bos{margin:0;color:var(--dim);font-size:15px;padding:16px 4px}
+@media(min-width:960px) and (min-aspect-ratio:5/4){.el{flex-wrap:wrap;overflow:visible}.kart{flex-basis:140px;min-height:136px}}
+@media(max-height:700px) and (max-width:959px){.elBas{display:none}.kart{min-height:98px;padding:7px 8px 6px}.kart svg{width:20px;height:20px}.diyalog{min-height:62px;padding:16px 12px 8px}}
+</style>
+<section class="elAlan" aria-label="Hile kartları">
+  <div class="elBas"><b>Hile kartları</b><span id="elSay">0/4</span></div>
   <div class="el" id="el"></div>
-  <ol class="gunluk" id="gunluk" aria-label="Olaylar"></ol>
 </section>
 </main>
 
 <style>
-.perde{position:fixed;inset:0;z-index:20;display:flex;padding:16px;background:#0a0406d9;backdrop-filter:blur(3px);overflow-y:auto}
+.perde{position:fixed;inset:0;z-index:20;display:flex;padding:16px;background:#070506e6;backdrop-filter:blur(3px);overflow-y:auto}
 .perde[hidden]{display:none}
-.pano{margin:auto;width:min(680px,100%);background:radial-gradient(circle,#ff6b2c22 1.3px,transparent 1.8px) 0 0/10px 10px,#2b1117;border:3px solid var(--mk);border-radius:20px;padding:clamp(20px,4vw,36px);box-shadow:8px 8px 0 #000}
-.pano h2{font-size:clamp(40px,9vw,72px);color:var(--kor2);text-shadow:3px 3px 0 var(--mk)}
-.pano h2.orta{font-size:clamp(34px,7vw,52px)}
-.pano h3{font-size:24px;margin-top:18px;color:var(--kor2);text-shadow:2px 2px 0 var(--mk)}
+#defter,#kurallar,#menu{z-index:30}
+#baslik{background:#070506b8}
+.pano{position:relative;margin:auto;width:min(680px,100%);background:#120d10;border:1px solid var(--altin);border-radius:4px;padding:clamp(22px,4vw,38px);box-shadow:inset 0 0 0 5px #120d10,inset 0 0 0 6px #a87b2c88,0 24px 70px #000c}
+.pano::before{content:"";position:absolute;left:50%;top:-1px;width:120px;height:14px;transform:translateX(-50%);background:radial-gradient(circle at 50% 0,var(--altin) 0 5px,transparent 6px),repeating-conic-gradient(from 90deg at 50% 0,#e3bb5c 0 6deg,transparent 6deg 15deg);clip-path:polygon(0 0,100% 0,50% 100%)}
+.pano h2{font-size:clamp(40px,9vw,70px);color:var(--altin);text-shadow:0 0 22px #e3bb5c55}
+.pano h2.orta{font-size:clamp(32px,7vw,50px)}
+.pano h3{font-size:22px;margin-top:20px;color:var(--altin)}
 .pano p{margin:10px 0}
-.alt{color:var(--dim);font-size:18px;margin-top:6px}
+.alt{color:var(--dim);font-size:18px;margin-top:8px}
 .sira{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
 .sonlar{list-style:none;padding:0;margin:8px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13em),1fr));gap:8px}
-.sonlar li{padding:8px 12px;border-radius:10px;border:2px solid var(--mk);background:#1b0c10;font-size:15px;line-height:1.25;box-shadow:3px 3px 0 #000}
-.sonlar li b{display:block;font-family:"Grenze Gotisch",Georgia,serif;font-size:18px}
-.sonlar li.yok{color:#8f7c80}
-.sonlar li.yok b{color:#7f6d70}
+.sonlar li{padding:8px 12px;border-radius:3px;border:1px solid #a87b2c66;background:#0c0a0b;font-size:15px;line-height:1.25}
+.sonlar li b{display:block;font-family:Limelight,Georgia,serif;font-weight:400;font-size:18px;color:var(--fil)}
+.sonlar li.yok{color:#8f7f6a}
+.sonlar li.yok b{color:#7a6a58}
 .kural li{margin:6px 0}
 .tablo{width:100%;border-collapse:collapse;font-size:16px;margin-top:6px}
-.tablo td{padding:5px 6px;border-bottom:2px solid var(--mk);vertical-align:top}
+.tablo td{padding:6px;border-bottom:1px solid #a87b2c55;vertical-align:top}
 .tablo td:last-child{text-align:right;font-weight:600}
 .tablo.kartlar td:last-child{text-align:left;font-weight:400}
 .secim{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,11em),1fr));gap:10px;margin-top:16px}
-.secim .kart{min-height:120px}
-.sonTur{font-size:15px;color:var(--kor);margin:0 0 6px}
+.secim .kart{flex:none;min-height:120px}
+.sonTur{font-size:15px;color:var(--kor2);margin:0 0 6px;font-weight:600}
 .korSec{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:14px}
 .korSec[hidden]{display:none}
 .korSec button{min-width:44px}
-.korSec button[aria-pressed=true]{background:var(--kor);color:#1b0905;border-color:var(--kor)}
+.korSec button[aria-pressed=true]{background:linear-gradient(#f3d685,#c99a3e);color:#1a1206}
 .korSec small{flex-basis:100%;color:var(--dim);font-size:14px}
 .defterListe{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14em),1fr));gap:10px;margin-top:14px}
-.ustK{display:grid;gap:4px;align-content:start;padding:12px;border-radius:12px;border:2px solid var(--mk);background:#1b0c10;box-shadow:4px 4px 0 #000}
-.ustK b{font-family:"Grenze Gotisch",Georgia,serif;font-size:19px;line-height:1.05}
-.ustK span{font-size:15px;line-height:1.25;color:#e3d2ca}
+.ustK{display:grid;gap:4px;align-content:start;padding:12px;border-radius:3px;border:1px solid #a87b2c66;background:#0c0a0b}
+.ustK b{font-family:Limelight,Georgia,serif;font-weight:400;font-size:18px;color:var(--fil)}
+.ustK span{font-size:15px;line-height:1.25;color:#e3d2b8}
 .ustK small{font-size:13px;color:var(--dim)}
 .ustK .btn{justify-self:start;margin-top:4px}
-.kulBuyuk{font-family:"Grenze Gotisch",Georgia,serif;font-size:30px;color:var(--kor2)}
+.kulBuyuk{font-family:Limelight,Georgia,serif;font-size:30px;color:var(--altin)}
 .kapilar{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14em),1fr));gap:12px;margin-top:16px}
-.kapi{display:grid;gap:6px;align-content:start;text-align:left;padding:18px;border-radius:60px 60px 8px 8px;cursor:pointer;min-height:180px;border:3px solid var(--mk);box-shadow:5px 5px 0 #000;background:linear-gradient(90deg,#3a2a30 0 62%,#241a1e 62%)}
-.kapi.kizil{background:linear-gradient(90deg,#8a1a26 0 62%,#55101a 62%)}
-.kapi b{font-family:"Grenze Gotisch",Georgia,serif;font-size:26px;line-height:1.05;margin-top:14px}
-.kapi span{font-size:15px;line-height:1.3;color:#ead8d0}
-.kapi:hover{box-shadow:0 0 0 3px var(--kor2),5px 5px 0 #000}
-.kazanc{font-size:18px;color:var(--kor2);margin:8px 0}
+.kapi{display:grid;gap:6px;align-content:start;text-align:left;padding:22px 18px 18px;border-radius:90px 90px 4px 4px;cursor:pointer;min-height:190px;border:1px solid var(--altin);background:repeating-conic-gradient(from 0deg at 50% 100%,#e3bb5c14 0 4deg,transparent 4deg 12deg),#17110f;box-shadow:inset 0 0 0 4px #17110f,inset 0 0 0 5px #a87b2c88}
+.kapi.kizil{background:repeating-conic-gradient(from 0deg at 50% 100%,#ff6b2c1c 0 4deg,transparent 4deg 12deg),#3a0a14}
+.kapi b{font-family:Limelight,Georgia,serif;font-weight:400;font-size:26px;line-height:1.05;margin-top:22px;color:var(--altin)}
+.kapi span{font-size:15px;line-height:1.3;color:#ead8c0}
+.kapi:hover{box-shadow:inset 0 0 0 4px #17110f,inset 0 0 0 5px var(--altin),0 0 24px #e3bb5c44}
+.kazanc{font-size:18px;color:var(--altin);margin:8px 0;font-weight:600}
+.yet{margin:6px 0 0;font-size:15px;color:var(--ink)}
+.gunluk{margin:6px 0 0;padding:10px 14px 10px 30px;border-radius:3px;background:#0c0a0b;border:1px solid #a87b2c66;font-size:15px;color:#dccbb0;min-height:60px}
+.gunluk li:first-child{color:var(--ink)}
 </style>
 <div class="perde" id="baslik">
   <div class="pano">
     <h2>Öksüren Tanrıça</h2>
-    <p class="alt">Cehennemin sigara salonu Külhane'de, bir duman sukkubusuyla düello.</p>
-    <p>Son hatırladığın şey bir çakmağın çıtırtısıydı. Gözlerini Külhane'de açıyorsun. Karşında gümüş saçlı, kor gözlü, yarasa kanatlı bir sukkubus oturuyor: <b>Nikotina</b>. Ruhları öpücükle değil, dumanla çeker.</p>
-    <p>Kural basit. Masada birbirinin aynısı üç sigara var. Önce sen birini yakarsın, sonra o. Ciğerini önce dolduran ruhunu öksürür. O kaybederse yuttuğu ruhlardan birini öksürür; sen kaybedersen ruhun onun nefesinde kalır. Her ölüm bir kül bırakır, kül de bir sonraki geceyi kolaylaştırır.</p>
+    <p class="alt">Cehennemin caz kulübü Külhane'de, bir duman sukkubusuyla düello.</p>
+    <p>Son hatırladığın şey bir çakmağın çıtırtısıydı. Gözlerini Külhane'de açıyorsun: altın kemerler, kadife perdeler, bir yerlerde çalan bir trompet. Karşında gümüş saçlı, kor gözlü, yarasa kanatlı bir sukkubus oturuyor: <b>Nikotina</b>. Ruhları öpücükle değil, dumanla çeker.</p>
+    <p>Kural basit. Masaya üç sigara gelir; güçlerini bir an görürsün, sonra kapanıp karıştırılırlar. Önce sen birini yakarsın, sonra o. Ciğerini önce dolduran ruhunu öksürür. Her ölüm bir kül bırakır, kül de bir sonraki geceyi kolaylaştırır.</p>
     <div class="korSec" id="korSec" hidden><span>Kor seviyesi:</span><button class="btn kucuk" data-kor="0" aria-pressed="true">0</button><button class="btn kucuk" data-kor="1" aria-pressed="false">1</button><button class="btn kucuk" data-kor="2" aria-pressed="false">2</button><button class="btn kucuk" data-kor="3" aria-pressed="false">3</button><small>Her kor seviyesi Nikotina'yı güçlendirir ve kazandığın külü %25 artırır.</small></div>
     <div class="sira"><button class="btn ana" id="oturBtn">Masaya otur</button><button class="btn" id="defterBtn">Kara Defter</button><button class="btn" id="kuralBtn2">Nasıl oynanır</button></div>
     <h3 id="sonBaslik">Bulunan sonlar</h3>
@@ -525,19 +601,30 @@ button{font:inherit;color:inherit}
   </div>
 </div>
 
+<div class="perde" id="menu" hidden>
+  <div class="pano">
+    <h2 class="orta">Menü</h2>
+    <h3>Yeteneklerin</h3>
+    <p class="yet" id="yet">Henüz yeteneğin yok.</p>
+    <h3>Son olaylar</h3>
+    <ol class="gunluk" id="gunluk" aria-label="Olaylar"></ol>
+    <div class="sira"><button class="btn ana" id="menuKapat">Masaya dön</button><button class="btn" id="kuralBtn">Kurallar</button><button class="btn" id="sesBtn" aria-pressed="true">Ses açık</button></div>
+  </div>
+</div>
+
 <div class="perde" id="kurallar" hidden>
   <div class="pano">
     <h2 class="orta">Nasıl oynanır</h2>
     <ul class="kural">
-      <li>Her tur tabakaya birbirinin aynısı görünen üç sigara gelir. Güçleri gizlidir.</li>
+      <li>Her tur tabakaya üç sigara gelir. Güçleri kısa bir süre gösterilir, sonra sigaralar kapanıp karıştırılır. Gözünü ayırma: üst katlarda karıştırma hızlanır, sigaralar üçü birden döner ve sahte hamleler gelir. Nikotina karıştırmadan sonra da hile yapabilir.</li>
       <li>Önce sen birini seçip yakarsın, sonra Nikotina kalanlardan birini. Artan sigara çöpe gider ve gücü açılır.</li>
       <li>İçtiğin sigaranın gücü ciğerine duman olarak eklenir. Dumanı sınıra ulaşan öksürür ve düelloyu kaybeder.</li>
-      <li>Her tur bir hile kartı çekersin. Dumanın yarıyı geçince başın döner ve kurallar gevşer: iki kart çekersin.</li>
+      <li>Her tur bir hile kartı çekersin. Dumanın yarıyı geçince başın döner ve kurallar gevşer: iki kart çekersin. Kartlara dokunarak oynarsın; telefonda kart sırasını yana kaydırabilirsin.</li>
       <li>Dört kat var. Nikotina her katta daha dayanıklı ve daha kurnaz olur. O da hile yapar: tabakaya puro sıkıştırır, hafif sigarayı ezberler, yüzüne duman öpücüğü üfler.</li>
       <li>Kazandığın her düellodan sonra bir yetenek seçersin, sonra iki kapıdan birini. Kızıl Kapı daha zor bir düello ama kazanırsan iki yetenek ve ekstra kül verir.</li>
       <li>Oyun her bittiğinde kül kazanırsın. Kara Defter'de külü kalıcı güçlere, yeni kartlara ve yeni yeteneklere harcarsın. Son sigaraya ilk kez ulaştığında Kor seviyeleri açılır.</li>
-      <li>On son var. Bazıları nasıl kaybettiğine, bazıları nasıl kazandığına bağlı. "Bırak" sigarasını seçebilmek için son düelloyu dumanın sınırın %70'ini aşmadan bitirmen gerekir.</li>
-      <li>Kül ve bulunan sonlar bu tarayıcıda saklanır.</li>
+      <li>On son var. Bazıları nasıl kaybettiğine, bazıları nasıl kazandığına bağlı. "Bırak" sigarasını seçebilmek için son düelloyu dumanın sınırın %80'ini aşmadan bitirmen gerekir.</li>
+      <li>Kül ve bulunan sonlar bu tarayıcıda saklanır. Nikotina'nın konuşma kutusuna dokunursan yazı hemen tamamlanır.</li>
     </ul>
     <h3>Sigaralar</h3>
     <table class="tablo"><tbody>
@@ -575,7 +662,7 @@ button{font:inherit;color:inherit}
     <p>Merdivenin sonunda iki kapı var. Arkalarında aynı sukkubus bekliyor, ama aynı ruh hâlinde değil.</p>
     <div class="kapilar">
       <button class="kapi" data-kapi="sakin"><b>Sakin Kapı</b><span>Nikotina her zamanki gibi. Ek ödül yok.</span></button>
-      <button class="kapi kizil" data-kapi="kizil"><b>Kızıl Kapı</b><span>Nikotina'nın sınırı +2, daha sık hile yapar, hafif sigarayı daha iyi bulur. Kazanırsan iki yetenek seçersin ve +8 kül alırsın.</span></button>
+      <button class="kapi kizil" data-kapi="kizil"><b>Kızıl Kapı</b><span>Nikotina'nın sınırı +2, daha sık hile yapar, karıştırma hızlanır. Kazanırsan iki yetenek seçersin ve +8 kül alırsın.</span></button>
     </div>
   </div>
 </div>
@@ -598,22 +685,22 @@ button{font:inherit;color:inherit}
 /*MOTOR*/
 const TIPS=[{ad:"Mentol Hayalet",v:0},{ad:"İnce Hafif",v:1},{ad:"Kırmızı Paket",v:2},{ad:"Ağır Sert",v:3},{ad:"Filtresiz Sarma",v:4},{ad:"Cehennem Purosu",v:6}];
 const KATLAR=[
- {ad:"Lobi",maxD:11,his:.45,hile:.15,w:[2,3,3,3,2,0]},
- {ad:"Arka Oda",maxD:13,his:.62,hile:.3,w:[2,2,3,3,3,1]},
- {ad:"Kazan Dairesi",maxD:16,his:.72,hile:.4,w:[1,2,3,3,3,2]},
- {ad:"Kül Tahtı",maxD:18,his:.82,hile:.5,w:[1,2,2,3,3,3]}];
+ {ad:"Lobi",maxD:15,his:.45,hile:.15,w:[2,3,3,3,2,0]},
+ {ad:"Arka Oda",maxD:19,his:.62,hile:.3,w:[2,2,3,3,3,1]},
+ {ad:"Kazan Dairesi",maxD:23,his:.72,hile:.4,w:[1,2,3,3,3,2]},
+ {ad:"Kül Tahtı",maxD:26,his:.82,hile:.5,w:[1,2,2,3,3,3]}];
 const KART={
  kokla:{ad:"Kokla",t:"Bir sigaranın gücünü gör.",hedef:1,w:22},
  sondur:{ad:"Söndür",t:"Bir sigarayı masadan kaldır.",hedef:1,w:14},
- pencere:{ad:"Pencere Aç",t:"Dumanın 2 azalır.",w:12},
- buz:{ad:"Buz Kıracağı",t:"Elini masaya sapla: dumanın 3 azalır ama bu düello sınırın 1 düşer.",w:10},
- nane:{ad:"Nane Şekeri",t:"Yakacağın sigaranın gücü yarıya iner.",w:12},
+ pencere:{ad:"Pencere Aç",t:"Duman −2.",w:12},
+ buz:{ad:"Buz Kıracağı",t:"Elini sapla: duman −3, ama bu düello sınırın −1.",w:10},
+ nane:{ad:"Nane Şekeri",t:"Yakacağın sigara yarı güçte.",w:12},
  filtre:{ad:"Filtresiz İkram",t:"Nikotina'nın sıradaki sigarası +2.",w:13},
  sen:{ad:"Hanımlar Önce",t:"Bu tur Nikotina önce seçer.",w:11},
  zincir:{ad:"Zincirleme",t:"Nikotina artan sigarayı da içer.",w:6},
- paket:{ad:"Yeni Paket",t:"Tabakadaki sigaraları yenile.",w:8},
- fal:{ad:"Fal Bak",t:"Tabakadaki bütün sigaraları gör.",w:6,kilit:"fal"},
- ayna:{ad:"Ayna",t:"Bu tur Nikotina seçmez; senin yaktığının gücü kadar duman çeker.",w:7,kilit:"ayna"}};
+ paket:{ad:"Yeni Paket",t:"Tabakayı yenile, yeniden karıştır.",w:8},
+ fal:{ad:"Fal Bak",t:"Bütün sigaraları gör.",w:6,kilit:"fal"},
+ ayna:{ad:"Ayna",t:"Nikotina seçmez; senin yaktığının aynısını çeker.",w:7,kilit:"ayna"}};
 const YETENEK={
  demir:{ad:"Demir Ciğer",t:"Duman sınırın kalıcı olarak +2."},
  burun:{ad:"Tazı Burnu",t:"Her tur sigaralardan birinin gücü kendiliğinden görünür."},
@@ -634,7 +721,7 @@ const UST=[
  {id:"atesdili",ad:"Ateş Dili yeteneği",t:"Yetenek havuzuna Ateş Dili eklenir: Nikotina her düelloya 2 dumanla başlar.",max:1,fiyat:[25]}];
 let R=Math.random;
 const agirlikli=w=>{const t=w.reduce((a,b)=>a+b,0);let x=R()*t;for(let i=0;i<w.length;i++){x-=w[i];if(x<0)return i}return w.length-1};
-const yeniOyun=(u,kor)=>{const ust=Object.assign({},u||{});return {faz:"baslik",kat:0,ruh:0,yet:[],ust,kor:kor||0,maxP:10+(ust.ciger||0),yara:0,p:0,d:0,el:[],sig:[],m:{},tur:0,turSay:0,kartSay:0,katKart:0,buzSay:0,elit:false,elitKaz:0,ekSecim:0,sonKullan:false,muskaKullan:false,dIcti:false,log:[],soz:"",mood:"idle",secenek:[],sonId:null,birakOk:false,kazanc:0,yeniSon:false}};
+const yeniOyun=(u,kor)=>{const ust=Object.assign({},u||{});return {faz:"baslik",kat:0,ruh:0,yet:[],ust,kor:kor||0,maxP:10+(ust.ciger||0),yara:0,p:0,d:0,el:[],sig:[],m:{},tur:0,turSay:0,kartSay:0,katKart:0,buzSay:0,elit:false,elitKaz:0,ekSecim:0,sonKullan:false,muskaKullan:false,dIcti:false,log:[],soz:"",mood:"idle",secenek:[],sonId:null,birakOk:false,kazanc:0,yeniSon:false,onizle:false}};
 const kat=S=>KATLAR[S.kat];
 const mP=S=>S.maxP-(S.yara||0);
 const dSinir=S=>kat(S).maxD+(S.elit?2:0)+(S.kor||0);
@@ -679,38 +766,49 @@ const sleep=ms=>new Promise(r=>setTimeout(r,AZ?ms*.4:ms));
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const rasgele=a=>a[Math.floor(Math.random()*a.length)];
 
-const GIRIS=["İlk gelişin mi? Ne tatlı. Önce hafiflerden başlayalım, sonra ruhunu tadarım~","Arka odada kurallar biraz... esnektir. Yaklaş, ısırmam. Çok.","Kazan dairesinde duman hiç dağılmaz. Nefesini tutabildiğin kadar tut, tatlım.","Kimse buraya kadar gelmemişti. Seni artık bırakmam, biliyorsun değil mi?"];
-const GIRIS_ELIT="Kızıl kapıyı mı seçtin? Cesur... ya da aptal. İkisi de iştahımı açıyor~";
+const GIRIS=[
+ ["Yeni bir yüz. Lobide herkes ilk sigarasını titreyerek yakar. Sen de titriyor musun, tatlım?","Otur. Paltonu bırak, ruhunu bırakma… henüz.","Burada saatler işlemez, sadece külleri sayarız. Seninkini saymaya başlayalım mı?"],
+ ["Arka oda. Burada kurallar perde gibidir: aralarsın, arkasından başka bir kural çıkar.","Bir ruh eksildim, senin sayende. Kızgın değilim. Sadece… acıktım.","Trompetçi susmamı söyledi. Sustum mu? Kimseyi dinlemem, tatlım. Seni belki."],
+ ["Burada eskiden bir ocak yanardı. Ekmek kokardı. Şimdi sadece duman kokuyor… ve sen.","Ellerin üşüyor mu? Bir zamanlar evleri ısıtırdım. Şimdi sadece ciğerleri.","Kazan dairesinde nefesini tutarsan kazan duyar. Ben de duyarım. Kalbin çok gürültülü."],
+ ["Tahtıma kadar geldin. Kimse gelmemişti. Seni şimdi bırakırsam bu bana ne söyler, ha?","Bu tahtın altında yüz yıllık kül var. Hepsi bir zamanlar benim için yanmıştı.","Son kat. Burada yalan söylemem: seni istiyorum. Ruhunu, nefesini, hepsini."]];
+const GIRIS_ELIT=["Kızıl kapıyı seçtin. Ya cesursun ya da benden hoşlanıyorsun. İkisi de affedilmez.","Kızıl oda en sevdiğimdir. Burada kimse temiz çıkmaz, ben dahil."];
+const KAZAN=[
+ ["Öhö— öhö! Peki, al bir ruh. Bir postacıydı; mektuplarını hiç okumadım. Okumalı mıydım?","Öksürdüm. Bunu kimseye anlatma. Anlatırsan seni bulurum. …Zaten bulurum."],
+ ["Öhö… Bu ruh bir terziydi. Bana bu elbiseyi dikmişti. Yakışmış, değil mi? Söyle yakışmış.","Bir ruh daha gitti. Ağır değildi. Sadece eskiydi. Benim gibi."],
+ ["Öhö… Bu ruh bir fırıncıydı. Ekmeğin kokusunu hatırlıyorum. Hatırlamamalıyım.","Kazanın sesi kesildi. Bir zamanlar bu ateş benimdi, biliyor musun? Gerçek ateş."],
+ ["Öhö… Son ruhum. Bu ruh… bu ruh benimdi sanırım. Adımın Nikotina olmadığı zamanlardan."]];
 const SOZ={
- pDusuk:["Şanslı ellerin var... sinir bozucu derecede.","Hıh. Hafif bir şeyle mi kurtardın kendini?","Bana bakmayı bırakırsan belki şansın döner~"],
- pOrta:["Güzel çektin. Yakışıyor sana~","Dumanı üflerken çok ciddi görünüyorsun.","Dudaklarına iyi oturdu... kıskandım bile~"],
- pYuksek:["Ahh, o sertti değil mi? Gözlerin sulandı~","Öksürme sakın. Daha yeni başlıyoruz.","O nefesin tadı ruhuna kadar indi, hissettim~"],
- pYakin:["Öksürük geliyor mu? Gel, yaslan bana~","Ciğerin doldu dolacak... ruhunun kokusunu alıyorum.","Son nefesini bana ver tatlım. Söz, nazik olacağım~"],
- dDusuk:["Mmm, hafif. Teşekkürler tatlım.","Bu benim için su gibi."],
- dOrta:["Fena değil. Sıra yine sende~","Duman tatlı bu gece."],
- dYuksek:["Kh— kim koydu bunu buraya?!","Öhö... hiç de sert değildi. Hiç."],
- dYakin:["Başım... dönüyor... ama bırakmam!","Bekle... dünya mı dönüyor, ben mi?"],
- kokla:"Koklamak hile sayılır mı? ...Sayılmaz. Bu seferlik.",
- fal:"Fal mı bakıyorsun? Kaderinde ben varım, söylemiş miydim?",
- sondur:"Hey! O benimdi belki de!",
- pencere:"Pencereyi kapat! Dumanım kaçıyor!",
- buz:"Kendi elini mi... Delisin sen. Ama gözlerin açıldı, değil mi~? Kan bile dumanlı kokuyor.",
- nane:"Nane şekeri mi? Çocuk musun sen?",
- filtre:"Filtresini mi kopardın? Ne kaba... hoşuma gitti.",
- sen:"Hanımlar önce mi? Ne centilmen~",
- zincir:"İkisini birden mi? Beni boğmaya mı çalışıyorsun?!",
- paket:"Yeni paket mi? Cömertsin.",
- ayna:"Ayna mı? Kendimi görmeyi severim ama... bu ne demek oluyor?",
- aynaIc:"Senin dudaklarının değdiğini çekmek... fena değilmiş. Öhö.",
- zincirIc:"Öhö... zincirleme... bu haksızlık...",
- muska:"Bu muska da ne?! Hilemi yuttu... sinir bozucu.",
- kazan:"Öhö— öhö! Lanet olsun... Al bakalım, bir ruh. Ama bir sonraki katta benimsin.",
- kaybet:"Yakaladım seni. Ruhun artık benim nefesimde~",
- final:"Dört ruh... bütün ruhlarım gitti. Son bir sigara kaldı tatlım. Hangisini yakacaksın?",
- finalKalp:"Tahtımın önünde tek bir hile bile yapmadın, değil mi? Kimse... kimse bana bunu yapmamıştı. Son bir sigara kaldı. Seç.",
- titrek:"Titreyen ellerle mi bırakacaksın? Dene istersen~ ...yapamazsın.",
- sonNefes:"Hâlâ ayakta mısın? İnatçı şey..."};
-const HILE={puro:"Tabakaya bir Cehennem Purosu sıkıştırdım. Hangisi acaba~?",ezber:"Bu tabakayı ezbere biliyorum tatlım. Bu tur hafif olanı ben alacağım~",derin:"Bir saniye... derin bir nefes. Ahh, ciğerlerim yenilendi.",ufle:"Fuuu~ Yüzüne dumanımı üfledim. Sukkubus öpücüğü sayılır, kızmadın değil mi?"};
+ pDusuk:["Hafif bir sigara ve kendini beğenmiş bir gülümseme. İkisi de geçici, tatlım.","Şans sana yakışıyor. Ama ben şansı da içerim.","Mentolle mi sıyırdın? Sevimli. Bir dahakine o kadar sevimli olmayacak.","Bana bakmayı bırakırsan belki şansın döner. Bırakamazsın ama, değil mi?"],
+ pOrta:["Dumanını izlemek hoş. Yavaş, düşünceli… neredeyse benim gibi.","Fena değil. Ciğerlerin şimdilik sana sadık.","Dudakların sigarayı tutmayı biliyor. Bunu bir yere not ettim.","Orta karar bir duman, orta karar bir ruh. Seni biraz daha zorlamam gerek."],
+ pYuksek:["Ahh, o sertti. Gözlerin sulandı. Ağlayanlara zaafım var, biliyor muydun?","Öksürme. Daha değil. Seni bu kadar erken kaybetmek ayıp olur.","Boğazında yanan şey ben miyim? Alışırsın. Herkes alışır."],
+ pYakin:["Ciğerin dolmak üzere. Bir sır vereyim mi? Öksürdüğünde acımayacak. Sadece bitecek.","Nefesin titriyor. Gel, yaslan. Son nefesini kimseye verme, bana ver.","Bu kadar yaklaşıp kaçacağını sanma. Ben kaçanları en çok severim."],
+ dDusuk:["Mmm. Hafif. Tıpkı senin “şans” dediğin şey gibi.","Bunu bana sen mi bıraktın? Ne kibar. Ya da ne aptal.","Kolay gelen duman, kolay gelen ruh gibidir. Tadını bile almazsın."],
+ dOrta:["Duman tatlı bu gece. Sende ne var ki her şeyi tatlandırıyorsun?","Sıra sende. Acele etme; ben beklemeyi sonsuzlukta öğrendim.","Hmm. Ne iyi ne kötü. Senin gibi bir akşam."],
+ dYuksek:["Kh— kim koydu bunu tabakaya? …Sen değil misin? Daha da kötü.","Öhö. Hiç sert değildi. Gözlerim sadece… dumandan sulanıyor.","Bu sigara bana yanık ekmek kokusunu hatırlattı. Neyse. Neyse dedim."],
+ dYakin:["Başım dönüyor. Bu bir şey ifade etmez; ben dönmeyi severim.","Bekle. Dünya mı eğiliyor, sen mi bana yaklaşıyorsun?","Bırakmam. Duydun mu? Ciğerlerim kül olsa da seni bırakmam."],
+ kokla:["Burnunu tabakama sokmak kibarlık değil. Ama sana kızamıyorum.","Kokla bakalım. Dikkat et, bazı kokular insanı bırakmaz."],
+ fal:["Fal mı bakıyorsun? Kaderinde ben varım. Telveye bile sorabilirsin.","Bütün kartları açık oynamak… ne sıkıcı. Ne tehlikeli."],
+ sondur:["O sigarayı söndürdün. Birinin son nefesi olabilirdi.","Söndürmek… Bunu bana deneyen ilk kişi değilsin. Sonuncusu olabilirsin."],
+ pencere:["Pencereyi kapat! Dumanım üşüyor.","Temiz hava mı? Burada? Ne romantik bir yalan."],
+ buz:["Kendi elini mi deldin? Delisin… ama gözlerin açıldı, değil mi? Kanın bile dumanlı kokuyor.","Bunu benim için mi yaptın? Kimse bana kan sunmamıştı. Hem korktum hem… etkilendim."],
+ nane:["Nane şekeri. Öpüşmeden önce mi, öksürmeden önce mi?","Ağzındaki ferahlık bir dakika sürer. Ben bir ömür sürerim."],
+ filtre:["Filtresini koparıp bana mı uzattın? Ne kaba… Hoşuma gitti.","Çıplak bir sigara. Utanmaz. Tıpkı senin gibi."],
+ sen:["Önce ben mi seçeyim? Eski usul birisin. Eski usuller burada uzun yaşamaz.","Önce ben mi? Ne kibar. Ne kolay tuzağa düşüyorsun."],
+ zincir:["İkisini birden mi? Beni boğmaya mı çalışıyorsun, yoksa bu bir iltifat mı?","Zincir mi? Beni bağlamayı denediler. Zincirler eridi."],
+ paket:["Yeni paket. Yeni şans. Aynı son.","Cömertsin. Ya da sabırsız. İkisini de severim."],
+ ayna:["Ayna mı? Kendime bakmayı severim ama bu… başka bir şey.","Senin dudaklarının değdiğini mi çekeceğim? Hmm. Fena anlaşma değil."],
+ aynaIc:["Senin dudaklarının değdiği dumanı çektim. Bu sayılır mı? Bence sayılır.","Aynadaki ben öksürdü. Ben öksürmedim. Kayıtlara öyle geçsin."],
+ zincirIc:["Öhö… İki sigara üst üste. Kalbim değil, ciğerim çarpıyor.","Zincir… Haksızlık bu. Ama haksızlık benim işimdi, nereden öğrendin?"],
+ muska:["Bu muska da ne? Üstünde bir anne kokusu var. Sevmedim.","Hilemi yuttu. Muskalar bana hep küçük, inatçı mezar taşları gibi gelir."],
+ kaybet:["Yakaladım seni. Ruhun artık benim nefesimde~","Öksürdün. Şşş. Ağlama. Artık hiç yalnız kalmayacaksın.","İşte bu. Son nefesin en güzeliydi."],
+ final:["Dört ruh. Bütün ruhlarım. Sende bir sigara kaldı, bende sadece sen. Seç.","Sonuna geldik. Seçtiğin sigara sana kim olduğunu söyleyecek."],
+ finalKalp:["Tahtımda tek bir hile bile yapmadın. Kimse bana bunu yapmamıştı. Seç… ve kim olduğunu göster."],
+ titrek:["Titreyen ellerle mi bırakacaksın? Bırakmak sakin eller ister. Seninkiler hâlâ benim.","Bırak sigarasına uzanamıyorsun bile. Ciğerin hâlâ bana ait."],
+ sonNefes:["Hâlâ ayakta mısın? İnatçı şey. İnatçıları kırmayı ayrıca severim.","Dişlerini sıktın. Gördüm. O dişleri çok seveceğim."]};
+const HILE={puro:["Tabakaya bir Cehennem Purosu sıkıştırdım. Hangisi acaba? Bilmemek seni deli ediyor, değil mi?","Puro koydum. Havana'dan değil. Biraz daha aşağıdan."],ezber:["Bu tabakayı ezbere biliyorum. Sigaralar bana adlarını fısıldar.","Gözlerim kapalı da seçerim. Bu tur hafif olan benim."],derin:["Bir saniye. Derin bir nefes. Ahh. Ciğerlerim yeni gibi. Seninkiler değil tabii.","Dumanı havaya geri verdim. Hava da bana borçlu artık."],ufle:["Fuuu~ Yüzüne dumanımı üfledim. Sukkubus öpücüğü sayılır. Kızmadın değil mi?","Bir nefes hediye. Benden. Geri vermek zorunda değilsin, sadece taşı."]};
+const FINAL_SOZ={birak:["Ne yapıyorsun… Kırma onu. Kırarsan ben de… ben de kırılırım."],kalp:["Ağızlığımı geri ver… Kalbim neden böyle çarpıyor? Benim kalbim yoktu ki."],kal:["Benim için mi yaktın? Aptal. Sonsuza kadar aptal. …Benim aptalım."],daha:["Bir tane daha. Hep bir tane daha~ Biliyordum."]};
+let sonSec="";
+const sec=a=>{if(!Array.isArray(a))return a;if(a.length<2)return a[0];let x;do{x=a[Math.floor(Math.random()*a.length)]}while(x===sonSec);sonSec=x;return x};
 const HILE_LOG={puro:"Nikotina hile yaptı: sigaralardan biri artık Cehennem Purosu (6).",ezber:"Nikotina hile yaptı: bu tur hafif sigarayı kesin bulacak.",derin:"Nikotina hile yaptı: kendi dumanı −2.",ufle:"Nikotina yüzüne duman öpücüğü üfledi: +1 duman."};
 const OZEL={daha:"Bir Tane Daha",kal:"Onunla Kal",birak:"Bırak",kalp:"Kalbini Çal"};
 const SONLAR={
@@ -762,9 +860,9 @@ const SFX={
  kazan:()=>[392,494,587,784].forEach((f,i)=>ton(f,.4,.07,"sine",i*.12)),
  kaybet:()=>[330,277,233,196].forEach((f,i)=>ton(f,.55,.05,"triangle",i*.18))};
 
-const genis=matchMedia("(min-width:900px)");
-const kadraj=()=>$("#nik").setAttribute("viewBox",genis.matches?"0 24 400 536":"84 36 232 300");
-if(genis.addEventListener)genis.addEventListener("change",kadraj);kadraj();
+let yuzY=.3;
+const kadraj=()=>{const h=$(".sahne").getBoundingClientRect().height,n=$("#nik");const k=h<260?["104 60 192 230",.52]:h<470?["70 28 260 330",.46]:["0 24 400 536",.29];n.setAttribute("viewBox",k[0]);n.setAttribute("preserveAspectRatio","xMidYMin meet");yuzY=k[1]};
+const roS=new ResizeObserver(kadraj);roS.observe($(".sahne"));kadraj();
 const cv=$("#duman"),cx=cv.getContext("2d");let W=0,H=0,P=[];
 const boyut=()=>{const d=Math.min(window.devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=Math.round(W*d);cv.height=Math.round(H*d);cx.setTransform(d,0,0,d,0,0)};
 addEventListener("resize",boyut);boyut();
@@ -774,13 +872,16 @@ const kare=()=>{cx.clearRect(0,0,W,H);
  for(const p of P){p.x+=p.vx;p.y+=p.vy;p.r*=p.g;p.a*=.991;const gr=cx.createRadialGradient(p.x,p.y,0,p.x,p.y,p.r);gr.addColorStop(0,`rgba(216,206,212,${p.a})`);gr.addColorStop(1,"rgba(216,206,212,0)");cx.fillStyle=gr;cx.beginPath();cx.arc(p.x,p.y,p.r,0,7);cx.fill()}
  P=P.filter(p=>p.a>.004&&p.y+p.r>-60);requestAnimationFrame(kare)};
 if(!AZ)requestAnimationFrame(kare);
-const yuzPuf=(n,a)=>{const r=$(".iblis").getBoundingClientRect();puf(r.left+r.width*.55,r.top+r.height*(genis.matches?.38:.6),n,a)};
+const yuzPuf=(n,a)=>{const r=$(".iblis").getBoundingClientRect();puf(r.left+r.width*.55,r.top+r.height*yuzY,n,a)};
 
 const konus=(t,m)=>{S.soz=t;if(m)S.mood=m};
 const sarsil=()=>{const f=$("#flas"),o=$(".oyun");f.classList.remove("on");o.classList.remove("sars");void f.offsetWidth;f.classList.add("on");o.classList.add("sars")};
+const ucan=(t,x,y,c)=>{const d=document.createElement("div");d.className="ucanS "+(c||"");d.textContent=t;d.style.left=x+"px";d.style.top=y+"px";$("#ucan").appendChild(d);setTimeout(()=>d.remove(),1300)};
+const ucanEl=(sel,t,c)=>{const e=$(sel);if(!e)return;const r=e.getBoundingClientRect();ucan(t,r.left+r.width/2,r.top-6,c)};
+const bant=(t,c)=>{const d=document.createElement("div");d.className="bant "+(c||"");d.textContent=t;$("#ucan").appendChild(d);setTimeout(()=>d.remove(),1800)};
 const log=t=>{S.log.unshift(t);S.log=S.log.slice(0,4)};
 const kaydet=()=>{stabil=JSON.parse(JSON.stringify(S))};
-const goster=id=>{$(id).hidden=false;const b=$(id).querySelector("button:not([disabled])");if(b)b.focus()};
+const goster=id=>{const p=$(id);p.hidden=false;p.scrollTop=0;const b=p.querySelector("button:not([disabled])");if(b)b.focus({preventScroll:true})};
 const gizle=id=>{$(id).hidden=true};
 
 const olcer=(id,v,max)=>{$("#pip"+id).innerHTML=Array.from({length:max},(_,i)=>`<i class="${i<v?"d":""}"></i>`).join("");$("#say"+id).textContent=`${v}/${max}`;$("#olc"+id).classList.toggle("tehlike",v>=max*.7)};
@@ -789,28 +890,33 @@ const sigCiz=()=>{
  $("#tabaka").innerHTML=S.sig.map((c,i)=>{
   const govde='<span class="govde"><span class="kag"><span class="kor"></span></span><span class="filtre"></span></span>';
   if(c.oz){const kilit=c.oz==="birak"&&!S.birakOk;return `<button class="sig ozel ${c.oz} ${kilit?"kilit":""}" data-i="${i}" ${S.faz==="final"?"":"disabled"} aria-label="${OZEL[c.oz]}${kilit?", ellerin titriyor":""}">${govde}<span class="etiket"><b>${OZEL[c.oz]}</b>${kilit?"<small>Ellerin titriyor</small>":""}</span></button>`}
-  let lab="<b>?</b><small>Gizli</small>",al="gizli";
+  let lab="<b>?</b>",al="gizli";
   if(c.out){lab=c.acik?`<b>${deger(c)}</b><small>Söndürüldü · ${TIPS[c.k].ad}</small>`:"<b>×</b><small>Söndürüldü</small>";al="söndürüldü"}
   else if(c.kim){lab=`<b>+${c.deger}</b><small>${c.kim==="p"?"Sen":"Nikotina"} · ${TIPS[c.k].ad}</small>`;al=`${c.kim==="p"?"sen içtin":"Nikotina içti"}, +${c.deger}`}
-  else if(c.acik){lab=`<b>${deger(c)}</b><small>${TIPS[c.k].ad}</small>`;al=`${TIPS[c.k].ad}, güç ${deger(c)}`}
+  else if(c.acik||S.onizle){lab=`<b>${deger(c)}</b><small>${TIPS[c.k].ad}</small>`;al=`${TIPS[c.k].ad}, güç ${deger(c)}`}
   const gec=hedefGecerli(i);
-  const cls=["sig",c.acik?"acik":"",c.out?"out":"",c.kim?"icildi "+c.kim:"",hedef!==null&&gec?"hedef":"",c.k===5&&c.acik?"puro":""].join(" ");
+  const cls=["sig",c.acik?"acik":"",c.out?"out":"",c.kim?"icildi "+c.kim:"",hedef!==null&&gec?"hedef":"",c.k===5&&(c.acik||S.onizle)?"puro":"",S.onizle&&!c.acik&&!c.out&&!c.kim?"onizleme":""].join(" ");
   const pasif=S.faz!=="sec"||c.out||c.kim||(hedef!==null&&!gec);
   return `<button class="${cls}" data-i="${i}" ${pasif?"disabled":""} aria-label="Sigara ${i+1}: ${al}">${govde}<span class="etiket">${lab}</span></button>`}).join("")};
 const elCiz=()=>{
  $("#el").innerHTML=S.el.length?S.el.map((k,i)=>{const ok=S.faz==="sec"&&oynanir(S,k)&&(hedef===null||hedef===i);return `<button class="kart ${hedef===i?"secili":""}" data-k="${i}" ${ok?"":"disabled"}><svg viewBox="0 0 24 24" aria-hidden="true">${IK[k]}</svg><b>${KART[k].ad}</b><span>${KART[k].t}</span></button>`}).join(""):'<p class="bos">Elinde hile kartı yok. Her tur bir kart çekersin.</p>';
  $("#elSay").textContent=`${S.el.length}/${elMax(S)}`};
+let istemYazi="";
 const istemCiz=()=>{let t="";
  if(S.faz==="sec")t=hedef!==null?(S.el[hedef]==="kokla"?"Koklamak için bir sigara seç.":"Söndürmek için bir sigara seç."):(S.dIcti?"Nikotina seçti. Kalanlardan birini yak.":"Bir sigara seç ve yak.");
- else if(S.faz==="final")t=S.birakOk?"Son sigara. Hangisini seçeceksin?":"Son sigara. Ciğerin bırakmak için fazla dolu (sınırın %70'ini aştın); başka birini seç.";
- else if(S.faz==="mesgul")t="Duman yükseliyor…";
+ else if(S.faz==="final")t=S.birakOk?"Son sigara. Hangisini seçeceksin?":"Son sigara. Ciğerin bırakmak için fazla dolu (sınırın %80'ini aştın); başka birini seç.";
+ else if(S.faz==="mesgul")t=istemYazi||"Duman yükseliyor…";
  else t="Masaya otur ve ilk sigarayı bekle.";
  const mods=[];if(S.m.nane)mods.push("Nane Şekeri ağzında");if(S.m.filtre)mods.push("Filtresiz İkram hazır");if(S.m.zincir)mods.push("Zincirleme hazır");if(S.m.ayna)mods.push("Ayna hazır");if(S.m.ezber)mods.push("Nikotina tabakayı ezberledi");
+ $("#istem").className="istem"+(S.faz==="sec"||S.faz==="final"?" sen":"");
  $("#istem").innerHTML=`<span>${esc(t)}</span>${hedef!==null&&S.faz==="sec"?'<button class="btn kucuk" id="vazgec">Vazgeç</button>':""}${mods.map(m=>`<span class="mod">${esc(m)}</span>`).join("")}`};
 let sonMood=null,sonSoz=null,konusZ=null;
-const yuzGuncelle=()=>{const n=$("#nik"),m=S.mood||"idle";$("#soz").textContent=S.soz;
+let yaziZ=null;
+const yaz=t=>{const el=$("#soz"),d=$("#diyalog");clearInterval(yaziZ);d.classList.remove("bitti");if(AZ||!t){el.textContent=t||"";d.classList.add("bitti");return}
+ let i=0;el.textContent="";yaziZ=setInterval(()=>{i+=2;el.textContent=t.slice(0,i);if(i>=t.length){clearInterval(yaziZ);d.classList.add("bitti")}},26)};
+const yuzGuncelle=()=>{const n=$("#nik"),m=S.mood||"idle";
  if(m!==sonMood){n.dataset.mood=m;if(sonMood!==null&&!AZ){const z=n.querySelector(".zipla");z.classList.remove("pop");z.getBoundingClientRect();z.classList.add("pop")}sonMood=m}
- if(S.soz!==sonSoz){sonSoz=S.soz;if(!AZ&&S.soz){n.classList.add("konus");clearTimeout(konusZ);konusZ=setTimeout(()=>n.classList.remove("konus"),Math.min(2600,400+S.soz.length*30))}}};
+ if(S.soz!==sonSoz){sonSoz=S.soz;yaz(S.soz);if(!AZ&&S.soz){n.classList.add("konus");clearTimeout(konusZ);konusZ=setTimeout(()=>n.classList.remove("konus"),Math.min(2600,400+S.soz.length*30))}}};
 const render=()=>{
  const K=kat(S);
  $("#katAd").textContent=S.faz==="baslik"?"Külhane":[`Kat ${S.kat+1} · ${K.ad}`,S.elit?"Kızıl Kapı":"",S.kor?`Kor ${S.kor}`:""].filter(Boolean).join(" · ");
@@ -820,8 +926,10 @@ const render=()=>{
  olcer("D",S.d,dSinir(S));olcer("P",S.p,mP(S));
  yuzGuncelle();
  sigCiz();elCiz();istemCiz();
- $("#yet").textContent=[S.yet.length?"Yeteneklerin: "+S.yet.map(k=>YETENEK[k].ad).join(", "):"",S.yara?`Elindeki yara: sınırın bu düello −${S.yara}.`:""].filter(Boolean).join(" · ");
- $("#gunluk").innerHTML=S.log.map(t=>`<li>${esc(t)}</li>`).join("")};
+ document.body.classList.toggle("tehlike",(S.faz==="sec"||S.faz==="mesgul")&&S.p>=mP(S)*.7);
+ $("#yet").textContent=[S.yet.length?"Yeteneklerin: "+S.yet.map(k=>YETENEK[k].ad).join(", "):"",S.yara?`Elindeki yara: sınırın bu düello −${S.yara}.`:""].filter(Boolean).join(" · ")||"Henüz yeteneğin yok.";
+ $("#gunluk").innerHTML=S.log.map(t=>`<li>${esc(t)}</li>`).join("");
+ $("#sonOlay").innerHTML=S.log.slice(0,3).map(t=>`<li>${esc(t)}</li>`).join("")};
 const sonListe=()=>{const ids=Object.keys(SONLAR),n=ids.filter(k=>bulunan.includes(k)).length;
  const h=ids.map(k=>bulunan.includes(k)?`<li><b>${esc(SONLAR[k].ad)}</b>${esc(SONLAR[k].tur)}</li>`:`<li class="yok"><b>???</b>${esc(SONLAR[k].tur)} · ${esc(SONLAR[k].ip)}</li>`).join("");
  $("#sonListe").innerHTML=h;$("#sonListe2").innerHTML=h;$("#sonBaslik").textContent=`Bulunan sonlar · ${n}/${ids.length}`;$("#sonBaslik2").textContent=`Bulunan sonlar · ${n}/${ids.length}`};
@@ -832,40 +940,66 @@ const defterCiz=()=>{$("#defterKul").textContent=M.kul;
   return `<div class="ustK"><b>${esc(u.ad)}</b><span>${esc(u.t)}</span><small>Seviye ${lv}/${u.max}</small><button class="btn kucuk ${bitti?"":"ana"}" data-al="${u.id}" ${bitti||M.kul<f?"disabled":""}>${bitti?"Tamam":`Al · ${f} kül`}</button></div>`}).join("")};
 const satinAl=id=>{const u=UST.find(x=>x.id===id);if(!u)return;const lv=M.ust[id]||0;if(lv>=u.max)return;const f=u.fiyat[lv];if(M.kul<f)return;M.kul-=f;M.ust[id]=lv+1;metaKaydet();SFX.al();defterCiz();basCiz()};
 
-const tepkiP=v=>{if(S.p>=mP(S)*.7)konus(rasgele(SOZ.pYakin),"smug");else if(v>=4)konus(rasgele(SOZ.pYuksek),"smug");else if(v<=1)konus(rasgele(SOZ.pDusuk),"fluster");else konus(rasgele(SOZ.pOrta),"idle")};
-const tepkiD=v=>{if(S.d>=dSinir(S)*.75)konus(rasgele(SOZ.dYakin),"fluster");else if(v>=4)konus(rasgele(SOZ.dYuksek),"fluster");else if(v<=1)konus(rasgele(SOZ.dDusuk),"happy");else konus(rasgele(SOZ.dOrta),"idle")};
+const tepkiP=v=>{if(S.p>=mP(S)*.7)konus(sec(SOZ.pYakin),"smug");else if(v>=4)konus(sec(SOZ.pYuksek),"smug");else if(v<=1)konus(sec(SOZ.pDusuk),"fluster");else konus(sec(SOZ.pOrta),"idle")};
+const tepkiD=v=>{if(S.d>=dSinir(S)*.75)konus(sec(SOZ.dYakin),"fluster");else if(v>=4)konus(sec(SOZ.dYuksek),"fluster");else if(v<=1)konus(sec(SOZ.dDusuk),"happy");else konus(sec(SOZ.dOrta),"idle")};
 
 const icAnim=async(kim,i)=>{const el=$(`.sig[data-i="${i}"]`);SFX.cak();
  if(el){el.classList.add("yaniyor");const r=el.getBoundingClientRect();puf(r.left+r.width/2,r.top+16,14)}
  await sleep(260);SFX.cek();await sleep(760);
  if(kim==="d")yuzPuf(10,.18);
- return ic(S,kim,i)};
-const nikIc=async()=>{const j=nikSec(S);if(j<0)return false;await sleep(300);const f=S.m.filtre;const v=await icAnim("d",j);S.dIcti=true;
+ const v=ic(S,kim,i);if(el){const r=el.getBoundingClientRect();ucan("+"+v,r.left+r.width/2,r.top,kim==="p"?"sen":"")}return v};
+const nikIc=async()=>{const j=nikSec(S);if(j<0)return false;istemYazi="Nikotina seçiyor…";render();await sleep(300);const f=S.m.filtre;const v=await icAnim("d",j);S.dIcti=true;istemYazi="";
  log(`Nikotina ${TIPS[S.sig[j].k].ad} içti: +${v}${f?" (filtresiz)":""}.`);tepkiD(v);render();
  if(dOksur(S)){await kazan();return true}return false};
 
+const KAR=[{g:1200,n:5,d:260,r:0,f:0},{g:1000,n:7,d:200,r:.25,f:.15},{g:850,n:9,d:165,r:.35,f:.2},{g:700,n:11,d:140,r:.45,f:.25}];
+const bekle=ms=>new Promise(r=>setTimeout(r,ms));
+const sigEl=()=>[0,1,2].map(i=>$(`.sig[data-i="${i}"]`));
+const uc=(el,yol,d)=>{el.style.position="relative";el.style.zIndex=yol.z||"1";return el.animate(yol.k,{duration:d,easing:"ease-in-out",fill:"forwards"}).finished};
+const takas=async(a,b,d)=>{const E=sigEl(),A=E[a],B=E[b];SFX.kart();
+ if(A&&B){if(AZ){A.classList.add("takas");B.classList.add("takas");await bekle(d+350)}
+  else{const dx=B.getBoundingClientRect().left-A.getBoundingClientRect().left;
+   try{await Promise.all([uc(A,{z:"2",k:[{transform:"translate(0,0)"},{transform:`translate(${dx/2}px,-22px)`},{transform:`translate(${dx}px,0)`}]},d),uc(B,{k:[{transform:"translate(0,0)"},{transform:`translate(${-dx/2}px,18px)`},{transform:`translate(${-dx}px,0)`}]},d)])}catch(e){}}}
+ const x=S.sig[a];S.sig[a]=S.sig[b];S.sig[b]=x;render();if(AZ)await bekle(150)};
+const donus=async(yon,d)=>{const E=sigEl();SFX.kart();
+ if(E.every(Boolean)){if(AZ){istemYazi=yon>0?"Üçü birden sağa kaydı!":"Üçü birden sola kaydı!";render();sigEl().forEach(e=>e&&e.classList.add("takas"));await bekle(d+500)}
+  else{const X=E.map(e=>e.getBoundingClientRect().left),hedefX=i=>X[(i+yon+3)%3]-X[i];
+   try{await Promise.all(E.map((e,i)=>{const dx=hedefX(i),uzun=Math.abs(dx)>Math.abs(X[1]-X[0])*1.5;return uc(e,{z:uzun?"3":"1",k:[{transform:"translate(0,0)"},{transform:`translate(${dx/2}px,${uzun?-30:14}px)`},{transform:`translate(${dx}px,0)`}]},d*1.15)}))}catch(e){}}}
+ const o=S.sig.slice();for(let i=0;i<3;i++)S.sig[(i+yon+3)%3]=o[i];render();if(AZ){await bekle(150);istemYazi="Karıştırılıyor… gözünü ayırma!"}};
+const aldat=async(a,b,d)=>{const E=sigEl(),A=E[a],B=E[b];if(AZ||!A||!B)return;SFX.kart();
+ const dx=B.getBoundingClientRect().left-A.getBoundingClientRect().left;
+ try{await Promise.all([uc(A,{z:"2",k:[{transform:"translate(0,0)"},{transform:`translate(${dx*.45}px,-20px)`},{transform:"translate(0,0)"}]},d),uc(B,{k:[{transform:"translate(0,0)"},{transform:`translate(${-dx*.45}px,16px)`},{transform:"translate(0,0)"}]},d)])}catch(e){}
+ render()};
+const karistir=async()=>{const s0=S,k=KAR[S.kat],kor=S.kor||0,n=k.n+(S.elit?2:0)+2*kor,d=Math.max(90,Math.round(k.d*(S.elit?.85:1)*(1-.07*kor)));
+ S.onizle=true;istemYazi="Sigaraların gücüne iyi bak…";render();await bekle(k.g);if(S!==s0)return;
+ S.onizle=false;istemYazi="Karıştırılıyor… gözünü ayırma!";render();await bekle(250);
+ for(let t=0;t<n;t++){if(S!==s0)return;const z=Math.random(),a=Math.floor(Math.random()*3);let b=Math.floor(Math.random()*2);if(b>=a)b++;
+  const dd=Math.round(d*(.85+Math.random()*.3));
+  if(z<k.r)await donus(Math.random()<.5?1:-1,dd);else if(z<k.r+k.f&&!AZ)await aldat(a,b,dd);else await takas(a,b,dd)}
+ istemYazi=""};
 const turBasla=async()=>{
  S.tur++;S.turSay++;dagit(S);hedef=null;
  const n=S.p>=mP(S)/2?2:1,c=kartCek(S,n);
  if(n===2)log(c?`Başın dönüyor, kurallar gevşiyor: ${c} kart çektin.`:"Başın dönüyor ama elin dolu.");else log(c?`${S.tur}. tur: bir hile kartı çektin.`:`${S.tur}. tur: elin dolu, kart çekemedin.`);
  S.faz="mesgul";render();SFX.kart();
+ const s0=S;await karistir();if(S!==s0)return;
  if(hileVar(S)){
-  if(S.yet.includes("muska")&&!S.muskaKullan){S.muskaKullan=true;await sleep(400);log("Muska parladı: Nikotina'nın hilesi boşa gitti.");konus(SOZ.muska,"fluster");render();await sleep(700)}
-  else{const h=hileUygula(S);await sleep(500);konus(HILE[h],h==="derin"?"idle":"smug");log(HILE_LOG[h]);render();await sleep(900);
-   if(h==="ufle"){const o=pOksur(S);if(o===1){await kaybet("ufle");return}if(o===2){log("Son Nefes! Dişini sıktın, öksürüğü bastırdın.");konus(SOZ.sonNefes,"fluster")}}}}
+  if(S.yet.includes("muska")&&!S.muskaKullan){S.muskaKullan=true;await sleep(400);log("Muska parladı: Nikotina'nın hilesi boşa gitti.");konus(sec(SOZ.muska),"fluster");render();await sleep(700)}
+  else{const h=hileUygula(S);await sleep(500);konus(sec(HILE[h]),h==="derin"?"idle":"smug");log(HILE_LOG[h]);render();if(h==="ufle")ucanEl("#olcP","+1","sen");if(h==="derin")ucanEl("#olcD","−2","iyi");await sleep(900);
+   if(h==="ufle"){const o=pOksur(S);if(o===1){await kaybet("ufle");return}if(o===2){log("Son Nefes! Dişini sıktın, öksürüğü bastırdın.");konus(sec(SOZ.sonNefes),"fluster")}}}}
  S.faz="sec";render();kaydet()};
 
 const duelBasla=async()=>{
  S.p=0;S.d=S.yet.includes("atesdili")?2:0;S.tur=0;S.yara=0;S.katKart=0;S.sonKullan=false;S.muskaKullan=false;S.log=[];
  kartCek(S,2+(S.ust.cep||0)+(S.yet.includes("cep")?1:0));
- konus(S.elit?GIRIS_ELIT:GIRIS[S.kat],"smug");
+ konus(sec(S.elit?GIRIS_ELIT:GIRIS[S.kat]),"smug");bant(`Kat ${S.kat+1} · ${kat(S).ad}`,"kat");
  log(`Kat ${S.kat+1}, ${kat(S).ad}${S.elit?", Kızıl Kapı":""}: Nikotina'nın sınırı ${dSinir(S)}, seninki ${mP(S)}.`);
  if(S.d)log("Ateş Dili: Nikotina düelloya 2 dumanla başlıyor.");
  await turBasla()};
 
 const yetSecenek=()=>{S.secenek=yetHavuz(S).filter(k=>!S.yet.includes(k)).sort(()=>Math.random()-.5).slice(0,3+(S.ust.secim||0))};
 const kazan=async()=>{
- S.faz="mesgul";S.ruh++;if(S.elit)S.elitKaz++;konus(SOZ.kazan,"cough");SFX.oksur();log(`Nikotina öksürdü ve bir ruh tükürdü! (${S.ruh}/4)`);render();yuzPuf(30,.3);
+ S.faz="mesgul";S.ruh++;if(S.elit)S.elitKaz++;konus(sec(KAZAN[S.kat]),"cough");SFX.oksur();bant("Öksürdü!");log(`Nikotina öksürdü ve bir ruh tükürdü! (${S.ruh}/4)`);render();yuzPuf(30,.3);
  await sleep(2000);SFX.kazan();
  if(S.kat>=3){finalBasla();return}
  S.ekSecim=S.elit?1:0;yetSecenek();
@@ -880,17 +1014,17 @@ const odulSec=k=>{if(S.faz!=="odul"||!S.secenek.includes(k))return;SFX.kart();S.
 const kapiGoster=()=>{S.faz="kapi";$("#kapiUst").textContent=`Kat ${S.kat+2}'ye iniş · ${KATLAR[S.kat+1].ad}`;render();goster("#kapiEkran");kaydet()};
 const kapiSec=async t=>{if(S.faz!=="kapi")return;SFX.kart();S.elit=t==="kizil";gizle("#kapiEkran");S.kat++;S.faz="mesgul";await duelBasla()};
 
-const kaybet=async neden=>{S.faz="mesgul";SFX.oksur();konus(SOZ.kaybet,"happy");log("Öksürdün. Ruhun dumanla birlikte çıktı.");render();await sleep(2000);SFX.kaybet();
+const kaybet=async neden=>{S.faz="mesgul";SFX.oksur();bant("Öksürdün…","kan");konus(sec(SOZ.kaybet),"happy");log("Öksürdün. Ruhun dumanla birlikte çıktı.");render();await sleep(2000);SFX.kaybet();
  bitir(S.buzSay>=3?"kanli":neden==="ufle"?"opucuk":neden==="puro"?"puro":S.kat===0?"ilk":"ebedi")};
-const finalBasla=()=>{S.birakOk=S.p<=Math.floor(mP(S)*.7);S.sig=[{oz:"daha"},{oz:"kal"},{oz:"birak"}];if(S.katKart===0)S.sig.push({oz:"kalp"});
- S.faz="final";konus(S.katKart===0?SOZ.finalKalp:SOZ.final,"fluster");
+const finalBasla=()=>{S.birakOk=S.p<=Math.floor(mP(S)*.8);S.sig=[{oz:"daha"},{oz:"kal"},{oz:"birak"}];if(S.katKart===0)S.sig.push({oz:"kalp"});
+ S.faz="final";konus(sec(S.katKart===0?SOZ.finalKalp:SOZ.final),"fluster");
  log(S.birakOk?"Dördüncü kat geçildi. Ciğerin bırakacak kadar temiz.":"Dördüncü kat geçildi. Ama ciğerin fazla dolu, ellerin titriyor.");render();kaydet()};
 const finalSec=async i=>{const c=S.sig[i];if(!c||!c.oz)return;
- if(c.oz==="birak"&&!S.birakOk){konus(SOZ.titrek,"smug");render();return}
+ if(c.oz==="birak"&&!S.birakOk){konus(sec(SOZ.titrek),"smug");render();return}
  S.faz="mesgul";render();const el=$(`.sig[data-i="${i}"]`);
- if(c.oz==="birak"){if(el)el.classList.add("kirik");konus("Ne... ne yapıyorsun? Bırakamazsın... değil mi?","fluster")}
- else if(c.oz==="kalp"){konus("Ne... ne yapıyorsun? Ağızlığımı geri ver... kalbim neden böyle çarpıyor?","fluster")}
- else{if(el)el.classList.add("yaniyor");SFX.cak();konus(c.oz==="kal"?"Benim için mi yaktın? ...aptal.":"Bir tane daha. Hep bir tane daha~",c.oz==="kal"?"fluster":"smug")}
+ if(c.oz==="birak"){if(el)el.classList.add("kirik");konus(sec(FINAL_SOZ.birak),"fluster")}
+ else if(c.oz==="kalp"){konus(sec(FINAL_SOZ.kalp),"fluster")}
+ else{if(el)el.classList.add("yaniyor");SFX.cak();konus(sec(FINAL_SOZ[c.oz]),c.oz==="kal"?"fluster":"smug")}
  yuzGuncelle();await sleep(1800);
  bitir({daha:"dongu",kal:"efendi",birak:S.buzSay>0?"yarali":"temiz",kalp:"talih"}[c.oz])};
 const bitir=id=>{const s=SONLAR[id];S.faz="son";S.sonId=id;
@@ -906,41 +1040,41 @@ const sigTik=async i=>{
  if(S.faz==="final"){await finalSec(i);return}
  if(S.faz!=="sec")return;const c=S.sig[i];if(!c||c.out||c.kim)return;
  if(hedef!==null){if(hedefGecerli(i))hedefUygula(i);return}
- S.faz="mesgul";render();const nn=S.m.nane,puroMu=c.k===5;
+ S.faz="mesgul";istemYazi="Yakıyorsun…";render();const nn=S.m.nane,puroMu=c.k===5;
  const v=await icAnim("p",i);log(`${TIPS[c.k].ad} yaktın: +${v} duman${nn?" (nane şekeri)":""}.`);tepkiP(v);render();
- const o=pOksur(S);if(o===1){await kaybet(puroMu?"puro":null);return}if(o===2){log("Son Nefes! Dişini sıktın, öksürüğü bastırdın.");konus(SOZ.sonNefes,"fluster");render()}
+ const o=pOksur(S);if(o===1){await kaybet(puroMu?"puro":null);return}if(o===2){log("Son Nefes! Dişini sıktın, öksürüğü bastırdın.");konus(sec(SOZ.sonNefes),"fluster");render()}
  await sleep(650);
  if(S.m.ayna&&!S.dIcti){S.m.ayna=false;const f=S.m.filtre;S.m.filtre=false;const v2=deger(c)+(f?2:0);S.d+=v2;S.dIcti=true;SFX.cek();yuzPuf(12,.2);
-  log(`Ayna! Nikotina senin sigaranın aynısını çekti: +${v2}${f?" (filtresiz)":""}.`);konus(SOZ.aynaIc,"fluster");render();await sleep(500);if(dOksur(S)){await kazan();return}}
+  log(`Ayna! Nikotina senin sigaranın aynısını çekti: +${v2}${f?" (filtresiz)":""}.`);ucanEl("#olcD","+"+v2,"");konus(sec(SOZ.aynaIc),"fluster");render();await sleep(500);if(dOksur(S)){await kazan();return}}
  if(!S.dIcti&&await nikIc())return;
- if(S.m.zincir){S.m.zincir=false;const a=musait(S);if(a.length){await sleep(400);const v2=await icAnim("d",a[0]);log(`Zincirleme! Nikotina artanı da içti: +${v2}.`);konus(SOZ.zincirIc,"fluster");render();if(dOksur(S)){await kazan();return}}}
+ if(S.m.zincir){S.m.zincir=false;const a=musait(S);if(a.length){await sleep(400);const v2=await icAnim("d",a[0]);log(`Zincirleme! Nikotina artanı da içti: +${v2}.`);konus(sec(SOZ.zincirIc),"fluster");render();if(dOksur(S)){await kazan();return}}}
  const art=S.sig.find(x=>!x.kim&&!x.out);if(art)log(`Artan sigara: ${TIPS[art.k].ad} (${deger(art)}).`);
  S.sig.forEach(x=>{if(!x.kim)x.acik=true});
- if(S.yet.includes("nefes")&&S.p>=5){S.p-=1;log("Nefes egzersizi: duman −1.")}
+ if(S.yet.includes("nefes")&&S.p>=5){S.p-=1;log("Nefes egzersizi: duman −1.");ucanEl("#olcP","−1","iyi")}
  render();await sleep(1400);await turBasla()};
 const hedefUygula=i=>{const k=S.el[hedef],c=S.sig[i];S.el.splice(hedef,1);hedef=null;S.kartSay++;S.katKart++;SFX.kart();
- if(k==="kokla"){c.acik=true;log(`Kokladın: Sigara ${i+1} bir ${TIPS[c.k].ad} (${deger(c)}).`);konus(SOZ.kokla,"fluster")}
- else{c.out=true;log(`Sigara ${i+1} söndürüldü.`);konus(SOZ.sondur,"fluster")}
+ if(k==="kokla"){c.acik=true;log(`Kokladın: Sigara ${i+1} bir ${TIPS[c.k].ad} (${deger(c)}).`);konus(sec(SOZ.kokla),"fluster")}
+ else{c.out=true;log(`Sigara ${i+1} söndürüldü.`);konus(sec(SOZ.sondur),"fluster")}
  render();kaydet()};
 const kartOyna=async ix=>{
  if(S.faz!=="sec")return;const k=S.el[ix];if(!k)return;
  if(hedef!==null){if(hedef===ix){hedef=null;render()}return}
  if(!oynanir(S,k))return;SFX.kart();
  if(KART[k].hedef){hedef=ix;render();return}
- S.el.splice(ix,1);S.kartSay++;S.katKart++;konus(SOZ[k],["pencere","filtre","zincir","buz","fal"].includes(k)?"fluster":"smug");
- if(k==="pencere"){const once=S.p;S.p=Math.max(0,S.p-2);log(`Pencereyi açtın: duman −${once-S.p}.`)}
- else if(k==="buz"){const once=S.p;S.p=Math.max(0,S.p-3);S.yara++;S.buzSay++;SFX.buz();sarsil();log(`Buz kıracağını eline sapladın: duman −${once-S.p}, sınırın bu düello ${mP(S)}.`)}
+ S.el.splice(ix,1);S.kartSay++;S.katKart++;konus(sec(SOZ[k]),["pencere","filtre","zincir","buz","fal"].includes(k)?"fluster":"smug");
+ if(k==="pencere"){const once=S.p;S.p=Math.max(0,S.p-2);log(`Pencereyi açtın: duman −${once-S.p}.`);ucanEl("#olcP","−"+(once-S.p),"iyi")}
+ else if(k==="buz"){const once=S.p;S.p=Math.max(0,S.p-3);S.yara++;S.buzSay++;SFX.buz();sarsil();log(`Buz kıracağını eline sapladın: duman −${once-S.p}, sınırın bu düello ${mP(S)}.`);ucanEl("#olcP","−"+(once-S.p),"iyi")}
  else if(k==="nane"){S.m.nane=true;log("Nane şekeri: yakacağın sigaranın gücü yarıya inecek.")}
  else if(k==="filtre"){S.m.filtre=true;log("Filtresiz İkram: Nikotina'nın sıradaki sigarası +2.")}
  else if(k==="zincir"){S.m.zincir=true;log("Zincirleme: Nikotina artan sigarayı da içecek.")}
  else if(k==="ayna"){S.m.ayna=true;log("Ayna: bu tur Nikotina senin yaktığının aynısını çekecek.")}
  else if(k==="fal"){S.sig.forEach(c=>{if(!c.out&&!c.kim)c.acik=true});log("Fal baktın: tabakadaki bütün sigaralar açıldı.")}
- else if(k==="paket"){const m=S.m;dagit(S);S.m=m;log("Yeni paket açtın: tabaka yenilendi.")}
+ else if(k==="paket"){const m=S.m;dagit(S);S.m=m;log("Yeni paket açtın: tabaka yenilendi.");S.faz="mesgul";await karistir();S.faz="sec"}
  else if(k==="sen"){log("Hanımlar önce: bu tur Nikotina önce seçiyor.");S.faz="mesgul";render();await sleep(500);if(await nikIc())return;S.faz="sec"}
  render();kaydet()};
 
-const oyunBasla=()=>{["#baslik","#sonEkran","#odul","#kapiEkran","#defter"].forEach(gizle);ac();SFX.kart();S=yeniOyun(M.ust,M.korAcik?M.kor:0);S.faz="mesgul";hedef=null;duelBasla()};
-const demo=()=>{S=yeniOyun(M.ust,0);dagit(S);S.sig[1].acik=true;S.sig[1].k=3;S.p=3;S.d=4;S.el=["kokla","pencere","sen"];S.soz="Otur bakalım tatlım. Sigaralar hazır.";S.mood="smug";S.log=["Örnek masa: oyun başlayınca her şey sıfırlanır."];S.faz="baslik"};
+const oyunBasla=()=>{["#baslik","#sonEkran","#odul","#kapiEkran","#defter","#menu"].forEach(gizle);ac();SFX.kart();S=yeniOyun(M.ust,M.korAcik?M.kor:0);S.faz="mesgul";hedef=null;duelBasla()};
+const demo=()=>{S=yeniOyun(M.ust,0);dagit(S);S.sig[1].acik=true;S.sig[1].k=3;S.p=3;S.d=4;S.el=["kokla","pencere","sen"];S.soz="Otur. Sigaralar hazır, gece genç, ruhun da öyle.";S.mood="smug";S.log=["Örnek masa: oyun başlayınca her şey sıfırlanır."];S.faz="baslik"};
 
 document.addEventListener("click",e=>{const t=e.target;
  const s=t.closest(".sig");if(s&&!s.disabled){sigTik(+s.dataset.i);return}
@@ -950,8 +1084,11 @@ document.addEventListener("click",e=>{const t=e.target;
  const kr=t.closest("[data-kor]");if(kr){M.kor=+kr.dataset.kor;metaKaydet();SFX.kart();basCiz();return}
  const k=t.closest(".kart[data-k]");if(k&&!k.disabled){kartOyna(+k.dataset.k);return}
  if(t.closest("#vazgec")){hedef=null;render()}});
-document.addEventListener("keydown",e=>{if(e.key!=="Escape")return;if(!$("#kurallar").hidden){gizle("#kurallar");return}if(!$("#defter").hidden){gizle("#defter");return}if(hedef!==null){hedef=null;render()}});
+document.addEventListener("keydown",e=>{if(e.key!=="Escape")return;if(!$("#menu").hidden){gizle("#menu");return}if(!$("#kurallar").hidden){gizle("#kurallar");return}if(!$("#defter").hidden){gizle("#defter");return}if(hedef!==null){hedef=null;render()}});
 $("#oturBtn").addEventListener("click",oyunBasla);
+$("#menuBtn").addEventListener("click",()=>{render();goster("#menu")});
+$("#menuKapat").addEventListener("click",()=>gizle("#menu"));
+$("#diyalog").addEventListener("click",()=>{clearInterval(yaziZ);$("#soz").textContent=S.soz;$("#diyalog").classList.add("bitti")});
 $("#yenidenBtn").addEventListener("click",oyunBasla);
 const defterAc=()=>{defterCiz();goster("#defter")};
 $("#defterBtn").addEventListener("click",defterAc);
