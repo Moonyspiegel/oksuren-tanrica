@@ -151,7 +151,7 @@ body.tehlike::after{content:"";position:fixed;inset:0;pointer-events:none;z-inde
 .sonOlay{display:none;margin:0;padding:10px 14px 10px 30px;border-radius:10px;background:#0b1614cc;border:1px solid #9b7a3a55;font-size:15px;color:#cfc4a8}
 .sonOlay li:first-child{color:var(--ink)}
 @media(min-width:960px) and (min-aspect-ratio:5/4) and (min-height:700px){.sonOlay{display:block}}
-@media(max-height:700px) and (max-width:959px){.masa{--sh:clamp(56px,10svh,86px);gap:5px}.tabaka{padding:8px 8px 2px}.etiket{min-height:34px}.istem{min-height:34px;padding:4px 12px}}
+@media(max-height:700px) and (max-width:959px){.masa{--sh:clamp(56px,10svh,86px);gap:5px}.tabaka{padding:8px 8px 2px}.etiket{height:calc(clamp(26px,5.8vw,34px) + 30px)}.istem{min-height:34px;padding:4px 12px}}
 .tabaka{position:relative;display:flex;justify-content:center;gap:clamp(12px,5vw,48px);padding:16px 10px 6px;border-radius:14px;border:1px solid var(--altin);background:radial-gradient(120% 100% at 50% 0%,#2a4d42,#12241f 72%);box-shadow:inset 0 0 0 4px #0f1f1a,inset 0 0 0 5px #9b7a3a99,0 10px 26px #000a}
 .tabaka::before{content:"";position:absolute;left:50%;top:-1px;width:64px;height:10px;transform:translateX(-50%);border-radius:0 0 40px 40px;background:var(--altin);clip-path:polygon(0 0,100% 0,50% 100%)}
 .sig{display:flex;flex-direction:column;align-items:center;gap:4px;width:clamp(74px,22vw,112px);background:none;border:0;padding:4px 2px;border-radius:10px;cursor:pointer;touch-action:manipulation}
@@ -171,9 +171,9 @@ body.tehlike::after{content:"";position:fixed;inset:0;pointer-events:none;z-inde
 .sig.hedef{outline:2px dashed var(--altinA);outline-offset:2px;animation:nabiz 1s infinite}
 .sig.onizleme .etiket b{color:var(--altinA)}
 .sig.takas{outline:3px solid var(--altinA);outline-offset:3px}
-.etiket{display:grid;justify-items:center;text-align:center;min-height:44px;gap:0}
+.etiket{display:grid;justify-items:center;align-content:start;text-align:center;height:calc(clamp(26px,5.8vw,34px) + 30px);overflow:hidden;gap:0}
 .etiket b{font-family:"Gilda Display",Cinzel,Georgia,serif;font-weight:400;font-size:clamp(26px,5.8vw,34px);line-height:1;color:var(--krem);text-shadow:0 2px 0 #08110f}
-.etiket small{font-size:13px;line-height:1.1;color:#e6dcc0}
+.etiket small{font-size:13px;line-height:1.1;color:#e6dcc0;display:-webkit-box;-webkit-line-clamp:2;line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .sig.icildi.d .etiket b{color:var(--kor2)}
 .sig.ozel .etiket b{font-size:clamp(15px,3.8vw,19px);color:var(--altinA)}
 .tabaka:has(.kalp){gap:clamp(6px,2vw,32px)}
@@ -743,15 +743,23 @@ const SFX={
 let vb=[0,0,809,1024];
 const FX=412,AGIZ=[433,268],UC=[744,262];
 /* frame the figure so her face sits between the top meter and the dialogue box, whatever the stage size */
-const kadraj=()=>{const r=$(".iblis").getBoundingClientRect(),n=$("#nik");if(!r.height||!r.width)return;
- const menu=document.body.classList.contains("anaMenu");let ust,alt,b;
- if(menu){ust=42;alt=r.height-4;b=[0,1024]}
- else{const o=$("#olcD").getBoundingClientRect();ust=Math.max(0,o.bottom-r.top+4);const mh=parseFloat(getComputedStyle($("#diyalog")).minHeight)||80;alt=r.height-mh-(r.height<300?18:40);
-  const bt=alt-ust;b=bt>=420?[0,840]:bt>=250?[0,560]:bt>=140?[30,330]:[150,300]}
- const s=Math.max(50,alt-ust)/(b[1]-b[0]),vh=r.height/s,vw=r.width/s;
- vb=[FX-vw/2,b[0]-ust/s,vw,vh];n.style.left=(-vb[0]*s).toFixed(1)+"px";n.style.top=(-vb[1]*s).toFixed(1)+"px";n.style.width=(809*s).toFixed(1)+"px"};
+/* framing: horns pinned under the stage top, chin at the dialogue's top edge, zoom capped so she is never a close-up.
+   It is only worked out again when the screen changes or the stage height moves by more than 12%,
+   so small layout wobbles during play can never make her zoom in and out while she talks. */
+let kAnahtar="",kOlcu=null,kH=0;
+const kadraj=zorla=>{const r=$(".iblis").getBoundingClientRect(),n=$("#nik");if(!r.height||!r.width)return;
+ const menu=document.body.classList.contains("anaMenu"),anahtar=innerWidth+"x"+innerHeight+(menu?"m":"o");
+ if(zorla===true||anahtar!==kAnahtar||!kOlcu||Math.abs(r.height-kH)>kH*.12){let s,y0;
+  if(menu){s=(r.height-46)/1024;y0=-42/s}
+  else{const o=$("#olcD").getBoundingClientRect(),ust=Math.max(0,o.bottom-r.top+4),mh=parseFloat(getComputedStyle($("#diyalog")).minHeight)||80,alt=r.height-mh-(r.height<300?18:40);
+   s=Math.max(alt/840,Math.min(alt/330,.62));y0=-2/s;
+   if(145*s+2<ust){s=Math.max(.2,(alt-ust)/185);y0=145-ust/s}}
+  kAnahtar=anahtar;kOlcu=[s,y0];kH=r.height}
+ const [s,y0]=kOlcu,vh=r.height/s,vw=r.width/s;
+ vb=[FX-vw/2,y0,vw,vh];n.style.left=(-vb[0]*s).toFixed(1)+"px";n.style.top=(-vb[1]*s).toFixed(1)+"px";n.style.width=(809*s).toFixed(1)+"px"};
 const spriteNokta=(x,y)=>{const r=$(".iblis").getBoundingClientRect(),s=r.width/vb[2];return [r.left+(x-vb[0])*s,r.top+(y-vb[1])*s]};
 const roS=new ResizeObserver(kadraj);roS.observe($(".sahne"));kadraj();
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>kadraj(true));
 const cv=$("#duman"),cx=cv.getContext("2d");let W=0,H=0,P=[],K2=[];
 const PUF=(()=>{const c=document.createElement("canvas");c.width=c.height=128;const g=c.getContext("2d"),r=g.createRadialGradient(64,64,0,64,64,64);r.addColorStop(0,"rgba(216,206,212,1)");r.addColorStop(.45,"rgba(216,206,212,.55)");r.addColorStop(1,"rgba(216,206,212,0)");g.fillStyle=r;g.fillRect(0,0,128,128);return c})();
 /* the smoke is soft, so the canvas renders at 0.75x and the browser scales it up: a quarter of the pixels of a phone-resolution canvas */
@@ -1043,7 +1051,7 @@ let menuSozZ=null;
 const anaMenuAc=()=>{gecis(()=>{ustPerdeler.concat(["#sonEkran","#odul","#kapiEkran","#falEkran","#ocakEkran"]).forEach(gizle);
  document.body.classList.add("anaMenu");document.body.classList.remove("tehlike");hedef=null;S.mood="idle";S.soz="";render();kadraj();anaCiz();
  $("#anaAlt").textContent=rasgele(MENU_SOZ);const b=$("#devamBtn").hidden?$("#yeniBtn"):$("#devamBtn");b.focus({preventScroll:true})})};
-const anaMenuKapat=()=>{document.body.classList.remove("anaMenu");kadraj()};
+const anaMenuKapat=()=>{document.body.classList.remove("anaMenu");kadraj(true)};
 const zorCiz=()=>{document.querySelectorAll("[data-zor]").forEach(b=>b.setAttribute("aria-pressed",String(+b.dataset.zor===M.zor)));$("#zorMetin").textContent=ZORLUK[M.zor].t};
 let yeniMod="normal";
 const yeniOyunAc=mod=>{yeniMod=mod==="sonsuz"?"sonsuz":"normal";const k=kosuOku(),so=yeniMod==="sonsuz";$("#yeniUyari").hidden=!k;$("#yeniHikaye").hidden=so||bulunan.length>0;$("#sonsuzMetin").hidden=!so;
