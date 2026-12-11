@@ -1,5 +1,5 @@
 /* Öksüren Tanrıça: çevrimdışı çalışma için service worker */
-const SURUM = 'oksuren-1ccc4dfe04';
+const SURUM = 'oksuren-5bb6df71bc';
 const CEKIRDEK = [
   './',
   './manifest.webmanifest',
