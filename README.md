@@ -21,10 +21,3 @@ Destenin on beşinci kartı Şeytan'ın sahibi, duman sukkubusu Nikotina'ya kar�
 ## Çalıştırma
 
 Oyun tek dosyadan oluşur: `index.html` dosyasını tarayıcıda açman yeterli, kurulum gerekmez.
-
-## Telefona kurma
-
-https://moonyspiegel.github.io/oksuren-tanrica/ adresini telefonda aç ve ana ekrana ekle. Kendi simgesiyle uygulama gibi açılır; bir kez açtıktan sonra internetsiz de çalışır.
-
-- **iPhone:** Safari'de Paylaş → Ana Ekrana Ekle
-- **Android:** Chrome'da ⋮ → Uygulamayı yükle (ya da Ana ekrana ekle)
